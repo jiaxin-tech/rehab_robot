@@ -24,6 +24,9 @@
     "center_of_mass": null,
     "inertia_tensor": null
   },
+  "knee_axis_to_fixture_distance_mm": 150,
+  "knee_axis_to_fixture_source_raw_text": "15cm",
+  "knee_axis_to_fixture_question_context": "Distance from knee joint axis center to robot rigid fixture connection point center",
   "knee_axis_to_fixture_connection_vector": null,
   "knee_axis_to_tcp_transform": null,
   "assigned_to_simulation_config": false,
