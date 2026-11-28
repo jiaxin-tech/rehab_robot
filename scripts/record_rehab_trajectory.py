@@ -15,6 +15,7 @@ import math
 from pathlib import Path
 import statistics
 import subprocess
+import sys
 import time
 
 
@@ -115,14 +116,47 @@ def _summary(rows):
     }
 
 
+def console_finish_requested():
+    """Return a nonblocking Enter-key reader, without a background stdin thread."""
+    if not sys.stdin.isatty():
+        raise ValueError("manual finish needs an interactive console; launch the .cmd file in a console")
+    if sys.platform == "win32":
+        import msvcrt
+
+        def requested():
+            while msvcrt.kbhit():
+                key = msvcrt.getwch()
+                if key == "\x03":
+                    raise KeyboardInterrupt
+                if key in ("\r", "\n"):
+                    return True
+            return False
+    else:
+        import select
+
+        def requested():
+            if select.select([sys.stdin], [], [], 0)[0]:
+                line = sys.stdin.readline()
+                if line == "":
+                    raise EOFError("interactive finish input was closed")
+                return True
+            return False
+    return requested
+
+
 def record(config_path, session, *, duration_s=90.0, live=False,
            adapter_factory=None, clock=time.perf_counter, sleep=time.sleep,
-           announce=_announce):
+           announce=_announce, stop_requested=None, max_capture_entries=250000,
+           capture_context=False):
     """Capture raw state into a new directory, retaining failures and cancellation."""
     if live is not True:
         raise PermissionError("recording requires --live; prepare OEM drag teaching manually")
-    if not _finite(duration_s) or not 0 < duration_s <= 300:
+    if duration_s is None and not callable(stop_requested):
+        raise ValueError("manual recording requires an explicit stop_requested callback")
+    if duration_s is not None and (not _finite(duration_s) or not 0 < duration_s <= 300):
         raise ValueError("duration_s must be finite and in (0, 300]")
+    if type(max_capture_entries) is not int or max_capture_entries < 1:
+        raise ValueError("max_capture_entries must be a positive integer")
     config_path = Path(config_path).resolve()
     config_bytes = config_path.read_bytes()
     config = json.loads(config_bytes.decode("utf-8-sig"))
@@ -138,7 +172,10 @@ def record(config_path, session, *, duration_s=90.0, live=False,
     (directory / "config_snapshot.json").write_bytes(config_bytes)
     state = dict(schema_version=1, status="PREPARING", partial=True,
                  created_at=datetime.now(timezone.utc).isoformat(),
-                 requested_duration_s=float(duration_s), max_state_age_s=max_age,
+                 requested_duration_s=float(duration_s) if duration_s is not None else None,
+                 recording_mode="manual_finish" if duration_s is None else "timed",
+                 finish_reason=None, max_capture_entries=max_capture_entries,
+                 max_state_age_s=max_age,
                  ready_for_replay=False, duplicate_polls=0, stale_polls=0,
                  operation_state_semantics=OPERATION_STATE_SEMANTICS,
                  events=[], cleanup=[], error=None,
@@ -156,6 +193,7 @@ def record(config_path, session, *, duration_s=90.0, live=False,
                            "joints": "rad"},
                     timestamp_source="host_receive_and_query_times_no_robot_device_clock",
                     operation_state_semantics=OPERATION_STATE_SEMANTICS,
+                    recording_mode=state["recording_mode"],
                     operation="OEM drag teaching selected manually; state recording only",
                     vendor_session_side_effects="SDK initialization/connect/disconnect may have controller/session side effects.")
     status_path = directory / "recording_status.json"
@@ -167,7 +205,12 @@ def record(config_path, session, *, duration_s=90.0, live=False,
     last_receive = None
     last_sequence = None
 
+    def check_capacity():
+        if len(rows) + len(state["events"]) >= max_capture_entries:
+            raise RuntimeError("capture_capacity_exceeded; raw data retained, not a normal finish")
+
     def event(kind, query_start, query_end, **values):
+        check_capacity()
         state["events"].append(dict(kind=kind, query_start_s=query_start,
                                     query_end_s=query_end, **values))
 
@@ -176,6 +219,7 @@ def record(config_path, session, *, duration_s=90.0, live=False,
         writer.writeheader()
 
         def append(row):
+            check_capacity()
             row["row_index"] = len(rows)
             writer.writerow(row)
             stream.flush()
@@ -236,14 +280,36 @@ def record(config_path, session, *, duration_s=90.0, live=False,
             adapter = (adapter_factory or _adapter)(config)
             adapter.connect()
             adapter.start_state_stream()
+            if capture_context:
+                begin = clock()
+                try:
+                    context = adapter.get_robot_state_summary()
+                    json.dumps(context, allow_nan=False)
+                    manifest["robot_state_context_start"] = dict(ok=True, value=context, error=None)
+                except Exception as exc:
+                    manifest["robot_state_context_start"] = dict(
+                        ok=False, value=None, error=f"{type(exc).__name__}:{exc}")
+                manifest["robot_state_context_start"].update(
+                    host_query_start_s=begin, host_query_end_s=clock(),
+                    hmi_active_tool_independently_verified=False,
+                    continuous_tool_definition_monitoring=False)
+                _write_json(directory / "recording_manifest.json", manifest)
             capture = adapter.begin_state_capture() is True
             started = clock()
-            deadline = started + duration_s
+            deadline = started + duration_s if duration_s is not None else None
             state.update(status="RECORDING", started_host_time_s=started,
                          retained_state_capture=capture)
             _write_json(status_path, state)
-            announce(f"RECORDING {duration_s:g} seconds; move only using OEM drag teaching; Ctrl+C keeps a partial recording.")
-            while clock() < deadline:
+            announce((f"RECORDING {duration_s:g} seconds; " if duration_s is not None else
+                      "RECORDING until manual finish; after the apparatus is stationary press Enter to finish normally; ")
+                     + "move only using OEM drag teaching; Ctrl+C keeps a partial recording.")
+            while True:
+                if stop_requested is not None and stop_requested():
+                    state["finish_reason"] = "operator_finish"
+                    break
+                if deadline is not None and clock() >= deadline:
+                    state["finish_reason"] = "duration_elapsed"
+                    break
                 query_start = clock()
                 try:
                     frames = adapter.drain_state_frames() if capture else ()
@@ -254,11 +320,12 @@ def record(config_path, session, *, duration_s=90.0, live=False,
                         accept(frame, query_start, query_end)
                 except Exception as exc:
                     query_end = clock()
-                    append(dict(row_kind="read_error", query_start_s=query_start,
-                                query_end_s=query_end, frame_valid=False, valid=False,
-                                invalid_reason=f"{type(exc).__name__}:{exc}"))
+                    if len(rows) + len(state["events"]) < max_capture_entries:
+                        append(dict(row_kind="read_error", query_start_s=query_start,
+                                    query_end_s=query_end, frame_valid=False, valid=False,
+                                    invalid_reason=f"{type(exc).__name__}:{exc}"))
                     raise
-                sleep(min(.005, max(0., deadline-clock())))
+                sleep(.005 if deadline is None else min(.005, max(0., deadline-clock())))
             state.update(status="COMPLETE", partial=False)
         except KeyboardInterrupt:
             state.update(status="CANCELLED", partial=True, error="operator_keyboard_interrupt")
@@ -291,6 +358,7 @@ def record(config_path, session, *, duration_s=90.0, live=False,
                                      error=state["error"] + ";" + detail if state["error"] else detail)
             state["recording_elapsed_s"] = clock()-started if started is not None else 0.0
     state["summary"] = _summary(rows)
+    state["capture_entries"] = len(rows) + len(state["events"])
     if state["status"] == "COMPLETE" and not state["summary"]["usable_for_preview"]:
         state.update(status="FAILED", partial=True, error="fewer_than_two_valid_state_samples")
     state["finished_at"] = datetime.now(timezone.utc).isoformat()
@@ -305,10 +373,15 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=ROOT / "config/experiment.json")
     parser.add_argument("--session", type=Path, required=True)
-    parser.add_argument("--duration-s", type=float, default=90.)
+    finish = parser.add_mutually_exclusive_group()
+    finish.add_argument("--duration-s", type=float, default=90.)
+    finish.add_argument("--until-enter", action="store_true")
+    parser.add_argument("--max-capture-entries", type=int, default=250000)
     parser.add_argument("--live", action="store_true")
     args = parser.parse_args(argv)
-    state = record(args.config, args.session, duration_s=args.duration_s, live=args.live)
+    state = record(args.config, args.session, duration_s=None if args.until_enter else args.duration_s,
+                   stop_requested=console_finish_requested() if args.until_enter else None,
+                   max_capture_entries=args.max_capture_entries, live=args.live)
     # Detailed duplicate/query events stay in the status file instead of
     # flooding the operator's terminal after a long recording.
     print(json.dumps({"status": state["status"], "session": str(args.session.resolve()),

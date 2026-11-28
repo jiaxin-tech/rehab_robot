@@ -1,10 +1,10 @@
 # 面向机械负荷降低的单臂假腿轨迹适配
 
-**11月28日最新：操作者报告软限位已生效，原厂拖动仍报错或不可用。** 当前转入[静态几何测量与带腿路径规划](docs/RIGID_LEG_GEOMETRY_WORKFLOW.md)，不重复触限、不套用旧空载曲线。恢复的具体修改和当前参数尚未提供；此前越界与退出使能的数值快照保留在[事件记录](docs/lab/KNEE_LIMIT_BREACH_2026-11-28.md)，不能改写为修复失败或新的同步状态证据。当前仍没有可直接执行的刚性带腿路径。
+**11月28日当前：改用原厂拖动采集路径，时间以后单独设定。** 更新后双击`record_drag_path.cmd`，看到RECORDING再拖动，完成并停稳后按回车正常结束，自动导出完整位置、朝向和无执行时间的空间点。步骤见[拖动采路径](docs/DRAG_PATH_CAPTURE_WORKFLOW.md)。程序不负责开启拖动或消除原厂报警，也不回放路径；用户报告软限位已生效，具体参数仍按[现场记录](docs/lab/KNEE_LIMIT_BREACH_2026-11-28.md)分时留档。
 
 **仓库入口：[文档索引](docs/INDEX.md) · [实验结果索引](docs/RESULTS_INDEX.md)。** 当前现场状态、下一步操作、历史证据和离线参考已分开列出。
 
-机器人已有工具/坐标参数可在旧实验电脑双击根目录`read_robot_setup.cmd`自动读取，无需继续手抄；见[读取步骤](docs/ROBOT_SETUP_READBACK_WORKFLOW.md)。该入口不启动轨迹，外接假腿几何仍独立核对。
+采路径会顺手保存能读到的起始工具/坐标元数据，无需先另跑读取。独立的`read_robot_setup.cmd`保留作诊断，见[读取步骤](docs/ROBOT_SETUP_READBACK_WORKFLOW.md)。拖动不可用时的[静态几何规划](docs/RIGID_LEG_GEOMETRY_WORKFLOW.md)保留为备用路线。
 
 **历史结果：连接后10秒静止采集已完成，无需重复。** 18:31记录含501条有效受力数据，就绪后无失效，见[回传复核](docs/lab/CONNECTED_STATIC_REVIEW_2026-11-22.md)。操作者此前确认可顺畅带腿拖动，但假腿ADS采集尚无新的完整成功证据。[带腿参考与联合采集计划](docs/REFERENCE_AND_COMBINED_CAPTURE_PLAN.md)中的复测、示教和运动均为暂停后的恢复计划，当前不执行。10厘米/10秒仍是离线参考，尚无可执行刚性连接轨迹。
 

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "status": "PATH_EXPORTED_FOR_REVIEW",
+  "ok": true,
+  "session": "D:\\rr_paper\\results\\manual_lab\\20261115_143705\\drag_teach_01",
+  "output_dir": "D:\\rr_paper\\results\\manual_lab\\20261128_drag_path_export_old_empty_01",
+  "created_utc": "2026-11-28T13:38:06.653992+00:00",
+  "hardware_accessed": false,
+  "timing_assigned": false,
+  "recorded_timing_used_for_motion": false,
+  "ready_for_replay": false,
+  "geometry_reviewable": true,
+  "motion_detected": true,
+  "source_modified": false,
+  "samples_interpolated": false,
+  "thresholds": {
+    "position_step_m": 0.001,
+    "orientation_step_deg": 0.5,
+    "max_source_gap_s": 0.1
+  },
+  "source_row_semantics": "one_based_csv_line_including_header",
+  "orientation": "raw Euler xyz radians plus quaternion xyzw; quaternion sign continuous within each segment",
+  "arc_length_semantics": "position and rotation accumulate independently within each segment; never across gaps",
+  "generator_sha256": "aad7c8bbbdfb0158c041e31084abaed54d489789afe98b9bbcbe44e387bf0fd1",
+  "source_recording_status": "COMPLETE",
+  "source_recording_error": null,
+  "source_recording_partial": false,
+  "partial_recording": false,
+  "synthetic_input": false,
+  "recording_manifest_sha256": "3a626a3c5c93dd78b9664a85a09155fe142c5aaad3d27b9341ce1cee9a656f74",
+  "verified_source_sha256": {
+    "recorded_tcp.csv": "5045dc6623cdd5a5f391c93e810b9926679255341155b490c3c4aa025e7e3a8f",
+    "recording_status.json": "5d6af17e8122871f986b2fcb82608c25a3fccad52a3d2b94443a5255d1ae23f9"
+  },
+  "config_snapshot_sha256": "167ebf9c1d39cfe861b4331ce54e7d6bc7791ede0f8ea22561f3cea760c9f2bd",
+  "recorded_source_sha256": {
+    "scripts/record_rehab_trajectory.py": "7dbd638a8af990893d182a9493362b52b9888faeafef15f7e04fd5686ff0ddca",
+    "hardware/rokae_adapter.py": "14e74cfb21781a310b8465aeb54dabae28414315a1f109dd912f24e37a2fde78",
+    "hardware/windows/rokae_xcore.py": "f16cf7053d38407c4c9a532d3b10cc12e9c063d7091c385a7d351e180eade065",
+    "collection/state.py": "43bebcd0ad8d36d71e8152a45d66e9487edfba1c32e7a3ecb6c980167f9ff798",
+    "hardware/safety_events.py": "665a63eb4b7cfa1a78331a7a9483d137ee2d32d208addbc18bbc05cf8c4e613b",
+    "config/settings.py": "2a0652569a4f8aa9dd99ba81ad2de787ad63d112440872d694adf09ce6da4c46",
+    "config/bundle.py": "6ef762651b2422f93f578a2f5ae2737e0c5f8d9897d46f4ca44d9ef88b8242e5"
+  },
+  "recorded_source_git": {
+    "commit": "3f84419b893c9ca494a4c1fbd00ac1c91df22127",
+    "branch": "paper-personalized-load",
+    "working_tree_status": "?? results/manual_lab/20261115_143705/"
+  },
+  "source_csv_rows": 11236,
+  "valid_source_points": 11236,
+  "exported_point_count": 2645,
+  "segment_count": 1,
+  "discarded_source_rows": [],
+  "continuity_breaks": [],
+  "segments": [
+    {
+      "segment_id": 0,
+      "source_start_row": 2,
+      "source_end_row": 11237,
+      "source_valid_points": 11236,
+      "exported_points": 2645,
+      "motion_detected": true,
+      "s_position_m": 3.1930263800273004,
+      "s_rotation_rad": 4.7587066685264,
+      "raw_position_length_m": 3.2025471152247804,
+      "raw_rotation_length_rad": 4.779009093511764
+    }
+  ],
+  "limitations": [
+    "Ordered poses have no prescribed velocity or execution time.",
+    "Spatial thinning is not smoothing or a validated interpolation.",
+    "Reviewable geometry does not approve a robot or coupled-leg replay."
+  ],
+  "generated_files_sha256": {
+    "path_points.csv": "5478de69415ee95dbbee6f5cc6cd9d9f088926b2cf6b714a66bf724f79308964",
+    "path_3d.png": "8416132d37a2f1124a5639ff7564ecd60ce5587af4165e812dfc7a6971d073ec",
+    "orientation_by_point.png": "0bc96cf143f092ca607a882fe144041f8fdca6521e2fab9a06be6691fea460aa"
+  }
+}

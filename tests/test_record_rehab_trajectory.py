@@ -245,3 +245,99 @@ def test_configured_robot_factory_uses_only_observation_adapter(config_path, mon
     recorder._adapter(json.loads(config_path.read_text()))
     assert calls == [(("192.0.2.1",), dict(local_ip="192.0.2.2", robot_class="xMateRobot",
                    collision_source="controller", collision_event_max_age_s=None))]
+
+
+def test_manual_finish_has_no_deadline_and_keeps_original_timestamps(config_path, tmp_path):
+    clock = Clock()
+    adapter = StateOnlyAdapter(clock)
+    state = recorder.record(config_path, tmp_path / "recording", duration_s=None, live=True,
+                            stop_requested=lambda: adapter.reads >= 5,
+                            adapter_factory=lambda c: adapter, clock=clock, sleep=clock.sleep,
+                            announce=lambda message: None)
+    assert state["status"] == "COMPLETE" and state["partial"] is False
+    assert state["recording_mode"] == "manual_finish"
+    assert state["requested_duration_s"] is None
+    assert state["finish_reason"] == "operator_finish"
+    assert len(read_rows(tmp_path)) == 5
+    assert [float(row["host_time_s"]) for row in read_rows(tmp_path)] == sorted(
+        float(row["host_time_s"]) for row in read_rows(tmp_path))
+    assert not any(state["project_commands_sent"].values())
+    assert adapter.calls[-2:] == ["stop_state_stream", "disconnect"]
+
+
+def test_manual_finish_needs_a_signal_before_constructing_adapter(config_path, tmp_path):
+    with pytest.raises(ValueError, match="explicit stop_requested"):
+        recorder.record(config_path, tmp_path / "recording", duration_s=None, live=True,
+                        adapter_factory=lambda c: pytest.fail("must not connect"))
+    assert not (tmp_path / "recording").exists()
+
+
+@pytest.mark.parametrize("duplicate", [False, True])
+def test_manual_capacity_is_failure_and_bounded_not_a_normal_finish(config_path, tmp_path, duplicate):
+    clock = Clock()
+    initial = frame(clock, 1)
+    adapter = StateOnlyAdapter(clock, reader=(lambda i: initial) if duplicate else None)
+    state = recorder.record(config_path, tmp_path / "recording", duration_s=None, live=True,
+                            stop_requested=lambda: False, max_capture_entries=3,
+                            adapter_factory=lambda c: adapter, clock=clock, sleep=clock.sleep,
+                            announce=lambda message: None)
+    assert state["status"] == "FAILED" and state["partial"] is True
+    assert state["finish_reason"] is None
+    assert "capture_capacity_exceeded" in state["error"]
+    assert state["capture_entries"] <= 3
+    assert len(read_rows(tmp_path)) + len(state["events"]) <= 3
+    assert adapter.calls[-1] == "disconnect"
+
+
+def test_keyboard_interrupt_in_manual_mode_remains_partial(config_path, tmp_path):
+    clock = Clock()
+    def read(i):
+        if i == 3:
+            raise KeyboardInterrupt
+        return frame(clock, i)
+    adapter = StateOnlyAdapter(clock, reader=read)
+    state = recorder.record(config_path, tmp_path / "recording", duration_s=None, live=True,
+                            stop_requested=lambda: False,
+                            adapter_factory=lambda c: adapter, clock=clock, sleep=clock.sleep,
+                            announce=lambda message: None)
+    assert state["status"] == "CANCELLED" and state["partial"] is True
+    assert len(read_rows(tmp_path)) == 2
+    assert adapter.calls[-1] == "disconnect"
+
+
+def test_manual_cleanup_failure_cannot_be_marked_complete(config_path, tmp_path):
+    clock = Clock()
+    adapter = StateOnlyAdapter(clock, cleanup_error="disconnect")
+    state = recorder.record(config_path, tmp_path / "recording", duration_s=None, live=True,
+                            stop_requested=lambda: adapter.reads >= 3,
+                            adapter_factory=lambda c: adapter, clock=clock, sleep=clock.sleep,
+                            announce=lambda message: None)
+    assert state["status"] == "FAILED" and state["partial"] is True
+    assert state["finish_reason"] == "operator_finish"
+    assert "cleanup_failed:disconnect" in state["error"]
+
+
+@pytest.mark.parametrize("available", [True, False])
+def test_optional_robot_context_is_recorded_without_becoming_a_capture_requirement(config_path, tmp_path, available):
+    clock = Clock()
+
+    class ContextAdapter(StateOnlyAdapter):
+        def get_robot_state_summary(self):
+            self.calls.append("get_robot_state_summary")
+            if not available:
+                raise RuntimeError("tool context unavailable")
+            return {"robot_metadata": {"sdk_tool_payload": {"toolset_end_translation_m": [0, 0, 0]}}}
+
+    adapter = ContextAdapter(clock)
+    state = recorder.record(config_path, tmp_path / "recording", duration_s=None, live=True,
+                            stop_requested=lambda: adapter.reads >= 3, capture_context=True,
+                            adapter_factory=lambda c: adapter, clock=clock, sleep=clock.sleep,
+                            announce=lambda message: None)
+    manifest = json.loads((tmp_path / "recording/recording_manifest.json").read_text())
+    assert state["status"] == "COMPLETE"
+    context = manifest["robot_state_context_start"]
+    assert context["ok"] is available
+    assert context["continuous_tool_definition_monitoring"] is False
+    assert context["hmi_active_tool_independently_verified"] is False
+    assert adapter.calls.index("get_robot_state_summary") < adapter.calls.index("begin_state_capture")
+    assert not any(state["project_commands_sent"].values())
