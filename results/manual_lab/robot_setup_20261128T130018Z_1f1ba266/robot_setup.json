@@ -1,0 +1,1045 @@
+{
+  "schema_version": 1,
+  "diagnostic": "controller_setup_readback",
+  "recorded_utc": "2026-11-28T13:00:18.883594+00:00",
+  "status": "CAPTURE_INCOMPLETE",
+  "success": false,
+  "config_sha256": "c301358a9fd801a4d00174783902e61f2c04ec360d73f4513ab34f26c1e453c4",
+  "robot_ip": "192.168.50.103",
+  "configured_local_ip": "192.168.50.209",
+  "requested_tool_name": "g_tool_2",
+  "tool_name_source": "operator_selection",
+  "hmi_active_tool_confirmed": false,
+  "motion_commanded": false,
+  "robot_settings_written": false,
+  "calibration_performed": false,
+  "ready_for_execution": false,
+  "sdk_connection_attempted": true,
+  "vendor_session_side_effects_possible": true,
+  "network": {
+    "schema_version": 1,
+    "probe": "rokae_controller_network_reachability",
+    "remote_ip": "192.168.50.103",
+    "resolved_local_interface": "192.168.50.209",
+    "icmp": {
+      "attempted": true,
+      "reachable": true,
+      "returncode": 0,
+      "duration_ms": 45.08289974182844,
+      "output_excerpt": [],
+      "command": [
+        "ping",
+        "-n",
+        "1",
+        "-w",
+        "1000",
+        "192.168.50.103"
+      ]
+    },
+    "tcp": {
+      "6666": true,
+      "7777": true
+    },
+    "reachable": true,
+    "operator_hint": "controller answered a TCP connection; xCoreSDK session may be attempted",
+    "robot_commands_sent": false
+  },
+  "setup": {
+    "schema_version": 1,
+    "success": false,
+    "requested_tool_name": "g_tool_2",
+    "requested_tool_found": true,
+    "tool_name_source": "operator_selection",
+    "queries": {
+      "tools_info": {
+        "ok": false,
+        "value": {
+          "available_names": [
+            "g_tool_0",
+            "g_tool_1",
+            "g_tool_10",
+            "g_tool_11",
+            "g_tool_12",
+            "g_tool_13",
+            "g_tool_14",
+            "g_tool_15",
+            "g_tool_2",
+            "g_tool_3",
+            "g_tool_4",
+            "g_tool_5",
+            "g_tool_6",
+            "g_tool_7",
+            "g_tool_8",
+            "g_tool_9",
+            "tool0"
+          ],
+          "requested_tool": {
+            "name": "g_tool_2",
+            "alias": "",
+            "robot_held": true,
+            "frame": {
+              "translation_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rpy_rad": [
+                0.0,
+                -0.0,
+                0.0
+              ],
+              "matrix_row_major": null,
+              "valid": false,
+              "errors": {
+                "matrix_row_major": "ValueError:invalid row-major rigid homogeneous transform"
+              }
+            },
+            "load": {
+              "mass_kg": 0.727186,
+              "cog_m": [
+                0.04044373416206,
+                0.05405228800387,
+                0.02801196068886
+              ],
+              "inertia_kg_m2": [
+                0.01598955928,
+                0.019766047014,
+                0.020354930161000002
+              ],
+              "valid": true,
+              "errors": {}
+            },
+            "valid": false,
+            "errors": {}
+          },
+          "valid": false
+        },
+        "error": {
+          "type": "InvalidSetupMetadata",
+          "message": "invalid fields retained in query value"
+        },
+        "host_query_start_s": 5615556.9977916,
+        "host_query_end_s": 5615557.0000822
+      },
+      "workobjects_info": {
+        "ok": false,
+        "value": {
+          "available_names": [
+            "g_wobj_0",
+            "g_wobj_1",
+            "g_wobj_10",
+            "g_wobj_11",
+            "g_wobj_12",
+            "g_wobj_13",
+            "g_wobj_14",
+            "g_wobj_15",
+            "g_wobj_2",
+            "g_wobj_3",
+            "g_wobj_4",
+            "g_wobj_5",
+            "g_wobj_6",
+            "g_wobj_7",
+            "g_wobj_8",
+            "g_wobj_9",
+            "wobj0"
+          ],
+          "definitions": [
+            {
+              "name": "g_wobj_0",
+              "alias": "",
+              "robot_held": false,
+              "frame": {
+                "translation_m": [
+                  0.5288404434420816,
+                  0.7141944870450275,
+                  0.31998525909632447
+                ],
+                "rpy_rad": [
+                  0.4278241750752385,
+                  -0.22170827833402743,
+                  -0.005029520566732675
+                ],
+                "matrix_row_major": null,
+                "valid": false,
+                "errors": {
+                  "matrix_row_major": "ValueError:invalid row-major rigid homogeneous transform"
+                }
+              },
+              "load": {
+                "mass_kg": 0.0,
+                "cog_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "inertia_kg_m2": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "valid": true,
+                "errors": {}
+              },
+              "valid": false,
+              "errors": {}
+            },
+            {
+              "name": "g_wobj_1",
+              "alias": "",
+              "robot_held": false,
+              "frame": {
+                "translation_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "rpy_rad": [
+                  0.0,
+                  -0.0,
+                  0.0
+                ],
+                "matrix_row_major": null,
+                "valid": false,
+                "errors": {
+                  "matrix_row_major": "ValueError:invalid row-major rigid homogeneous transform"
+                }
+              },
+              "load": {
+                "mass_kg": 0.0,
+                "cog_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "inertia_kg_m2": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "valid": true,
+                "errors": {}
+              },
+              "valid": false,
+              "errors": {}
+            },
+            {
+              "name": "g_wobj_10",
+              "alias": "",
+              "robot_held": false,
+              "frame": {
+                "translation_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "rpy_rad": [
+                  0.0,
+                  -0.0,
+                  0.0
+                ],
+                "matrix_row_major": null,
+                "valid": false,
+                "errors": {
+                  "matrix_row_major": "ValueError:invalid row-major rigid homogeneous transform"
+                }
+              },
+              "load": {
+                "mass_kg": 0.0,
+                "cog_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "inertia_kg_m2": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "valid": true,
+                "errors": {}
+              },
+              "valid": false,
+              "errors": {}
+            },
+            {
+              "name": "g_wobj_11",
+              "alias": "",
+              "robot_held": false,
+              "frame": {
+                "translation_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "rpy_rad": [
+                  0.0,
+                  -0.0,
+                  0.0
+                ],
+                "matrix_row_major": null,
+                "valid": false,
+                "errors": {
+                  "matrix_row_major": "ValueError:invalid row-major rigid homogeneous transform"
+                }
+              },
+              "load": {
+                "mass_kg": 0.0,
+                "cog_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "inertia_kg_m2": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "valid": true,
+                "errors": {}
+              },
+              "valid": false,
+              "errors": {}
+            },
+            {
+              "name": "g_wobj_12",
+              "alias": "",
+              "robot_held": false,
+              "frame": {
+                "translation_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "rpy_rad": [
+                  0.0,
+                  -0.0,
+                  0.0
+                ],
+                "matrix_row_major": null,
+                "valid": false,
+                "errors": {
+                  "matrix_row_major": "ValueError:invalid row-major rigid homogeneous transform"
+                }
+              },
+              "load": {
+                "mass_kg": 0.0,
+                "cog_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "inertia_kg_m2": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "valid": true,
+                "errors": {}
+              },
+              "valid": false,
+              "errors": {}
+            },
+            {
+              "name": "g_wobj_13",
+              "alias": "",
+              "robot_held": false,
+              "frame": {
+                "translation_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "rpy_rad": [
+                  0.0,
+                  -0.0,
+                  0.0
+                ],
+                "matrix_row_major": null,
+                "valid": false,
+                "errors": {
+                  "matrix_row_major": "ValueError:invalid row-major rigid homogeneous transform"
+                }
+              },
+              "load": {
+                "mass_kg": 0.0,
+                "cog_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "inertia_kg_m2": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "valid": true,
+                "errors": {}
+              },
+              "valid": false,
+              "errors": {}
+            },
+            {
+              "name": "g_wobj_14",
+              "alias": "",
+              "robot_held": false,
+              "frame": {
+                "translation_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "rpy_rad": [
+                  0.0,
+                  -0.0,
+                  0.0
+                ],
+                "matrix_row_major": null,
+                "valid": false,
+                "errors": {
+                  "matrix_row_major": "ValueError:invalid row-major rigid homogeneous transform"
+                }
+              },
+              "load": {
+                "mass_kg": 0.0,
+                "cog_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "inertia_kg_m2": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "valid": true,
+                "errors": {}
+              },
+              "valid": false,
+              "errors": {}
+            },
+            {
+              "name": "g_wobj_15",
+              "alias": "",
+              "robot_held": false,
+              "frame": {
+                "translation_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "rpy_rad": [
+                  0.0,
+                  -0.0,
+                  0.0
+                ],
+                "matrix_row_major": null,
+                "valid": false,
+                "errors": {
+                  "matrix_row_major": "ValueError:invalid row-major rigid homogeneous transform"
+                }
+              },
+              "load": {
+                "mass_kg": 0.0,
+                "cog_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "inertia_kg_m2": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "valid": true,
+                "errors": {}
+              },
+              "valid": false,
+              "errors": {}
+            },
+            {
+              "name": "g_wobj_2",
+              "alias": "",
+              "robot_held": false,
+              "frame": {
+                "translation_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "rpy_rad": [
+                  0.0,
+                  -0.0,
+                  0.0
+                ],
+                "matrix_row_major": null,
+                "valid": false,
+                "errors": {
+                  "matrix_row_major": "ValueError:invalid row-major rigid homogeneous transform"
+                }
+              },
+              "load": {
+                "mass_kg": 0.0,
+                "cog_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "inertia_kg_m2": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "valid": true,
+                "errors": {}
+              },
+              "valid": false,
+              "errors": {}
+            },
+            {
+              "name": "g_wobj_3",
+              "alias": "",
+              "robot_held": false,
+              "frame": {
+                "translation_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "rpy_rad": [
+                  0.0,
+                  -0.0,
+                  0.0
+                ],
+                "matrix_row_major": null,
+                "valid": false,
+                "errors": {
+                  "matrix_row_major": "ValueError:invalid row-major rigid homogeneous transform"
+                }
+              },
+              "load": {
+                "mass_kg": 0.0,
+                "cog_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "inertia_kg_m2": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "valid": true,
+                "errors": {}
+              },
+              "valid": false,
+              "errors": {}
+            },
+            {
+              "name": "g_wobj_4",
+              "alias": "",
+              "robot_held": false,
+              "frame": {
+                "translation_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "rpy_rad": [
+                  0.0,
+                  -0.0,
+                  0.0
+                ],
+                "matrix_row_major": null,
+                "valid": false,
+                "errors": {
+                  "matrix_row_major": "ValueError:invalid row-major rigid homogeneous transform"
+                }
+              },
+              "load": {
+                "mass_kg": 0.0,
+                "cog_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "inertia_kg_m2": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "valid": true,
+                "errors": {}
+              },
+              "valid": false,
+              "errors": {}
+            },
+            {
+              "name": "g_wobj_5",
+              "alias": "",
+              "robot_held": false,
+              "frame": {
+                "translation_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "rpy_rad": [
+                  0.0,
+                  -0.0,
+                  0.0
+                ],
+                "matrix_row_major": null,
+                "valid": false,
+                "errors": {
+                  "matrix_row_major": "ValueError:invalid row-major rigid homogeneous transform"
+                }
+              },
+              "load": {
+                "mass_kg": 0.0,
+                "cog_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "inertia_kg_m2": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "valid": true,
+                "errors": {}
+              },
+              "valid": false,
+              "errors": {}
+            },
+            {
+              "name": "g_wobj_6",
+              "alias": "",
+              "robot_held": false,
+              "frame": {
+                "translation_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "rpy_rad": [
+                  0.0,
+                  -0.0,
+                  0.0
+                ],
+                "matrix_row_major": null,
+                "valid": false,
+                "errors": {
+                  "matrix_row_major": "ValueError:invalid row-major rigid homogeneous transform"
+                }
+              },
+              "load": {
+                "mass_kg": 0.0,
+                "cog_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "inertia_kg_m2": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "valid": true,
+                "errors": {}
+              },
+              "valid": false,
+              "errors": {}
+            },
+            {
+              "name": "g_wobj_7",
+              "alias": "",
+              "robot_held": false,
+              "frame": {
+                "translation_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "rpy_rad": [
+                  0.0,
+                  -0.0,
+                  0.0
+                ],
+                "matrix_row_major": null,
+                "valid": false,
+                "errors": {
+                  "matrix_row_major": "ValueError:invalid row-major rigid homogeneous transform"
+                }
+              },
+              "load": {
+                "mass_kg": 0.0,
+                "cog_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "inertia_kg_m2": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "valid": true,
+                "errors": {}
+              },
+              "valid": false,
+              "errors": {}
+            },
+            {
+              "name": "g_wobj_8",
+              "alias": "",
+              "robot_held": false,
+              "frame": {
+                "translation_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "rpy_rad": [
+                  0.0,
+                  -0.0,
+                  0.0
+                ],
+                "matrix_row_major": null,
+                "valid": false,
+                "errors": {
+                  "matrix_row_major": "ValueError:invalid row-major rigid homogeneous transform"
+                }
+              },
+              "load": {
+                "mass_kg": 0.0,
+                "cog_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "inertia_kg_m2": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "valid": true,
+                "errors": {}
+              },
+              "valid": false,
+              "errors": {}
+            },
+            {
+              "name": "g_wobj_9",
+              "alias": "",
+              "robot_held": false,
+              "frame": {
+                "translation_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "rpy_rad": [
+                  0.0,
+                  -0.0,
+                  0.0
+                ],
+                "matrix_row_major": null,
+                "valid": false,
+                "errors": {
+                  "matrix_row_major": "ValueError:invalid row-major rigid homogeneous transform"
+                }
+              },
+              "load": {
+                "mass_kg": 0.0,
+                "cog_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "inertia_kg_m2": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "valid": true,
+                "errors": {}
+              },
+              "valid": false,
+              "errors": {}
+            },
+            {
+              "name": "wobj0",
+              "alias": "",
+              "robot_held": false,
+              "frame": {
+                "translation_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "rpy_rad": [
+                  0.0,
+                  -0.0,
+                  0.0
+                ],
+                "matrix_row_major": null,
+                "valid": false,
+                "errors": {
+                  "matrix_row_major": "ValueError:invalid row-major rigid homogeneous transform"
+                }
+              },
+              "load": {
+                "mass_kg": 0.0,
+                "cog_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "inertia_kg_m2": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "valid": true,
+                "errors": {}
+              },
+              "valid": false,
+              "errors": {}
+            }
+          ],
+          "valid": false
+        },
+        "error": {
+          "type": "InvalidSetupMetadata",
+          "message": "invalid fields retained in query value"
+        },
+        "host_query_start_s": 5615557.0000842,
+        "host_query_end_s": 5615557.0025439
+      },
+      "sdk_toolset": {
+        "ok": false,
+        "value": {
+          "end_in_flange": {
+            "translation_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy_rad": [
+              0.0,
+              -0.0,
+              0.0
+            ],
+            "matrix_row_major": null,
+            "valid": false,
+            "errors": {
+              "matrix_row_major": "ValueError:invalid row-major rigid homogeneous transform"
+            }
+          },
+          "ref_in_world": {
+            "translation_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy_rad": [
+              0.0,
+              -0.0,
+              0.0
+            ],
+            "matrix_row_major": null,
+            "valid": false,
+            "errors": {
+              "matrix_row_major": "ValueError:invalid row-major rigid homogeneous transform"
+            }
+          },
+          "load": {
+            "mass_kg": 0.727186,
+            "cog_m": [
+              0.04044373416206,
+              0.05405228800387,
+              0.02801196068886
+            ],
+            "inertia_kg_m2": [
+              0.01598955928,
+              0.019766047014,
+              0.020354930161000002
+            ],
+            "valid": true,
+            "errors": {}
+          },
+          "valid": false,
+          "errors": {}
+        },
+        "error": {
+          "type": "InvalidSetupMetadata",
+          "message": "invalid fields retained in query value"
+        },
+        "host_query_start_s": 5615557.0025453,
+        "host_query_end_s": 5615557.0031575
+      },
+      "base_in_world": {
+        "ok": true,
+        "value": {
+          "pose_m_rad": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.0,
+            0.0
+          ]
+        },
+        "error": null,
+        "host_query_start_s": 5615557.0031591,
+        "host_query_end_s": 5615557.0038056
+      },
+      "flange_in_base": {
+        "ok": false,
+        "value": {
+          "translation_m": [
+            0.7273854478712185,
+            -0.08016888955347201,
+            0.28566387437599106
+          ],
+          "rpy_rad": [
+            2.9828936893196585,
+            0.210942653248195,
+            -2.3988861278275073
+          ],
+          "matrix_row_major": null,
+          "valid": false,
+          "errors": {
+            "matrix_row_major": "ValueError:invalid row-major rigid homogeneous transform"
+          }
+        },
+        "error": {
+          "type": "InvalidSetupMetadata",
+          "message": "invalid fields retained in query value"
+        },
+        "host_query_start_s": 5615557.0038074,
+        "host_query_end_s": 5615557.0043907
+      },
+      "cached_state": {
+        "ok": true,
+        "value": {
+          "tcp_pose_base_m_rad": [
+            0.7273854478714091,
+            -0.0801688895539861,
+            0.2856638743757433,
+            2.9828936386444815,
+            0.21094261536942355,
+            -2.3988863698627476
+          ],
+          "tcp_matrix_base_row_major": [
+            -0.7203126442411985,
+            -0.6921605573711028,
+            0.04542529434111778,
+            0.7273854478714091,
+            -0.6612934237984156,
+            0.7050063953044159,
+            0.2562362000593254,
+            -0.0801688895539861,
+            -0.20938171407078973,
+            0.15453072639316076,
+            -0.9655462456108357,
+            0.2856638743757433,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "joint_position_rad": [
+            0.025015072119114284,
+            0.7366345519946341,
+            -1.8744121107666414,
+            0.5230850518240225,
+            -0.5357382361635961,
+            -1.1880237785852794
+          ],
+          "host_receive_time_s": 5615556.9975506,
+          "valid": true,
+          "errors": {},
+          "sequence_id": 2,
+          "wall_time_iso": "2026-11-28T13:00:19.630+00:00",
+          "state_error": null,
+          "state_stream_running": true,
+          "state_age_s": 0.006875399500131607,
+          "device_time_s": null,
+          "freshness_threshold_applied": false
+        },
+        "error": null,
+        "host_query_start_s": 5615557.0043922,
+        "host_query_end_s": 5615557.004432
+      }
+    },
+    "cached_state": {
+      "tcp_pose_base_m_rad": [
+        0.7273854478714091,
+        -0.0801688895539861,
+        0.2856638743757433,
+        2.9828936386444815,
+        0.21094261536942355,
+        -2.3988863698627476
+      ],
+      "tcp_matrix_base_row_major": [
+        -0.7203126442411985,
+        -0.6921605573711028,
+        0.04542529434111778,
+        0.7273854478714091,
+        -0.6612934237984156,
+        0.7050063953044159,
+        0.2562362000593254,
+        -0.0801688895539861,
+        -0.20938171407078973,
+        0.15453072639316076,
+        -0.9655462456108357,
+        0.2856638743757433,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "joint_position_rad": [
+        0.025015072119114284,
+        0.7366345519946341,
+        -1.8744121107666414,
+        0.5230850518240225,
+        -0.5357382361635961,
+        -1.1880237785852794
+      ],
+      "host_receive_time_s": 5615556.9975506,
+      "valid": true,
+      "errors": {},
+      "sequence_id": 2,
+      "wall_time_iso": "2026-11-28T13:00:19.630+00:00",
+      "state_error": null,
+      "state_stream_running": true,
+      "state_age_s": 0.006875399500131607,
+      "device_time_s": null,
+      "freshness_threshold_applied": false
+    },
+    "ready_for_execution": false,
+    "hmi_active_tool_confirmed": false,
+    "synchronized_capture": false,
+    "device_timestamp_available": false,
+    "units": {
+      "translation": "m",
+      "orientation": "rad",
+      "joints": "rad",
+      "mass": "kg",
+      "inertia": "kg_m2",
+      "matrix": "row_major_4x4"
+    },
+    "timestamp_source": "separate_host_query_times_and_cached_host_receive_time"
+  },
+  "errors": [],
+  "cleanup": {
+    "disconnect": {
+      "attempted": true,
+      "ok": true
+    }
+  },
+  "finished_utc": "2026-11-28T13:00:19.689438+00:00"
+}
