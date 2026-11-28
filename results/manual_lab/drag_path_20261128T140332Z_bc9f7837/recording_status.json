@@ -1,0 +1,1031 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "partial": false,
+  "created_at": "2026-11-28T14:03:32.859166+00:00",
+  "requested_duration_s": null,
+  "recording_mode": "manual_finish",
+  "finish_reason": "operator_finish",
+  "max_capture_entries": 250000,
+  "max_state_age_s": 0.1,
+  "ready_for_replay": false,
+  "duplicate_polls": 100,
+  "stale_polls": 0,
+  "operation_state_semantics": "cached adapter operation-state label; not independent verification of OEM drag mode",
+  "events": [
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619350.9217312,
+      "query_end_s": 5619350.9217664,
+      "sequence_id": 4,
+      "host_time_s": 5619350.915726,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619350.939642,
+      "query_end_s": 5619350.9396761,
+      "sequence_id": 6,
+      "host_time_s": 5619350.931763,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619350.9689998,
+      "query_end_s": 5619350.9690509,
+      "sequence_id": 10,
+      "host_time_s": 5619350.9628894,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619350.9928953,
+      "query_end_s": 5619350.9929364,
+      "sequence_id": 13,
+      "host_time_s": 5619350.9868186,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.0112467,
+      "query_end_s": 5619351.0114327,
+      "sequence_id": 15,
+      "host_time_s": 5619351.0020521,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.0341989,
+      "query_end_s": 5619351.0342848,
+      "sequence_id": 18,
+      "host_time_s": 5619351.0261586,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.0568021,
+      "query_end_s": 5619351.0568708,
+      "sequence_id": 21,
+      "host_time_s": 5619351.0509152,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.0731085,
+      "query_end_s": 5619351.0731531,
+      "sequence_id": 23,
+      "host_time_s": 5619351.066467,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.0901287,
+      "query_end_s": 5619351.0901985,
+      "sequence_id": 25,
+      "host_time_s": 5619351.0826898,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.1138715,
+      "query_end_s": 5619351.1139315,
+      "sequence_id": 28,
+      "host_time_s": 5619351.1070806,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.1370758,
+      "query_end_s": 5619351.1371275,
+      "sequence_id": 31,
+      "host_time_s": 5619351.131204,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.1541019,
+      "query_end_s": 5619351.1541454,
+      "sequence_id": 33,
+      "host_time_s": 5619351.146131,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.1705014,
+      "query_end_s": 5619351.1706688,
+      "sequence_id": 35,
+      "host_time_s": 5619351.1630532,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.1874804,
+      "query_end_s": 5619351.187529,
+      "sequence_id": 37,
+      "host_time_s": 5619351.1780815,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.2105567,
+      "query_end_s": 5619351.210612,
+      "sequence_id": 40,
+      "host_time_s": 5619351.2022594,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.234165,
+      "query_end_s": 5619351.2342107,
+      "sequence_id": 43,
+      "host_time_s": 5619351.2276152,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.2569673,
+      "query_end_s": 5619351.2570069,
+      "sequence_id": 46,
+      "host_time_s": 5619351.2509363,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.2808916,
+      "query_end_s": 5619351.2809283,
+      "sequence_id": 49,
+      "host_time_s": 5619351.274817,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.2987396,
+      "query_end_s": 5619351.2987887,
+      "sequence_id": 51,
+      "host_time_s": 5619351.2907819,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.3282325,
+      "query_end_s": 5619351.3282755,
+      "sequence_id": 55,
+      "host_time_s": 5619351.3221947,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.3518576,
+      "query_end_s": 5619351.3519478,
+      "sequence_id": 58,
+      "host_time_s": 5619351.3461298,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.3692513,
+      "query_end_s": 5619351.3693047,
+      "sequence_id": 60,
+      "host_time_s": 5619351.3634033,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.3864674,
+      "query_end_s": 5619351.3865027,
+      "sequence_id": 62,
+      "host_time_s": 5619351.3794246,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.409162,
+      "query_end_s": 5619351.4091944,
+      "sequence_id": 65,
+      "host_time_s": 5619351.4031354,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.4324669,
+      "query_end_s": 5619351.4325219,
+      "sequence_id": 68,
+      "host_time_s": 5619351.4264118,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.4563798,
+      "query_end_s": 5619351.4564175,
+      "sequence_id": 71,
+      "host_time_s": 5619351.4503758,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.4739667,
+      "query_end_s": 5619351.474022,
+      "sequence_id": 73,
+      "host_time_s": 5619351.4678391,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.497237,
+      "query_end_s": 5619351.4972833,
+      "sequence_id": 76,
+      "host_time_s": 5619351.4909212,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.5199337,
+      "query_end_s": 5619351.5199807,
+      "sequence_id": 79,
+      "host_time_s": 5619351.5139401,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.5370617,
+      "query_end_s": 5619351.5371001,
+      "sequence_id": 81,
+      "host_time_s": 5619351.5303032,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.5539716,
+      "query_end_s": 5619351.5540321,
+      "sequence_id": 83,
+      "host_time_s": 5619351.54717,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.5780386,
+      "query_end_s": 5619351.5780852,
+      "sequence_id": 86,
+      "host_time_s": 5619351.5701466,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.6015593,
+      "query_end_s": 5619351.6016061,
+      "sequence_id": 89,
+      "host_time_s": 5619351.5958909,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.624986,
+      "query_end_s": 5619351.625023,
+      "sequence_id": 92,
+      "host_time_s": 5619351.6189364,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.642605,
+      "query_end_s": 5619351.6426519,
+      "sequence_id": 94,
+      "host_time_s": 5619351.6343423,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.6646097,
+      "query_end_s": 5619351.6646632,
+      "sequence_id": 97,
+      "host_time_s": 5619351.6581345,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.6810235,
+      "query_end_s": 5619351.6810926,
+      "sequence_id": 99,
+      "host_time_s": 5619351.6747748,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.6973072,
+      "query_end_s": 5619351.6973449,
+      "sequence_id": 101,
+      "host_time_s": 5619351.6909425,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.7137761,
+      "query_end_s": 5619351.7138512,
+      "sequence_id": 103,
+      "host_time_s": 5619351.7076285,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.7375463,
+      "query_end_s": 5619351.7375839,
+      "sequence_id": 106,
+      "host_time_s": 5619351.7299309,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.7606625,
+      "query_end_s": 5619351.7607128,
+      "sequence_id": 109,
+      "host_time_s": 5619351.7541236,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.7840233,
+      "query_end_s": 5619351.7840744,
+      "sequence_id": 112,
+      "host_time_s": 5619351.7779247,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.8077747,
+      "query_end_s": 5619351.8078167,
+      "sequence_id": 115,
+      "host_time_s": 5619351.8018821,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.8255161,
+      "query_end_s": 5619351.8255534,
+      "sequence_id": 117,
+      "host_time_s": 5619351.8197253,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.8488998,
+      "query_end_s": 5619351.8490186,
+      "sequence_id": 120,
+      "host_time_s": 5619351.8429163,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.872901,
+      "query_end_s": 5619351.8729352,
+      "sequence_id": 123,
+      "host_time_s": 5619351.8668616,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.8968871,
+      "query_end_s": 5619351.8969371,
+      "sequence_id": 126,
+      "host_time_s": 5619351.8907244,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.9204411,
+      "query_end_s": 5619351.9204952,
+      "sequence_id": 129,
+      "host_time_s": 5619351.9138698,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.9371624,
+      "query_end_s": 5619351.9372058,
+      "sequence_id": 131,
+      "host_time_s": 5619351.9304322,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.9536255,
+      "query_end_s": 5619351.9536716,
+      "sequence_id": 133,
+      "host_time_s": 5619351.9472875,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619351.9766303,
+      "query_end_s": 5619351.976672,
+      "sequence_id": 136,
+      "host_time_s": 5619351.9706714,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.0006082,
+      "query_end_s": 5619352.000675,
+      "sequence_id": 139,
+      "host_time_s": 5619351.9946388,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.0182908,
+      "query_end_s": 5619352.0183342,
+      "sequence_id": 141,
+      "host_time_s": 5619352.0099488,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.0350076,
+      "query_end_s": 5619352.035049,
+      "sequence_id": 143,
+      "host_time_s": 5619352.0262524,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.0644368,
+      "query_end_s": 5619352.0644714,
+      "sequence_id": 147,
+      "host_time_s": 5619352.0587746,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.0808812,
+      "query_end_s": 5619352.0809281,
+      "sequence_id": 149,
+      "host_time_s": 5619352.0745801,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.0974328,
+      "query_end_s": 5619352.097472,
+      "sequence_id": 151,
+      "host_time_s": 5619352.0909962,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.1140472,
+      "query_end_s": 5619352.114099,
+      "sequence_id": 153,
+      "host_time_s": 5619352.1073801,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.1374249,
+      "query_end_s": 5619352.1374655,
+      "sequence_id": 156,
+      "host_time_s": 5619352.1313949,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.1604208,
+      "query_end_s": 5619352.1604621,
+      "sequence_id": 159,
+      "host_time_s": 5619352.1543294,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.1773987,
+      "query_end_s": 5619352.177431,
+      "sequence_id": 161,
+      "host_time_s": 5619352.1709553,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.1940745,
+      "query_end_s": 5619352.1941063,
+      "sequence_id": 163,
+      "host_time_s": 5619352.1877123,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.2180175,
+      "query_end_s": 5619352.2180565,
+      "sequence_id": 166,
+      "host_time_s": 5619352.2098391,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.2418711,
+      "query_end_s": 5619352.2419473,
+      "sequence_id": 169,
+      "host_time_s": 5619352.2358121,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.2647567,
+      "query_end_s": 5619352.2648117,
+      "sequence_id": 172,
+      "host_time_s": 5619352.2578503,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.281932,
+      "query_end_s": 5619352.2819784,
+      "sequence_id": 174,
+      "host_time_s": 5619352.2743021,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.3055597,
+      "query_end_s": 5619352.3056216,
+      "sequence_id": 177,
+      "host_time_s": 5619352.2993207,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.3223368,
+      "query_end_s": 5619352.322394,
+      "sequence_id": 179,
+      "host_time_s": 5619352.3157102,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.3388723,
+      "query_end_s": 5619352.3389538,
+      "sequence_id": 181,
+      "host_time_s": 5619352.3302469,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.3619064,
+      "query_end_s": 5619352.3619817,
+      "sequence_id": 184,
+      "host_time_s": 5619352.355394,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.3850043,
+      "query_end_s": 5619352.385066,
+      "sequence_id": 187,
+      "host_time_s": 5619352.3789927,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.4074039,
+      "query_end_s": 5619352.4074378,
+      "sequence_id": 190,
+      "host_time_s": 5619352.4018518,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.4247848,
+      "query_end_s": 5619352.424828,
+      "sequence_id": 192,
+      "host_time_s": 5619352.418973,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.4488858,
+      "query_end_s": 5619352.4489307,
+      "sequence_id": 195,
+      "host_time_s": 5619352.4427597,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.4660315,
+      "query_end_s": 5619352.4660869,
+      "sequence_id": 197,
+      "host_time_s": 5619352.4579131,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.4900444,
+      "query_end_s": 5619352.4900837,
+      "sequence_id": 200,
+      "host_time_s": 5619352.4820401,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.5139342,
+      "query_end_s": 5619352.5139653,
+      "sequence_id": 203,
+      "host_time_s": 5619352.5059863,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.5374856,
+      "query_end_s": 5619352.537516,
+      "sequence_id": 206,
+      "host_time_s": 5619352.5314312,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.5548178,
+      "query_end_s": 5619352.5548624,
+      "sequence_id": 208,
+      "host_time_s": 5619352.5468583,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.5851584,
+      "query_end_s": 5619352.5852321,
+      "sequence_id": 212,
+      "host_time_s": 5619352.5787462,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.6090488,
+      "query_end_s": 5619352.6090895,
+      "sequence_id": 215,
+      "host_time_s": 5619352.6030768,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.6329471,
+      "query_end_s": 5619352.6329845,
+      "sequence_id": 218,
+      "host_time_s": 5619352.6270114,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.6498982,
+      "query_end_s": 5619352.6499418,
+      "sequence_id": 220,
+      "host_time_s": 5619352.6432473,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.6659994,
+      "query_end_s": 5619352.6660365,
+      "sequence_id": 222,
+      "host_time_s": 5619352.6579891,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.6825983,
+      "query_end_s": 5619352.6826763,
+      "sequence_id": 224,
+      "host_time_s": 5619352.6739791,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.7060817,
+      "query_end_s": 5619352.7061271,
+      "sequence_id": 227,
+      "host_time_s": 5619352.6982364,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.7360936,
+      "query_end_s": 5619352.7361475,
+      "sequence_id": 231,
+      "host_time_s": 5619352.7301385,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.7535304,
+      "query_end_s": 5619352.7535741,
+      "sequence_id": 233,
+      "host_time_s": 5619352.7460388,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.7770387,
+      "query_end_s": 5619352.7770805,
+      "sequence_id": 236,
+      "host_time_s": 5619352.7710795,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.8010093,
+      "query_end_s": 5619352.8010697,
+      "sequence_id": 239,
+      "host_time_s": 5619352.7950088,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.8175592,
+      "query_end_s": 5619352.8176015,
+      "sequence_id": 241,
+      "host_time_s": 5619352.8111714,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.834433,
+      "query_end_s": 5619352.834469,
+      "sequence_id": 243,
+      "host_time_s": 5619352.8277121,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.856522,
+      "query_end_s": 5619352.8565611,
+      "sequence_id": 246,
+      "host_time_s": 5619352.8500869,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.8801252,
+      "query_end_s": 5619352.880168,
+      "sequence_id": 249,
+      "host_time_s": 5619352.8739702,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.9039603,
+      "query_end_s": 5619352.9039939,
+      "sequence_id": 252,
+      "host_time_s": 5619352.8978679,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.9213663,
+      "query_end_s": 5619352.9214017,
+      "sequence_id": 254,
+      "host_time_s": 5619352.9138255,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.9379883,
+      "query_end_s": 5619352.9380213,
+      "sequence_id": 256,
+      "host_time_s": 5619352.931324,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.9617478,
+      "query_end_s": 5619352.9617782,
+      "sequence_id": 259,
+      "host_time_s": 5619352.955829,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619352.9854592,
+      "query_end_s": 5619352.9854955,
+      "sequence_id": 262,
+      "host_time_s": 5619352.9797088,
+      "frame_valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "kind": "duplicate_state",
+      "query_start_s": 5619353.002005,
+      "query_end_s": 5619353.0020411,
+      "sequence_id": 264,
+      "host_time_s": 5619352.9954534,
+      "frame_valid": true,
+      "invalid_reason": ""
+    }
+  ],
+  "cleanup": [
+    {
+      "action": "stop_state_stream",
+      "ok": true
+    },
+    {
+      "action": "drain_state_tail",
+      "ok": true
+    },
+    {
+      "action": "end_state_capture",
+      "ok": true
+    },
+    {
+      "action": "disconnect",
+      "ok": true
+    }
+  ],
+  "error": null,
+  "project_commands_sent": {
+    "motion": false,
+    "power": false,
+    "mode": false,
+    "drag": false,
+    "calibration": false,
+    "wrench": false,
+    "ADS": false
+  },
+  "started_host_time_s": 5619350.9017531,
+  "retained_state_capture": true,
+  "recording_elapsed_s": 2.1735712001100183,
+  "summary": {
+    "rows": 266,
+    "state_samples": 266,
+    "valid_samples": 266,
+    "invalid_rows": 0,
+    "actual_span_s": 2.1192102003842592,
+    "valid_span_s": 2.1192102003842592,
+    "interval_s": {
+      "min": 0.006024899892508984,
+      "median": 0.007960299961268902,
+      "max": 0.010096199810504913
+    },
+    "position_base_m": {
+      "tcp_x": {
+        "min": 0.7523170730136806,
+        "max": 0.7523174664473428,
+        "range": 3.9343366220467857e-07
+      },
+      "tcp_y": {
+        "min": -0.08024887247889777,
+        "max": -0.08024868914956489,
+        "range": 1.8332933288123243e-07
+      },
+      "tcp_z": {
+        "min": 0.2765564892472949,
+        "max": 0.2765567700553846,
+        "range": 2.808080896699039e-07
+      }
+    },
+    "orientation_raw_rad": {
+      "tcp_rx": {
+        "min": 3.1161718457158285,
+        "max": 3.116172446388061,
+        "range": 6.006722323981251e-07
+      },
+      "tcp_ry": {
+        "min": 0.004054240482037322,
+        "max": 0.004054812900348456,
+        "range": 5.724183111338946e-07
+      },
+      "tcp_rz": {
+        "min": -2.342324311834199,
+        "max": -2.3423231911752986,
+        "range": 1.1206589003442957e-06
+      }
+    },
+    "joint_position_rad": {
+      "q1": {
+        "min": 0.09054561284993104,
+        "max": 0.0905458125870128,
+        "range": 1.997370817630184e-07
+      },
+      "q2": {
+        "min": 0.7644952783175254,
+        "max": 0.7644954780546072,
+        "range": 1.997370817630184e-07
+      },
+      "q3": {
+        "min": -1.9473792625253952,
+        "max": -1.9473787831563991,
+        "range": 4.793689960536085e-07
+      },
+      "q4": {
+        "min": 0.051204278699622706,
+        "max": 0.05120499775311702,
+        "range": 7.190534943163351e-07
+      },
+      "q5": {
+        "min": -0.4416572769665849,
+        "max": -0.44165703728208683,
+        "range": 2.396844980823154e-07
+      },
+      "q6": {
+        "min": -0.755325908157939,
+        "max": -0.7553254287889427,
+        "range": 4.793689962756531e-07
+      }
+    },
+    "orientation_range_note": "Raw Euler component ranges; no unwrapping or correction.",
+    "usable_for_preview": true
+  },
+  "capture_entries": 366,
+  "finished_at": "2026-11-28T14:03:35.709759+00:00"
+}
