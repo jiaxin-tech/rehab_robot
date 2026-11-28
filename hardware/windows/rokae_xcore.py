@@ -1621,6 +1621,185 @@ class RokaeRobot:
         result["sdk_available_workobject_names"] = [str(item.name) for item in wobjs]
         return result
 
+    def get_robot_setup_metadata(self, *, tool_name: str = "g_tool_2") -> dict[str, Any]:
+        """Read stored geometry and current SDK state; never authorize motion.
+
+        Queries have separate host timing, not a common device timestamp. A
+        named tool definition and the SDK toolset do not identify the active
+        HMI/RL tool. This method neither connects nor changes any setting.
+        """
+        self._require_connected()
+        if not isinstance(tool_name, str) or not tool_name.strip():
+            raise ValueError("tool_name must be a nonempty operator-selected name")
+
+        def vector(value, size):
+            values = list(value)
+            if len(values) != size or any(
+                isinstance(v, bool) or not isinstance(v, (int, float))
+                or not math.isfinite(v) for v in values
+            ):
+                raise ValueError(f"expected {size} finite numeric values")
+            return [float(v) for v in values]
+
+        def matrix(value):
+            values = vector(value, 16)
+            rows = [values[i:i + 3] for i in (0, 4, 8)]
+            determinant = (
+                rows[0][0] * (rows[1][1] * rows[2][2] - rows[1][2] * rows[2][1])
+                - rows[0][1] * (rows[1][0] * rows[2][2] - rows[1][2] * rows[2][0])
+                + rows[0][2] * (rows[1][0] * rows[2][1] - rows[1][1] * rows[2][0])
+            )
+            if (any(abs(a - b) > 1e-6 for a, b in zip(values[12:], (0., 0., 0., 1.)))
+                or any(abs(sum(a * b for a, b in zip(rows[i], rows[j])) - (i == j)) > 1e-5
+                       for i in range(3) for j in range(3))
+                or abs(determinant - 1.) > 1e-5):
+                raise ValueError("invalid row-major rigid homogeneous transform")
+            return values
+
+        def components(readers):
+            result, errors = {}, {}
+            for name, reader in readers.items():
+                try:
+                    result[name] = reader()
+                except Exception as exc:
+                    result[name] = None
+                    errors[name] = f"{type(exc).__name__}:{exc}"
+            result.update(valid=not errors, errors=errors)
+            return result
+
+        def frame(value):
+            result = components({
+                "translation_m": lambda: vector(value.trans, 3),
+                "rpy_rad": lambda: vector(value.rpy, 3),
+                "matrix_row_major": lambda: matrix(value.pos),
+            })
+            if result["translation_m"] is not None and result["matrix_row_major"] is not None:
+                if any(abs(a - b) > 1e-6 for a, b in zip(
+                    result["translation_m"], result["matrix_row_major"][3:12:4]
+                )):
+                    result["valid"] = False
+                    result["errors"]["matrix_translation"] = "matrix and translation fields disagree"
+            return result
+
+        def load(value):
+            result = components({
+                "mass_kg": lambda: vector([value.mass], 1)[0],
+                "cog_m": lambda: vector(value.cog, 3),
+                "inertia_kg_m2": lambda: vector(value.inertia, 3),
+            })
+            if result["mass_kg"] is not None and result["mass_kg"] < 0:
+                result["errors"]["mass_kg"] = "negative stored mass"
+            if result["inertia_kg_m2"] is not None and any(v < 0 for v in result["inertia_kg_m2"]):
+                result["errors"]["inertia_kg_m2"] = "negative stored inertia"
+            result["valid"] = not result["errors"]
+            return result
+
+        def definition(value):
+            result = components({
+                "name": lambda: str(value.name), "alias": lambda: str(value.alias),
+                "robot_held": lambda: value.robotHeld,
+                "frame": lambda: frame(value.pos), "load": lambda: load(value.load),
+            })
+            result["valid"] = (result["valid"] and type(result["robot_held"]) is bool
+                               and result["frame"]["valid"] and result["load"]["valid"])
+            return result
+
+        report: dict[str, Any] = {
+            "schema_version": 1, "success": False,
+            "requested_tool_name": tool_name, "requested_tool_found": False,
+            "tool_name_source": "operator_selection", "queries": {}, "cached_state": None,
+            "ready_for_execution": False, "hmi_active_tool_confirmed": False,
+            "synchronized_capture": False, "device_timestamp_available": False,
+            "units": {"translation": "m", "orientation": "rad", "joints": "rad",
+                      "mass": "kg", "inertia": "kg_m2", "matrix": "row_major_4x4"},
+            "timestamp_source": "separate_host_query_times_and_cached_host_receive_time",
+        }
+
+        def query(name, reader):
+            entry = {"ok": False, "value": None, "error": None,
+                     "host_query_start_s": time.perf_counter_ns() / 1e9}
+            try:
+                entry["value"] = reader()
+                entry["ok"] = entry["value"].get("valid", True)
+                if not entry["ok"]:
+                    entry["error"] = {"type": "InvalidSetupMetadata",
+                                      "message": "invalid fields retained in query value"}
+            except Exception as exc:
+                entry["error"] = {"type": type(exc).__name__, "message": str(exc)}
+            entry["host_query_end_s"] = time.perf_counter_ns() / 1e9
+            report["queries"][name] = entry
+            return entry["value"]
+
+        def tools():
+            values = list(self._call("toolsInfo", self._robot.toolsInfo))
+            names = [str(v.name) for v in values]
+            matches = [v for v in values if str(v.name) == tool_name]
+            report["requested_tool_found"] = bool(matches)
+            selected = definition(matches[0]) if matches else None
+            return {"available_names": names, "requested_tool": selected,
+                    "valid": len(matches) <= 1 and (selected is None or selected["valid"])}
+
+        def workobjects():
+            values = list(self._call("wobjsInfo", self._robot.wobjsInfo))
+            definitions = [definition(v) for v in values]
+            return {"available_names": [str(v.name) for v in values], "definitions": definitions,
+                    "valid": all(v["valid"] for v in definitions)}
+
+        def toolset():
+            value = self._call("toolset", self._robot.toolset)
+            result = components({"end_in_flange": lambda: frame(value.end),
+                                 "ref_in_world": lambda: frame(value.ref),
+                                 "load": lambda: load(value.load)})
+            result["valid"] = result["valid"] and all(
+                result[name]["valid"] for name in ("end_in_flange", "ref_in_world", "load")
+            )
+            return result
+
+        def cached_state():
+            # Copy one host cache state under its lock; other SDK queries above
+            # and below are still separate observations, not synchronized data.
+            with self._state_lock:
+                pose = list(self.cartesian_pose) if self.cartesian_pose is not None else None
+                transform = list(self.cartesian_matrix) if self.cartesian_matrix is not None else None
+                joints = list(self.joint_angles) if self.joint_angles is not None else None
+                received, sequence = self._last_state_time, self._state_sequence_id
+                error, wall_time = self._state_error, self._state_wall_time_iso
+                running = self._state_running and self._state_streaming
+            result = components({"tcp_pose_base_m_rad": lambda: vector(pose, 6),
+                                 "tcp_matrix_base_row_major": lambda: matrix(transform),
+                                 "joint_position_rad": lambda: vector(joints, 6),
+                                 "host_receive_time_s": lambda: vector([received], 1)[0]})
+            now = time.perf_counter_ns() / 1e9
+            age = now - received if result["host_receive_time_s"] is not None else None
+            result.update(sequence_id=sequence, wall_time_iso=wall_time, state_error=error,
+                          state_stream_running=running, state_age_s=age,
+                          device_time_s=None, freshness_threshold_applied=False)
+            if error or not running or age is None or age < 0:
+                result["errors"]["state"] = error or "state cache unavailable or not streaming"
+            if type(sequence) is not int or sequence < 1:
+                result["sequence_id"] = None
+                result["errors"]["sequence_id"] = "missing valid received-state sequence"
+            if result["tcp_pose_base_m_rad"] is not None and result["tcp_matrix_base_row_major"] is not None:
+                if any(abs(a - b) > 1e-6 for a, b in zip(
+                    result["tcp_pose_base_m_rad"][:3], result["tcp_matrix_base_row_major"][3:12:4]
+                )):
+                    result["errors"]["matrix_translation"] = "cached matrix and pose translation disagree"
+            result["valid"] = not result["errors"]
+            return result
+
+        query("tools_info", tools)
+        query("workobjects_info", workobjects)
+        query("sdk_toolset", toolset)
+        query("base_in_world", lambda: {"pose_m_rad": vector(
+            self._call("baseFrame", self._robot.baseFrame), 6)})
+        query("flange_in_base", lambda: frame(self._call(
+            "cartPosture", self._robot.cartPosture, self._sdk.CoordinateType.flangeInBase)))
+        report["cached_state"] = query("cached_state", cached_state)
+        report["success"] = report["requested_tool_found"] and all(
+            entry["ok"] for entry in report["queries"].values()
+        )
+        return report
+
     def _read_joint_soft_limits_rad(self) -> tuple[tuple[float, float], ...]:
         """Read configured controller soft limits through the normal SDK API."""
         self._require_connected()
