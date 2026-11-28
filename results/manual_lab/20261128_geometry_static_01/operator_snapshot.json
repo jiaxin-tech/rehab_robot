@@ -1,0 +1,31 @@
+{
+  "record_kind": "operator_transcribed_robot_pose",
+  "reported_date_local": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "measurement_timestamp": null,
+  "source": "Operator typed pendant values and then confirmed mm, degree, Nm, g_tool_2",
+  "operator_raw_text": "x 724 y -80 z 279 a 170 b 11 c -137 关节 1.4 42.7 -107.6 30 -30 -68 转矩 -2.5 -117 17 -2.7 -0.4 0.16",
+  "operator_units_and_tool_reply": "mm degree nm g_tool_2",
+  "position_mm": {"x": 724, "y": -80, "z": 279},
+  "orientation_hmi_abc_deg": {"a": 170, "b": 11, "c": -137},
+  "orientation_rotation_convention": null,
+  "displayed_coordinate_frame": null,
+  "selected_tool": "g_tool_2",
+  "selected_work_object": null,
+  "flange_to_tcp_transform": null,
+  "robot_joint_order": ["J1", "J2", "J3", "J4", "J5", "J6"],
+  "robot_joint_angles_deg": [1.4, 42.7, -107.6, 30, -30, -68],
+  "robot_joint_torque_values_nm": [-2.5, -117, 17, -2.7, -0.4, 0.16],
+  "joint_torque_context": "Recorded as robot J1-J6 torque values from operator wording; measured versus model-estimated channel is unconfirmed",
+  "hardware_accessed": false,
+  "motion_commanded": false,
+  "ready_for_execution": false,
+  "limitations": [
+    "Manual single snapshot, not a time series, SDK capture or execution anchor",
+    "Base, World or Work-object display frame is unconfirmed",
+    "HMI A/B/C to SDK RPY mapping is unconfirmed; preserve original labels",
+    "g_tool_2 geometry and selected work object are unknown",
+    "Robot joint torque is not TCP wrench or leg joint torque",
+    "Current hip/knee geometry, rigid fixture transform and usable joint ranges remain incomplete"
+  ]
+}
