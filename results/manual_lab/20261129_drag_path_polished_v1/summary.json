@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "status": "POLISHED_FOR_REVIEW",
+  "ok": true,
+  "geometry_reviewable": true,
+  "ready_for_replay": false,
+  "timing_assigned": false,
+  "recorded_timing_used_for_motion": false,
+  "hardware_accessed": false,
+  "source_modified": false,
+  "source_session": "D:\\rr_paper\\results\\manual_lab\\drag_path_20261128T140341Z_48e389b6",
+  "created_utc": "2026-11-29T07:49:27.205016+00:00",
+  "generator_sha256": "3861cbcad047fdd27749b5616a3c2fbd254627b20a869d780765dc40f07441b3",
+  "strength": 10.0,
+  "forced_closure": false,
+  "budgets": {
+    "max_position_change_m": 0.002,
+    "max_orientation_change_deg": 0.5,
+    "max_envelope_expansion_m": 0.0001
+  },
+  "source_point_count": 2502,
+  "source_raw_valid_points": 24143,
+  "source_recording_status": "COMPLETE",
+  "source_manifest_sha256": "307c30abb8d0a6a17ebdf8216c87a3a58574b8873dfd109f2db513bfc75d279a",
+  "verified_source_sha256": {
+    "recorded_tcp.csv": "92358e4a71cdde0a222af4d93ba276049fa3d39a030bd146daf97e77cd14b0bb",
+    "recording_status.json": "fc8ab7bed6b64bb705e69c7b61e63c6695974cb97cb862a0cd165ff1c8baa1cb"
+  },
+  "config_snapshot_sha256": "c301358a9fd801a4d00174783902e61f2c04ec360d73f4513ab34f26c1e453c4",
+  "recorded_source_git": {
+    "commit": "4a9d0eef43c72dc3eb51ad0097e6ab86c60a0ac8",
+    "branch": "paper-personalized-load",
+    "working_tree_status": "?? results/manual_lab/drag_path_20261128T135658Z_0cb046a3/\n?? results/manual_lab/drag_path_20261128T140332Z_bc9f7837/\n?? results/manual_lab/drag_path_20261128T140341Z_48e389b6/"
+  },
+  "source_bounds_m": {
+    "min": [
+      0.7074197122262311,
+      -0.09054790069469078,
+      0.26724507572749334
+    ],
+    "max": [
+      0.869717259236926,
+      0.864953268304834,
+      0.8550010528911367
+    ]
+  },
+  "processed_bounds_m": {
+    "min": [
+      0.7074109103508557,
+      -0.0905578855440922,
+      0.2672315633761972
+    ],
+    "max": [
+      0.8697174914329462,
+      0.8649552128924662,
+      0.8550011602512607
+    ]
+  },
+  "source_extents_m": [
+    0.16229754701069488,
+    0.9555011689995248,
+    0.5877559771636434
+  ],
+  "processed_extents_m": [
+    0.1623065810820905,
+    0.9555130984365584,
+    0.5877695968750636
+  ],
+  "extent_change_m": [
+    9.034071395630505e-06,
+    1.1929437033653123e-05,
+    1.3619711420220781e-05
+  ],
+  "raw_recorded_extents_m": [
+    0.16231246681997702,
+    0.9557037769931088,
+    0.5879885933629537
+  ],
+  "extent_change_from_raw_m": [
+    -5.885737886512921e-06,
+    -0.00019067855655041654,
+    -0.00021899648789014403
+  ],
+  "closures": {
+    "source": {
+      "position_m": 0.021228547270732197,
+      "orientation_deg": 9.760181163643454
+    },
+    "processed": {
+      "position_m": 0.021228547270732197,
+      "orientation_deg": 9.760181163643457
+    }
+  },
+  "anchors": [
+    {
+      "source_point_index": 0,
+      "source_csv_row": 2,
+      "path_u": 0.0,
+      "labels": [
+        "start"
+      ]
+    },
+    {
+      "source_point_index": 749,
+      "source_csv_row": 10317,
+      "path_u": 0.3099971692116865,
+      "labels": [
+        "minimum_base_x"
+      ]
+    },
+    {
+      "source_point_index": 816,
+      "source_csv_row": 10519,
+      "path_u": 0.33661340038371734,
+      "labels": [
+        "maximum_base_z"
+      ]
+    },
+    {
+      "source_point_index": 1299,
+      "source_csv_row": 16356,
+      "path_u": 0.5186949253545267,
+      "labels": [
+        "maximum_base_y"
+      ]
+    },
+    {
+      "source_point_index": 1956,
+      "source_csv_row": 20909,
+      "path_u": 0.7734571170867311,
+      "labels": [
+        "maximum_base_x"
+      ]
+    },
+    {
+      "source_point_index": 2030,
+      "source_csv_row": 21068,
+      "path_u": 0.8006886940910316,
+      "labels": [
+        "maximum_rotation_from_start"
+      ]
+    },
+    {
+      "source_point_index": 2464,
+      "source_csv_row": 22827,
+      "path_u": 0.9848826008145816,
+      "labels": [
+        "minimum_base_y"
+      ]
+    },
+    {
+      "source_point_index": 2493,
+      "source_csv_row": 23100,
+      "path_u": 0.9972892713546816,
+      "labels": [
+        "minimum_base_z"
+      ]
+    },
+    {
+      "source_point_index": 2501,
+      "source_csv_row": 24144,
+      "path_u": 1.0,
+      "labels": [
+        "end"
+      ]
+    }
+  ],
+  "audit": {
+    "max_position_change_m": 0.0015504849596210696,
+    "position_error_bound_method": "per-source-interval polynomial norm extrema, floating-point roots",
+    "position_error_at_u": 0.45697792837121964,
+    "max_orientation_change_deg": 0.4106062581346081,
+    "orientation_error_bound_method": "sampled at validation grid plus every source node",
+    "validation_point_count": 22501,
+    "envelope_expansion_m": 1.3512351296152136e-05,
+    "envelope_method": "cubic derivative roots and knots",
+    "source_position_length_m": 3.0305712902545126,
+    "processed_position_length_m": 2.9523059556214983,
+    "source_rotation_length_rad": 6.483269271414701,
+    "processed_rotation_length_rad": 6.272323783561729
+  },
+  "output_point_count": 4008,
+  "method": "constrained second-derivative regularization followed by C2 geometric interpolation",
+  "rotation_chart_limit_deg": 170.0,
+  "source_timing_used_for_smoothing": false,
+  "limitations": [
+    "Smoothing does not prove compatibility with the external leg's exact constraint manifold.",
+    "No time law, velocity, acceleration or robot execution support is assigned.",
+    "Actual open endpoints are retained; no cycle-closing motion was fabricated."
+  ],
+  "generated_files_sha256": {
+    "processed_path_points.csv": "68f42dcc2b0d2ab494a8774e20ed48e4a568c62e59deccfe22c2ccd3d45f5609",
+    "geometry.json": "96f2786310775c0d13260f1274e034f1a508b506c1c57a4cff223408ac554da1",
+    "shape_comparison.png": "14051f9c7c758c7071db6ed4e0301532b40cec0517104788e3b53937a78be8d4",
+    "orientation_comparison.png": "910556407e4c9877b42e1dcd2a17bc6ded616fc0e75000ca2a06dd715120d697",
+    "editing_deviation.png": "dcccee2a636c22c9ca01e227a178a22e135e018177656ddff0934ae6aeccd28f"
+  }
+}

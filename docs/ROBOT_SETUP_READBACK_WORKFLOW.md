@@ -31,4 +31,4 @@ SDK中的米、弧度和完整矩阵避免了手抄HMI A/B/C顺序不明的问�
 
 `CAPTURE_COMPLETE`仅表示所需读取与清理完成；`CAPTURE_INCOMPLETE`表示仍有缺项，其他状态在JSON中说明原因。任何状态的`ready_for_execution`都为false。工具几何读通后，继续按[带腿几何规划](RIGID_LEG_GEOMETRY_WORKFLOW.md)补足假腿轴线与夹具约束，再形成适用路径。
 
-离线36项检查与本机网络预检结果见[验证记录](validation/ROBOT_SETUP_READBACK_2026-11-28.md)；当前尚无旧实验电脑的新现场读取结果。
+离线36项检查与本机网络预检结果见[验证记录](validation/ROBOT_SETUP_READBACK_2026-11-28.md)。随后旧实验电脑已回传[不完整读取报告](../results/manual_lab/robot_setup_20261128T130018Z_1f1ba266/robot_setup.json)：缓存状态有效，若干Frame矩阵校验未通过，不能称为完整标定。当前拖动路径处理不依赖该独立报告为COMPLETE。

@@ -4,6 +4,8 @@
 
 **仓库入口：[文档索引](docs/INDEX.md) · [实验结果索引](docs/RESULTS_INDEX.md)。** 当前现场状态、下一步操作、历史证据和离线参考已分开列出。
 
+**11月29日：最新拖动路径已复核并生成[6D轻修预览](results/manual_lab/20261129_drag_path_polished_v1/README.md)。** 位置最大修改1.55mm、姿态0.411°，保持三维去回分支与实测端点；端点仍差21.23mm/9.76°。时间尚未分配，当前先查看[复核与处理记录](docs/lab/DRAG_PATH_REVIEW_2026-11-29.md)，不重复录制或直接回放。
+
 采路径会顺手保存能读到的起始工具/坐标元数据，无需先另跑读取。独立的`read_robot_setup.cmd`保留作诊断，见[读取步骤](docs/ROBOT_SETUP_READBACK_WORKFLOW.md)。拖动不可用时的[静态几何规划](docs/RIGID_LEG_GEOMETRY_WORKFLOW.md)保留为备用路线。
 
 **历史结果：连接后10秒静止采集已完成，无需重复。** 18:31记录含501条有效受力数据，就绪后无失效，见[回传复核](docs/lab/CONNECTED_STATIC_REVIEW_2026-11-22.md)。操作者此前确认可顺畅带腿拖动，但假腿ADS采集尚无新的完整成功证据。[带腿参考与联合采集计划](docs/REFERENCE_AND_COMBINED_CAPTURE_PLAN.md)中的复测、示教和运动均为暂停后的恢复计划，当前不执行。10厘米/10秒仍是离线参考，尚无可执行刚性连接轨迹。
