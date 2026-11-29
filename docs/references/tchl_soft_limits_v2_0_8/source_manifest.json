@@ -1,0 +1,71 @@
+{
+  "source_archive": "ezyZip.zip",
+  "archive_sha256": "552c9a52451eb4129082c78ba73875f5e3f973da0c6820fdb21b10641eba58bd",
+  "zip_entry_index": 27,
+  "zip_entry_name": "TCHL力矩控制_项目资料/01_说明书/TCHL_ECat协议说明书V2.0.8.pdf",
+  "original_pdf_sha256": "e012b9f80892ef48909a02c2acaf2439a18fcbd268da7122dc506a93aace0fab",
+  "original_pdf_size_bytes": 4920673,
+  "manual_version": "TCHL_ECat V2.0.8",
+  "pages": [
+    {
+      "pdf_page": 23,
+      "printed_page": 16,
+      "image": "page_023.png",
+      "image_sha256": "d474e7b079e2835c967ed867b756ec087ca896ef12764e013e3261293834ee2e"
+    },
+    {
+      "pdf_page": 28,
+      "printed_page": 21,
+      "image": "page_028.png",
+      "image_sha256": "ee073325c75fdc97f7ca8ed6332653f236b83477ab32927d99a8f959411cfd07"
+    },
+    {
+      "pdf_page": 30,
+      "printed_page": 23,
+      "image": "page_030.png",
+      "image_sha256": "ea359104d88b2dc92866aec5e180b7e67c62fdec72dfd165f46624dd6e7562f1"
+    },
+    {
+      "pdf_page": 32,
+      "printed_page": 25,
+      "image": "page_032.png",
+      "image_sha256": "f125cd2462e5cc4e2ae44704675becd4eac257bcad513de82e7fa16a311c5e21"
+    },
+    {
+      "pdf_page": 60,
+      "printed_page": 53,
+      "image": "page_060.png",
+      "image_sha256": "4df7dc99302dd833942b922bec5eec812b98b67e5ac5ab088b73884744292e8e"
+    },
+    {
+      "pdf_page": 67,
+      "printed_page": 60,
+      "image": "page_067.png",
+      "image_sha256": "909b4799cd7aad5c4c2d3a2c318835b12b95fda395228658b360a4ce927a90f6"
+    },
+    {
+      "pdf_page": 68,
+      "printed_page": 61,
+      "image": "page_068.png",
+      "image_sha256": "30613a6ac937bf77166a4aac5790f0ba5011974af49d55a11a6439537a99ea04"
+    },
+    {
+      "pdf_page": 71,
+      "printed_page": 64,
+      "image": "page_071.png",
+      "image_sha256": "8800a4237a1b49451496e50c3c8c1b6a3e2ae36d3737262b307ce70bf7a9cf4c"
+    },
+    {
+      "pdf_page": 88,
+      "printed_page": 81,
+      "image": "page_088.png",
+      "image_sha256": "1e0fbaafcf69e522f597bd268160417e0e4a0f4c47b15f319b2855c9d8defad3"
+    }
+  ],
+  "scope": "Visual excerpts only. These are manufacturer reference pages, not observed hardware state or executable instructions.",
+  "history_sha256": "ca8126ba3cbec1f66dd725bdfcb2d0c26d45e9e6fee69fb5f312bc115d9034ca",
+  "reading_copy_sha256": "a5c6f785483a69de5c12a6f55ea5c0aeef8d2e83f5c3c216b860fa6e4c3f5251",
+  "reading_copy_size_bytes": 4920693,
+  "original_and_reading_copy_equal_before_xref_bytes": 4903521,
+  "reading_copy_note": "The reading copy differs in the xref/trailer region; cause unknown. It is not claimed byte-identical to the original ZIP entry. Content before xref is byte-identical."
+}

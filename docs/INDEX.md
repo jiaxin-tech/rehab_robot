@@ -2,6 +2,8 @@
 
 更新时间：2026-11-29。当前分支：`paper-personalized-load`。
 
+**本轮：进一步收紧膝伸直侧边界。** 已按厂家原文整理[限位设置与分组保存步骤](KNEE_EXTENSION_LIMIT_WORKFLOW.md)，补充Pr1.61/313D保存依据；当前六项参数待回传，新下限尚未指定，不沿用历史159870。
+
 **最新：11月28日回传的2502点完整拖动路径已完成[6D轻修](../results/manual_lab/20261129_drag_path_polished_v1/README.md)。** 最大修改1.55mm/0.411°，未分配时间，保留21.23mm/9.76°端点差；当前看[复核报告](lab/DRAG_PATH_REVIEW_2026-11-29.md)，下方保留采集入口。
 
 **11月28日当前：选择原厂拖动采集空间路径，时间后续另配。** 新入口`record_drag_path.cmd`按回车正常结束，不预设录制秒数；保留位置和朝向，按空间变化去除停留重复点，步骤见[拖动采路径](DRAG_PATH_CAPTURE_WORKFLOW.md)。软件不切拖动、不使能或运动；原厂拖动若仍报警需先处理，尚无新现场录制或自动回放结果。
@@ -45,7 +47,7 @@
 
 - [真机操作手册](REAL_ROBOT_RUNBOOK.md)：机器人连接、准备、执行和清理。
 - [刚性连接/带载诊断](LOADED_DIAGNOSTIC_WORKFLOW.md)：连接建档和受力诊断；不授权任意空载曲线回放。
-- [膝伸直端限制流程](KNEE_EXTENSION_LIMIT_WORKFLOW.md)：drive4软限位、反馈和只读核对。
+- [膝伸直端限制流程](KNEE_EXTENSION_LIMIT_WORKFLOW.md)：厂家配置、伸直侧收紧及持久保存；含原文页图与历史版本。
 - [假腿采集失败记录](lab/LEG_CAPTURE_FAILURE_2026-11-22.md)：ADS采集问题与已保留证据。
 - [实验记录模板](templates/LAB_RECORD_TEMPLATE.md)、[刚性连接记录模板](templates/RIGID_SHANK_SETUP_RECORD.md)、[带腿示教记录模板](templates/ACTIVE_LEG_TEACHING_RECORD.md)。
 
