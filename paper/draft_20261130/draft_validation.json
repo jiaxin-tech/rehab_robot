@@ -1,0 +1,87 @@
+{
+  "writing_date": "2026-11-30",
+  "evidence_cutoff": "2026-11-29",
+  "docx_sha256": "055c60003927ffd7fbcf9650f6663c87bde5c99c8531bebb7e019e3e2258e248",
+  "markdown_sha256": "02929d50796db5049632560a32506e2dab4719888df8a9836044a9477bf44aab",
+  "rendered_pages": 11,
+  "rendering": "Native Word page enhanced-metafile rendering to PNG; packaged renderer unavailable because LibreOffice is not installed. No PDF delivered.",
+  "visual_review": "All 11 final pages inspected; tables, figures, equations and references reviewed.",
+  "numbered_equation_groups": 9,
+  "editable_omml_objects": 45,
+  "tables": 4,
+  "figures": 2,
+  "local_links_checked": 84,
+  "method_review": "Independent read-only review found equations consistent; 6D timing law explicitly proposed, not implemented.",
+  "evidence_review": "Original numerical sources and hashes independently checked; no loaded adaptation improvement claimed.",
+  "figures_provenance": [
+    {
+      "output": "figures/path_geometry.png",
+      "output_sha256": "2f8d208ab97d72ca60363c3be90a573f0687d07cf102970b4aea922431219d36",
+      "source": "results\\manual_lab\\20261129_drag_path_polished_v1\\shape_comparison.png",
+      "source_sha256": "14051f9c7c758c7071db6ed4e0301532b40cec0517104788e3b53937a78be8d4",
+      "crop_top_pixels": 66,
+      "operation": "Crop title only; plotted data and axes unchanged"
+    },
+    {
+      "output": "figures/path_deviation.png",
+      "output_sha256": "4692b56ef0dbd57eef8141c968ec47045c96e11ae73e200fa25de680a49a19b8",
+      "source": "results\\manual_lab\\20261129_drag_path_polished_v1\\editing_deviation.png",
+      "source_sha256": "dcccee2a636c22c9ca01e227a178a22e135e018177656ddff0934ae6aeccd28f",
+      "crop_top_pixels": 30,
+      "operation": "Crop title only; plotted data and axes unchanged"
+    }
+  ],
+  "references": [
+    {
+      "number": "1",
+      "doi": "10.1186/1743-0003-6-20",
+      "metadata_source": "https://api.crossref.org/works/10.1186/1743-0003-6-20",
+      "checked_on": "2026-11-30"
+    },
+    {
+      "number": "2",
+      "doi": "10.1155/2011/759764",
+      "metadata_source": "https://api.crossref.org/works/10.1155/2011/759764",
+      "checked_on": "2026-11-30"
+    },
+    {
+      "number": "3",
+      "doi": "10.1109/TRO.2017.2765335",
+      "metadata_source": "https://api.crossref.org/works/10.1109/TRO.2017.2765335",
+      "checked_on": "2026-11-30"
+    },
+    {
+      "number": "4",
+      "doi": "10.7551/mitpress/3206.001.0001",
+      "metadata_source": "https://api.crossref.org/works/10.7551/mitpress/3206.001.0001",
+      "checked_on": "2026-11-30"
+    },
+    {
+      "number": "5",
+      "doi": "10.1109/JPROC.2015.2494218",
+      "metadata_source": "https://api.crossref.org/works/10.1109/JPROC.2015.2494218",
+      "checked_on": "2026-11-30"
+    },
+    {
+      "number": "6",
+      "doi": "10.1177/027836498500400301",
+      "metadata_source": "https://api.crossref.org/works/10.1177/027836498500400301",
+      "checked_on": "2026-11-30"
+    },
+    {
+      "number": "7",
+      "doi": "10.1109/TRO.2018.2819195",
+      "metadata_source": "https://api.crossref.org/works/10.1109/TRO.2018.2819195",
+      "checked_on": "2026-11-30"
+    },
+    {
+      "number": "8",
+      "doi": "10.1126/science.aal5054",
+      "metadata_source": "https://api.crossref.org/works/10.1126/science.aal5054",
+      "checked_on": "2026-11-30"
+    }
+  ],
+  "gpml_year_source": "https://gaussianprocess.org/gpml/",
+  "physical_actions_performed": false,
+  "remaining": "Author/affiliation, final protocol, 6D loaded replay, valid repeated load measurements, independent condition-adaptation outcomes."
+}
