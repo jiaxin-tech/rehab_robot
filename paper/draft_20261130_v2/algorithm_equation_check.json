@@ -1,0 +1,52 @@
+{
+  "scope": "Analytic numerical sanity check of proposed equations only; not a leg model, hardware test, trained optimizer or evidence of load reduction.",
+  "sample_theta_values_are_not_approved_motion_bounds": true,
+  "samples": 100001,
+  "force_example": "f(u)=1+3u^2; exact progress RMS=sqrt(4.8)",
+  "clock_endpoint_speed_and_acceleration_zero": true,
+  "monotone_progress": true,
+  "rows": [
+    {
+      "theta": [
+        0.0,
+        0.0
+      ],
+      "time_rms": 2.4662463763057003,
+      "progress_rms": 2.1908902299264756
+    },
+    {
+      "theta": [
+        -1.0,
+        0.0
+      ],
+      "time_rms": 2.6740312173802017,
+      "progress_rms": 2.190890229927118
+    },
+    {
+      "theta": [
+        1.0,
+        0.0
+      ],
+      "time_rms": 2.267323080773241,
+      "progress_rms": 2.1908902299094577
+    },
+    {
+      "theta": [
+        0.0,
+        -1.0
+      ],
+      "time_rms": 2.528735484475648,
+      "progress_rms": 2.190890229892095
+    },
+    {
+      "theta": [
+        0.0,
+        1.0
+      ],
+      "time_rms": 2.384483068403595,
+      "progress_rms": 2.190890229952582
+    }
+  ],
+  "categorical_times_matern_kernel_min_eigenvalue": 0.3634060615266677,
+  "hardware_accessed": false
+}

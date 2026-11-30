@@ -2,7 +2,7 @@
 
 更新时间：2026-11-30。当前分支：`paper-personalized-load`。
 
-**11月30日：中文论文初稿已完成。** [Word初稿](../paper/draft_20261130/论文初稿.docx)含中英文摘要、方法、实验设计和已归档初步结果；[正文与待补说明](../paper/draft_20261130/README.md)区分当前实现、拟扩展和待实验结果。
+**11月30日：论文已更新为形状与节奏联合优化。** [Word算法修订版](../paper/draft_20261130_v2/论文初稿_算法修订版.docx)补参考来源、联合参数、代理模型、双指标与单因素对照；[版本说明](../paper/draft_20261130_v2/README.md)及[后续代码设计](JOINT_TRAJECTORY_OPTIMIZATION_DESIGN.md)明确尚未实现的部分。旧初稿保留。
 
 **本轮：进一步收紧膝伸直侧边界。** 已按厂家原文整理[限位设置与分组保存步骤](KNEE_EXTENSION_LIMIT_WORKFLOW.md)，补充Pr1.61/313D保存依据；当前六项参数待回传，新下限尚未指定，不沿用历史159870。
 
@@ -38,7 +38,8 @@
 
 ## 论文与算法
 
-- [论文初稿及后续补实验清单](../paper/draft_20261130/README.md)：六维示教几何、轮间节奏适配与末端负荷；正式个体化结果待补。
+- [论文算法修订版](../paper/draft_20261130_v2/README.md)：形状与节奏联合选择、三阶段双指标及当前证据。
+- [联合轨迹优化代码设计](JOINT_TRAJECTORY_OPTIMIZATION_DESIGN.md)：可训练参数、研究身份、模块开发次序；尚未部署。
 - [当前论文与实验工作流](CURRENT_WORKFLOW.md)：研究问题、个性化定义、实验假设和截止日期。
 - [论文架构](PAPER_ARCHITECTURE.md)：论文章节、变量和证据边界。
 - [受力驱动设计审核](FORCE_DRIVEN_DESIGN_REVIEW.md)：受力目标、个性化方法和不可宣称的结论。
