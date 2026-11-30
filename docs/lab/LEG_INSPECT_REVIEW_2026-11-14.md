@@ -45,7 +45,7 @@ Get-ChildItem -LiteralPath $legFiles -File | Get-FileHash -Algorithm SHA256
 Write-Host "本次文件目录：$legFiles"
 ```
 
-核对文件及暂存区后，只`git add -- $legFiles`，沿[原回传流程](../MANUAL_LAB_COMMANDS_2026-11-14.md)提交至`paper-personalized-load`。不要更改原配置文件或把复制的文件重新激活。
+核对文件及暂存区后，只`git add -- $legFiles`，沿[原回传流程](../NEXT_LAB_OPERATIONS.md)提交至`paper-personalized-load`。不要更改原配置文件或把复制的文件重新激活。
 
 ## 对比旧代码与继续诊断
 
@@ -53,6 +53,6 @@ Write-Host "本次文件目录：$legFiles"
 
 旧`6373f95c`中的`inspect_twincat_mapping_readonly.py::inspect`只检查读取长度、解码及变化，不按fault/error中断。它能完成仅表示读取/解码完成。10月16日和17日历史真实报告末帧轴1均为`0x0231 / fault=false / 0x0000`，所以过去记录本身也与今天不同；旧报告没有保存新版全部逐帧原始证据，不能同等强度复核其全部200读。
 
-当前新增`inspect --live --duration-s 10`对应独立诊断用途：继续保存带有当前故障字段的十秒读数，同时明确标记`DIAGNOSTIC_ONLY`，不能进入正常采集/训练或授权运动。原probe/capture守卫没有更改。具体命令见[本地操作清单](../MANUAL_LAB_COMMANDS_2026-11-14.md)。
+当前新增`inspect --live --duration-s 10`对应独立诊断用途：继续保存带有当前故障字段的十秒读数，同时明确标记`DIAGNOSTIC_ONLY`，不能进入正常采集/训练或授权运动。原probe/capture守卫没有更改。具体命令见[本地操作清单](../NEXT_LAB_OPERATIONS.md)。
 
-该扩展后完整离线核心集合525项通过，耗时87.34秒，无失败、错误或跳过；[验证报告](../validation/PAPER_BRANCH_TESTS_2026-11-14_DIAGNOSTIC10S.xml)保留为独立新记录。新增模拟检查覆盖十秒边界、帧数上限、故障字段持续记录、无效时长拒绝及诊断目录不能授权采集，未连接真实硬件。
+该扩展后完整离线核心集合525项通过，耗时87.34秒，无失败、错误或跳过；[验证报告](../validation/README.md)保留为独立新记录。新增模拟检查覆盖十秒边界、帧数上限、故障字段持续记录、无效时长拒绝及诊断目录不能授权采集，未连接真实硬件。

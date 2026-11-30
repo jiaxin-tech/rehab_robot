@@ -1,145 +1,74 @@
-# 真机实验操作手册
+# SDK运行与诊断手册
 
-当前后续操作统一使用[实验操作总手册](NEXT_LAB_OPERATIONS.md)。本页保留SDK、短诊断、停止及历史实现说明；不把后续历史几何段落与新TCP受力流程混用。
+更新：2026-11-30。现场任务从[实验操作总手册](NEXT_LAB_OPERATIONS.md)进入，本页合并SDK、短诊断、停止及故障判据。旧六参数/原候选运动说明已移出当前操作入口，历史来源见[历史索引](HISTORY.md)。
 
-当前正式流程已变更：trajectory.mode=independent_tcp、training.mode=tcp_force，直接由机械臂实测位姿与受力决策，不需要患者几何。原六参数只作离线对照。最新完整操作见 [TCP_FORCE_EXPERIMENT.md](TCP_FORCE_EXPERIMENT.md)。本页后续的 original_candidate、IK/JᵀF 和患者几何段落为历史实现记录，不能作为当前带载操作指令；SDK、短诊断与停止说明仍可参考。
+## 环境与实际控制链路
 
-历史实现说明：以下原候选几何流程已由当前独立 TCP 受力主线替代，保留供旧记录复现，不作为新的正式实验操作。
+Windows x64、Python3.12，SDK位于 `hardware/windows/xcoresdk/`，包括 `xCoreSDK.dll`、`xCoreSDK_python.cp312-win_amd64.pyd` 和类型声明。项目按0.7.0运行；更换SDK、控制代码、TCP、负载或安装后，既往诊断不能直接证明新状态。
 
-更新时间：2026-11-12
+仅新建环境时在仓库根目录执行：
 
-所有命令在仓库根目录的 PowerShell 中执行。真机实验必须由现场操作员执行，运动区域清空，急停可用，机器人状态和控制器报警可见。
-
-## 1. 当前控制链路
-
-当前使用仓库内置的 ROKAE xCoreSDK 0.7.0 Windows 运行时。轨迹先经过起始锚点、安全审核和 TCP 位姿生成，再转换成 16 元素齐次矩阵，进入实时 Cartesian schedule。SDK 通过 setControlLoopCar(callback)、startMove(cartesianPosition) 和 startLoop(False) 启动 1 ms callback；callback 按当前轨迹时间在相邻、已持久化且已准入的目标之间连续插值平移，姿态必须固定，状态流读取实际 TCP 位姿。主线程会在前一端点到达前持久化并准入下一端点，未准入时 callback 不得向该端点插值。状态接收使用零超时 SDK 队列轮询，避免正超时的 pybind 调用占住 GIL 并饿死 1 kHz callback。结束时依次执行 setFinished、等待 callback 静止、stopLoop、stopMove。
-
-这是 TCP 笛卡尔位置控制，不是关节角控制、普通 NRT moveAppend 控制，也不是力控制。
-
-## 2. 安装与 SDK
-
-要求 Windows x64、Python 3.12：
-
-~~~powershell
+```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-win-py312.lock.txt
-$env:PYTHONUTF8 = '1'
-~~~
+```
 
-SDK 文件位于 hardware/windows/xcoresdk：xCoreSDK.dll、xCoreSDK_python.cp312-win_amd64.pyd 和 .pyi 类型声明。SDK 版本必须为 0.7.0；替换 SDK 后必须重新做实时链路诊断。
+已有环境直接使用 `.venv\Scripts\python.exe`。环境安装不会设置控制器工具、负载、模式或网卡。现场配置按实际IP、本机网卡、TCP、工具负载、坐标、工作空间和监控限制核对；不能复制名义参数冒充标定。
 
-## 3. 配置
+现行执行器使用实时笛卡尔位置控制：准入目标进入SDK Cartesian schedule，1 ms callback在已持久化并准入的目标之间插值平移。当前要求固定朝向；不是关节角控制、实时力控制或已完成的六维可变朝向回放。状态接收使用零超时队列轮询，受力查询独立记录时效与清理。名义1 ms周期不等于已证明硬实时。
 
-只修改 config/experiment.json。现场必须核对机器人 IP、本机网卡 IP、robot_class、碰撞源、TwinCAT/ADS DLL 路径、实时滤波频率、网络容忍度、运动限制和采集参数。
+## 只读诊断怎样判定
 
-~~~powershell
-python -m scripts.lab_session check --config config/experiment.json
-~~~
+`diagnose_robot`支持状态、受力和对齐诊断；`lab_session observe`保存联合观测。程序不发运动目标，但SDK连接与断开可能影响原厂会话，同一设备不要并行运行多套SDK程序。具体本次配置与入口见[总手册](NEXT_LAB_OPERATIONS.md)。
 
-出现 blocker 不得运动。check、prepare、run 会检查现场 ADS DLL；纯离线调用 check_config 可以只做结构检查。
+不能只凭查询均值或文件存在判通过。应核对有效样本数、启动前后状态、`ever_ready`、就绪后失效、状态/力时龄、两者时差、最大间隔、首个故障以及正常断连。无接触偏置需独立确认；带腿受载时不把均值清零。
 
-## 4. 静态观测和准备
+## 空载毫米级实时链路
 
-先进行不发送运动的观测：
+仅在机械臂与假腿/人体脱开、现场确认基座+Z毫米位移与返回可行、停止手段可用时使用。准备读取当前位置并冻结计划，不运动，每次新目录：
 
-~~~powershell
-python -m scripts.lab_session observe --config config/experiment.json --session results/observe_YYYYMMDD_01 --duration 30
-~~~
+```powershell
+$rtSession = 'results/manual_lab/' + (Get-Date -Format 'yyyyMMdd_HHmmss') + '/rt_link_1mm'
+& .\.venv\Scripts\python.exe -X utf8 -m scripts.test_realtime_motion prepare --session $rtSession --step-mm 1
+```
 
-检查状态流和力流持续健康、robot_timing.ever_ready 为 true、invalid_after_ready 为 0、年龄和状态力时间差没有持续超限、没有 fatal_error、样本数不为 0。
+核对 `PREPARED`、起点、工具、预览与现场条件后，下面命令才真实运动：
 
-再生成正式轨迹但不运动：
+```powershell
+& .\.venv\Scripts\python.exe -X utf8 -m scripts.test_realtime_motion run --session $rtSession --live --confirm-unloaded --operator-confirmation "I CONFIRM SUPERVISED SLOW ROBOT MOTION"
+```
 
-~~~powershell
-python -m scripts.lab_session prepare --config config/experiment.json --session results/round_YYYYMMDD_01
-~~~
+默认测试为1 mm、约11 s的五次平滑闭合往返，允许位移范围0.5至2.0 mm。判通过须有 `COMPLETE`、实际运动、正向与返回反馈验证、轨迹完成原因及同会话清理；callback启动或命令日志存在不能单独证明运动。失败换新目录重新准备，不扩大位移或门限。
 
-检查 round_status.json 为 PREPARED 且 blockers 为空；检查 preview/trajectory_preview.csv 的起点、终点、方向、范围和 TCP 朝向。prepare 后不要移动机器人，不要改变 TCP、工具、负载或假腿安装状态；有任何变化都要新建 session 并重新 prepare。
+整条旧90秒空载流程集中在[空载曲线步骤](TAUGHT_TRAJECTORY_WORKFLOW.md)。它的固定朝向曲线不能带腿使用；空载运动完成与完整受力测量也应分别判定。
 
-轨迹方向由 `config/experiment.json` 的 `frame` 定义。两条配置向量表示康复坐标正 X、正 Z 在机器人基坐标系中的方向；实际运动方向还取决于预览中的 `delta_x_R/delta_z_R` 正负。当前参考主行程 `delta_x_R<0`，所以 `[0,-1,0]` 将主行程映射为基座 `Y+`。方向调整后必须核对预览中 `tcp_x_base/tcp_y_base/tcp_z_base` 的最小值、最大值和首段变化，再新建毫米级或空载会话验证。
+## 首个故障与停止
 
-`trajectory.target_peak_tcp_z_base_m` 是基座坐标系绝对 Z 峰值要求，单位为米。默认模式只检查原候选是否达到，不自动缩放。TCP 原点由每次 prepare 捕获，原 CSV 复制为 original_candidate.csv，再通过已有转换生成 TCP。候选时间和曲线不变，朝向固定。改配置、移动机器人或改变 TCP 后须新建会话；被动腿初始状态不覆盖 calibration.*.zero_counts。
+| 现象 | 核对依据 | 处理原则 |
+|---|---|---|
+| 起点或朝向不匹配 | 当前状态、`anchor.json`、准备后是否移动或换工具 | 新目录重新准备，不扩大起点容差 |
+| 状态陈旧、力陈旧或查询超时 | 原始时刻、间隔、原生查询耗时、对齐记录 | 不跨缺口填补或加宽限时掩盖失效 |
+| `19-kInstabilityDetection`、命令迟到 | 首条控制器报警、callback/dispatch时序、主机负载 | 主机100 ms端点预算不能替代控制器1 ms连续供包 |
+| 碰撞、力或力矩超限 | 实际接触、工具负载、坐标/参考点及原始受力 | 不提高限制硬跑，不以清零隐藏负荷 |
+| 已记录命令但机器人不动 | 实际TCP反馈、控制器模式、权限及报警 | 发送意图不等于派发，派发不等于运动 |
+| 假腿刷新超时 | 原始ADS读取、刷新位与进度诊断 | 先独立复测，不猜PDO偏移或跳过故障检查 |
 
-旧联动的实测关节起点、膝相位平移、髋幅值求解和空载 Z 缩放不参与默认模式。当前原候选 24 s/401 点，按旧锚点复算峰值约 0.5282 m，达不到 0.9 m 且超出保守速度/加速度限制。先按原方法完善候选，不能修改预览或放宽限值绕过 blocker。
+健康、日志、碰撞或SDK错误触发停止后，保留整个会话。正常结束次序包括callback完成、确认停稳、停止实时循环和运动，再退出RT、断开；必须检查清理证据。若设备仍在动或正常停止无效，按现场原厂停止/急停处理，程序返回不等于物理停稳。
 
-## 5. 实时链路诊断
+## 可选空载回位
 
-完整实验前必须先做 0.5--2.0 mm 的独立诊断，推荐 1 mm。
+`scripts.restore_session_tcp`保留为单独工具。只有已脱开假腿/人体、现场监督且旧路径仍畅通时，才从新读取的位置准备逆序小分段。默认要求当前位置靠近源会话冻结路径，不提供避障；直接直线方案不作为常规恢复步骤。先检查完整路线、姿态和工作空间，再由操作者显式运行，不自动接在故障处理后。
 
-准备阶段不发运动：
+该工具限定分段和速度，并在段间核对新的TCP状态、力与清理。源文件存在不证明路线可达；当前位置、TCP或工具变化后新建回位会话。挂腿情况下不使用此空载回位工具。
 
-~~~powershell
-python -m scripts.test_realtime_motion prepare --session results/rt_link_YYYYMMDD_01 --step-mm 1
-~~~
+## 证据与代码检查
 
-人工确认空载、运动区域清空、急停可用，并确认基座 +Z 方向的 1 mm 位移安全。然后明确启动真机运动：
+保留状态JSON、报告、anchor、预览、完整dispatch、原始机器人状态/受力/查询事件、配置和提交号，台架采集另保留leg原始与stderr。所有实验从新目录开始，原始失败不改写成成功。
 
-~~~powershell
-python -m scripts.test_realtime_motion run --session results/rt_link_YYYYMMDD_01 --live --confirm-unloaded --operator-confirmation "I CONFIRM SUPERVISED SLOW ROBOT MOTION"
-~~~
+离线检查使用：
 
-成功必须同时满足：status.json 为 COMPLETE；motion_commanded 为 true；stop_reason 为 trajectory_completed；commands_dispatched 大于 0；far_verified 和 return_verified 都为 true；实际 TCP 位移接近 1 mm；横向位移和姿态误差在限制内；同会话清理完成。
+```powershell
+& .\.venv\Scripts\python.exe -m pytest -c pytest-core.ini -q
+```
 
-只有 callback 运行、发送日志存在或 COMPLETE 字样，不能单独证明机器人实际运动成功，必须检查反馈位姿。诊断失败后不要复用 session，必须新建目录并重新 prepare。
-
-## 6. 空载实验
-
-空载保留当前 TCP 工具和负载，拆除假腿，不启动 TwinCAT/ADS 假腿采集。先准备：
-
-~~~powershell
-python -m scripts.lab_session prepare --config config/experiment.json --empty-load --session results/empty_load_YYYYMMDD_01
-~~~
-
-检查 preview/trajectory_preview.csv、original_candidate.csv、tcp_plan.json、tcp_trajectory.csv、tcp_safety.json 和 blocker。默认模式不产生历史 empty_load_retiming.json。仅在 blockers 为空且现场核对通过后运动：
-
-~~~powershell
-python -m scripts.lab_session run --config config/experiment.json --empty-load --session results/empty_load_YYYYMMDD_01 --live
-~~~
-
-成功至少需要 EMPTY_LOAD_COMPLETE、完整 dispatch.csv、反馈轨迹符合预览、无未解释报警或安全事件、实时控制清理完成。空载完成不等于假腿联动通过。
-
-## 7. 假腿正式实验
-
-安装假腿后核对编码器零位、方向、量程、ADS 通信、被动未使能和安全状态。传感器只用于台架验证与保护，无需与名义起始角相同，不进入正式训练。固定连接几何、髋中心、有效长度、力坐标/参考点/符号、补偿和时序标定填写在 robot_observation；缺失时阻止正式实验。安装或零位变化后重新观测并 prepare。
-
-~~~powershell
-python -m scripts.lab_session prepare --config config/experiment.json --session results/round_YYYYMMDD_01
-python -m scripts.lab_session run --config config/experiment.json --session results/round_YYYYMMDD_01 --live
-~~~
-
-运行时确认假腿物理角度在标定范围、准备后起点未变化、机器人状态/力/碰撞/日志健康。正常采集状态为 CAPTURE_COMPLETE，training_status 还须为 COMPLETE；run 结束自动调用原六参数/物理预测/残差 GP/Greedy，不受历史 training.enabled 开关影响。TCP 反馈及原始腿数据应覆盖完整运动。
-
-若每次以当前 TCP 为起点：
-
-~~~powershell
-python -m scripts.lab_session run --config config/experiment.json --from-current --session results/current_YYYYMMDD_01 --live
-~~~
-
-该入口会新建 session、捕获当前位姿并生成相对轨迹，不要复用旧 session。
-
-带腿 prepare 将轴1/轴4初始状态写入 leg_start_origin.json，仅用于被动状态及准备后移动检查，不作为 TCP 规划起点，不重写全局编码器零点。准备后假腿被移动时换新 session，不扩大起点容差继续。
-
-本模式不检查假腿是否跟踪名义关节曲线，台架保护仍检查物理范围、故障、未使能状态、采样新鲜度和关节力矩。正式六参数学习只从机械臂实测位姿和外力经原 IK/JᵀF 观测方程构造输入；原点力模型未覆盖的自由力矩/出平面受力会拒绝。后续 repeat --trained 按原候选 ID 准备下一轮，保留原 STOP 和重复限制。见[原候选实验](INDEPENDENT_TCP_EXPERIMENT.md)。
-
-## 8. 停止、故障和证据
-
-状态或力过期、碰撞事件、假腿采样过期、实时目标迟到、日志故障或 SDK 错误都应停止本轮。软件停止不能替代急停和控制器保护，不要在真机运动中主动制造断网或 SDK 故障。
-
-若出现 `19-kInstabilityDetection`，含义是控制器连续多个周期未收到新命令。`motion.max_command_lateness_s` 是主机端轨迹端点门限，不能替代控制器的 1 ms 供包要求；不要通过增大 100 N 力限或盲目提高网络容差继续运行。保留该 session，检查 `dispatch.csv` 的端点迟到、机器人状态查询耗时和系统负载，并用新 session 复测。
-
-若一轮被现场急停、需要回到该轮保存的起始 TCP，不要发一个跨越数百毫米的直接 jog。使用 `scripts.restore_session_tcp prepare` 重新读取当前位置，要求当前位置在该轮冻结预览路径 10 mm 内，然后生成不超过 4 mm 的逆序 MoveL 分段。若当前位置不在旧路径附近、但当前位置和整条直线走廊都已确认位于无障碍的受审工作空间，可在 `prepare` 时显式增加 `--direct`，从实测位置生成通往源会话 TCP 的直线小分段；该模式不提供避障，也不会接受与目标工具朝向相差超过 0.02 rad 的起点。`run` 固定使用 10% 速度，切换 NRT 模式后会重新建立状态流；每段下发冻结的绝对路点，并且只有新状态序列确认 TCP 到位后才允许进入下一段。每段前后还会复核状态、工作空间和 100 N/200 Nm 主机力门限；控制器碰撞保护和现场急停仍必须有效。回位会话同样单次使用，prepare 后位置变化需新建会话。
-
-正常结束顺序是：callback 返回 setFinished，等待 callback 确认和静止，调用 stopLoop，再调用 stopMove，然后退出 RT、下电并断开。
-
-每轮保留 round_status.json 或 status.json、report.md、anchor.json、preview、dispatch.csv、robot 状态/力/清理事件、正式实验的 leg/leg.csv 和 stderr、配置副本、git commit 和现场时间。dispatch.csv 只能证明主机记录了发送动作，必须结合机器人反馈和控制器报警判断是否真的运动。
-
-## 9. 代码验证
-
-连接真机前运行：
-
-~~~powershell
-python -m pytest -c pytest-core.ini -q
-~~~
-
-results/rt_link_004/ 是已完成的 1 mm 实时诊断证据。代码、SDK、配置、TCP、负载或安装状态改变后，必须重新做短诊断。
-
+测试验证代码行为，不作为真机可行或优化收益。日期实验记录见[结果索引](RESULTS_INDEX.md)，旧调试参数和已合并手册见[历史索引](HISTORY.md)。

@@ -1,0 +1,2980 @@
+{
+  "schema_version": 1,
+  "created_on": "2026-11-30",
+  "scope": "Historical real lab, failed and diagnostic sessions previously expanded under results; no claim of synthetic data.",
+  "source_commit": "c74eb7ab",
+  "archive": "legacy_lab_sessions_20261130.zip",
+  "files": {
+    "results/current_001/anchor.json": {
+      "size_bytes": 1259,
+      "sha256": "1448cc2b85b45b94d397a094489886d4f6bf36f94fdd3c55a4750e1102b3b2e0"
+    },
+    "results/current_001/leg/capture_stderr.log": {
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/current_001/leg/leg.csv": {
+      "size_bytes": 4855,
+      "sha256": "4269e1a49c673ee8c3b8e8729876b1d3bec4bd13e77666809180747e16092c55"
+    },
+    "results/current_001/preview/acceleration_time.png": {
+      "size_bytes": 79033,
+      "sha256": "a1914ee1a8e29893c13caee781658cc0cb3cfabd3edc0eaff675765d8b451b39"
+    },
+    "results/current_001/preview/preview_metadata.json": {
+      "size_bytes": 5474,
+      "sha256": "5ea546068875e24b37fa73ad22a14cca6b8b1e112d65fb61a27ce0a882d4d0b8"
+    },
+    "results/current_001/preview/speed_time.png": {
+      "size_bytes": 60106,
+      "sha256": "2e7db220bd68686f681fd14bb47dc135b75843be7921d1c29afcb9fe700fa6df"
+    },
+    "results/current_001/preview/trajectory_3d.png": {
+      "size_bytes": 151111,
+      "sha256": "f001178c1cc65440498bfb8f7c3d72e651b487433cc5d17dada4e80c6d2bb0c9"
+    },
+    "results/current_001/preview/trajectory_preview.csv": {
+      "size_bytes": 178945,
+      "sha256": "d2b9728de4b39ee0d5780060b691dfa44320baa01c5274bca2bf909920b42edf"
+    },
+    "results/current_001/preview/xyz_time.png": {
+      "size_bytes": 84118,
+      "sha256": "6ee841e2806d084915df2ca7c46e4665a9484b2df788cae185028eeb9b2f8c92"
+    },
+    "results/current_001/report.md": {
+      "size_bytes": 139,
+      "sha256": "842a917a1d39635ad44083ced358b2ccf96b01e3f785313ecc30a9a6f1e13068"
+    },
+    "results/current_001/round_status.json": {
+      "size_bytes": 172,
+      "sha256": "5f2f03eef08e678da3438c0cee9766c01b7c3642ab3bee25663105fbe2240e82"
+    },
+    "results/diag_alignment_001/alignment_20261105T115933Z.csv": {
+      "size_bytes": 243024,
+      "sha256": "847087af4c248e625ccf53e84ed4dd19fcbd8c2705db76f7ec23fd56b7382be0"
+    },
+    "results/diag_alignment_001/alignment_20261105T115933Z.json": {
+      "size_bytes": 1798,
+      "sha256": "f3550a310b3d23d24bb4f128728453107331ce824cbf84aec74875cc6150fcbf"
+    },
+    "results/diag_alignment_002/alignment_20261105T120839Z.csv": {
+      "size_bytes": 217752,
+      "sha256": "ce373e38c77f10b6e49b62bbaba4862f7f8a6c267412c92c390ef2b15a9c5591"
+    },
+    "results/diag_alignment_002/alignment_20261105T120839Z.json": {
+      "size_bytes": 1592,
+      "sha256": "6c0d6fa0d10abffa9a43a995209dfc5ffc724279b556beb0461d846f7420fe90"
+    },
+    "results/diag_state_001/state_20261105T115757Z.csv": {
+      "size_bytes": 147295,
+      "sha256": "41fd3297d9a24d5c85e64277f2b31331a2d97b05ed86d8ad614b73807157ef5c"
+    },
+    "results/diag_state_001/state_20261105T115757Z.json": {
+      "size_bytes": 1090,
+      "sha256": "6b3ce8acb072a58e29df97fbbf28e9914f9c710aaf0e7ccdb09989cb2e9ecc62"
+    },
+    "results/diag_state_002/state_20261105T122358Z.csv": {
+      "size_bytes": 147135,
+      "sha256": "dd4d32728aab58e8bc727d6fd3867e91405dd0ebbc07bbdb532eb2d7fd3e16a5"
+    },
+    "results/diag_state_002/state_20261105T122358Z.json": {
+      "size_bytes": 1084,
+      "sha256": "5f0eab348148cdec1ca79721f8186c48b2e23c86337cbb7deb30516f2118eabb"
+    },
+    "results/diag_wrench_001/wrench_20261105T115846Z.csv": {
+      "size_bytes": 172382,
+      "sha256": "982c576dc49fb2a1bd31cf371d7c4fb99ad4b21f9b47689fa87ccc1716630e5c"
+    },
+    "results/diag_wrench_001/wrench_20261105T115846Z.json": {
+      "size_bytes": 515,
+      "sha256": "08c9da33b37576e08be590ff45632f991af5cc1e4f0300533e5adec0f70aff18"
+    },
+    "results/empty_load_001/anchor.json": {
+      "size_bytes": 1253,
+      "sha256": "cb59922e61b83183fb1fa22b3ef07ffea529cee66993fc9ee7cff5650f7e054a"
+    },
+    "results/empty_load_001/console.log": {
+      "size_bytes": 2832,
+      "sha256": "84ac169e8ffe5a3c8e9c9b42bc763293a827c62a1fdebe8f9ae2ff80f45cfe73"
+    },
+    "results/empty_load_001/empty_load_reference.csv": {
+      "size_bytes": 346497,
+      "sha256": "af5760fc243276a44f046e721378810f2495a479651e84ef190f6541b4a69357"
+    },
+    "results/empty_load_001/empty_load_retiming.json": {
+      "size_bytes": 1623,
+      "sha256": "dbdd820adbe891f6eb3afc91f2052542aeae83dc328541e6e336ef259c15f01f"
+    },
+    "results/empty_load_001/empty_load_safety.json": {
+      "size_bytes": 547,
+      "sha256": "bd1db18824ed5b4211acc184cc0f4fcb81c812c9e00f0b77039a989010005541"
+    },
+    "results/empty_load_001/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_001/preview/preview_metadata.json": {
+      "size_bytes": 5440,
+      "sha256": "9bdc55fe8ce28bec60cc5b710716cc16251050c66f0008134cda80a7204be9f5"
+    },
+    "results/empty_load_001/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_001/preview/trajectory_3d.png": {
+      "size_bytes": 151099,
+      "sha256": "4320e18446b461b1a9f296f6d7792de54e31c0b03e28fe15c47329417f7b1550"
+    },
+    "results/empty_load_001/preview/trajectory_preview.csv": {
+      "size_bytes": 188468,
+      "sha256": "2fa038d89049c8c27c680ab80ed2f799a68c10605bc7c43fb8666cf7cb617e49"
+    },
+    "results/empty_load_001/preview/xyz_time.png": {
+      "size_bytes": 86477,
+      "sha256": "88adb6fd83e7d0043dc8293ede4abb90e0435b72e6e3d4869a367e1150879971"
+    },
+    "results/empty_load_001/report.md": {
+      "size_bytes": 568,
+      "sha256": "cf295e1cb7c4e3b97574579aa3530e8486cb92b8d7104df76fade2d722172312"
+    },
+    "results/empty_load_001/robot/aligned_snapshot.csv": {
+      "size_bytes": 28594,
+      "sha256": "0783178bdbae1ee6ba5a8a79f2cd60d86c26fd033730a52cef3d11aaab01f47c"
+    },
+    "results/empty_load_001/robot/metadata.json": {
+      "size_bytes": 18415,
+      "sha256": "a1da28e7405e33caaa097aff12800652c6f91db093b781f1de742c9617aa4713"
+    },
+    "results/empty_load_001/robot/robot_state.csv": {
+      "size_bytes": 123307,
+      "sha256": "475b36f7980f5da447eb46bd5e14cebc4003a71bd83656044748f6c2fce7c0ef"
+    },
+    "results/empty_load_001/robot/robot_wrench.csv": {
+      "size_bytes": 9363,
+      "sha256": "2bfec06dd55c2011f410db65dc95d89623ef1ba04a390069a7b3c1d55997e34d"
+    },
+    "results/empty_load_001/robot/trajectory_command.csv": {
+      "size_bytes": 209,
+      "sha256": "473bb94bb7b56c72a538424e0eccf2e7c98df4b04f1ef83531c37f30c00c00b0"
+    },
+    "results/empty_load_001/robot/wrench_query_events.jsonl": {
+      "size_bytes": 50229,
+      "sha256": "35774b3654e2cc9940d8fd0b5f326abfebf185fdccc192450804cf3e1b228b23"
+    },
+    "results/empty_load_001/round_status.json": {
+      "size_bytes": 3838,
+      "sha256": "c814e6d9f37b8b747532cf0fc1597088527b51ed9f4a9aec9299b978604e4695"
+    },
+    "results/empty_load_002/anchor.json": {
+      "size_bytes": 1252,
+      "sha256": "1e453d43e96a03fce1aa1c0a85f77243de6fc89dff05c8471d2605715a388e6a"
+    },
+    "results/empty_load_002/empty_load_reference.csv": {
+      "size_bytes": 346507,
+      "sha256": "176d14843059ac1cd4a923f09ff34f25c60d1d7da1657b6d59eb160d24f45273"
+    },
+    "results/empty_load_002/empty_load_retiming.json": {
+      "size_bytes": 1625,
+      "sha256": "9b6f84151133a1849cc306fdb329fa10e7eab9bda5e2bce6051ff04b76569303"
+    },
+    "results/empty_load_002/empty_load_safety.json": {
+      "size_bytes": 547,
+      "sha256": "bd1db18824ed5b4211acc184cc0f4fcb81c812c9e00f0b77039a989010005541"
+    },
+    "results/empty_load_002/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_002/preview/preview_metadata.json": {
+      "size_bytes": 5439,
+      "sha256": "ad365f1c5461b404bfed578676f7077b0d9afd2369763d0f4689d11b1beee684"
+    },
+    "results/empty_load_002/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_002/preview/trajectory_3d.png": {
+      "size_bytes": 151063,
+      "sha256": "440bf615dc4bd37c971fe96d43941200b98df9ae73a219c9715389975be08f26"
+    },
+    "results/empty_load_002/preview/trajectory_preview.csv": {
+      "size_bytes": 185388,
+      "sha256": "393fefa2801336e7afb4cb4679f5e4bc4e6ee0904af37f856b6e7efe43ac339f"
+    },
+    "results/empty_load_002/preview/xyz_time.png": {
+      "size_bytes": 86333,
+      "sha256": "2bf1c952974d637d200a283e3b2bbf7f775fcd6da5180798b4354689b3da56f2"
+    },
+    "results/empty_load_002/report.md": {
+      "size_bytes": 847,
+      "sha256": "15c1477f73a7b7b39041fd9fdf1d451fb47dde5286357af8aa8f0780efde59aa"
+    },
+    "results/empty_load_002/robot/aligned_snapshot.csv": {
+      "size_bytes": 27578,
+      "sha256": "71904e1e45f58d2f6604689ff60679b8cab523be1d42bb6a5a2e7f975785c0ef"
+    },
+    "results/empty_load_002/robot/metadata.json": {
+      "size_bytes": 18649,
+      "sha256": "dae3ed7468463da66a94895da6363683c231e4fc1179ccc49f6bc5a6df49f12a"
+    },
+    "results/empty_load_002/robot/robot_state.csv": {
+      "size_bytes": 117985,
+      "sha256": "3275de2454e873084071c33b0d0a67c6c20768112d022c29508c462e1a76af66"
+    },
+    "results/empty_load_002/robot/robot_wrench.csv": {
+      "size_bytes": 5534,
+      "sha256": "22e6ce45d36cd88b356246bd2c7cdc14bb5dc45a1d35c499b8ef8d02c5906504"
+    },
+    "results/empty_load_002/robot/trajectory_command.csv": {
+      "size_bytes": 209,
+      "sha256": "473bb94bb7b56c72a538424e0eccf2e7c98df4b04f1ef83531c37f30c00c00b0"
+    },
+    "results/empty_load_002/robot/wrench_query_events.jsonl": {
+      "size_bytes": 24016,
+      "sha256": "045b00ceedd5d6df826a86c8b0029580e73d06130565c28d55fbdc5878e6b857"
+    },
+    "results/empty_load_002/round_status.json": {
+      "size_bytes": 4127,
+      "sha256": "36fd432f74fe9031f7c18cbfb0051efe6f4c4873ed6d3f21c246b72b53236515"
+    },
+    "results/empty_load_003/anchor.json": {
+      "size_bytes": 1251,
+      "sha256": "625e40a7b5f624340d2b5ce5a0a60a9b914bb045776ad12a1d3750b79b6ac8b1"
+    },
+    "results/empty_load_003/empty_load_reference.csv": {
+      "size_bytes": 346507,
+      "sha256": "176d14843059ac1cd4a923f09ff34f25c60d1d7da1657b6d59eb160d24f45273"
+    },
+    "results/empty_load_003/empty_load_retiming.json": {
+      "size_bytes": 1625,
+      "sha256": "0d7c90b4126dd8bd6326479bda8c77dbc6022b1b4b12f53ea1333f74c18d3857"
+    },
+    "results/empty_load_003/empty_load_safety.json": {
+      "size_bytes": 547,
+      "sha256": "bd1db18824ed5b4211acc184cc0f4fcb81c812c9e00f0b77039a989010005541"
+    },
+    "results/empty_load_003/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_003/preview/preview_metadata.json": {
+      "size_bytes": 5439,
+      "sha256": "5eb9e1bb8318a93b3612b9b2a3c50a51074708d16241549d98540e9794fea29a"
+    },
+    "results/empty_load_003/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_003/preview/trajectory_3d.png": {
+      "size_bytes": 151318,
+      "sha256": "bc433f2526ff093fb32268c7d6acc3a5428ddd51688917a199a27e53e4cb3374"
+    },
+    "results/empty_load_003/preview/trajectory_preview.csv": {
+      "size_bytes": 187610,
+      "sha256": "ba9f8a714b3119f2e6383649b0bb6a59f78f48af7530b9fd569efbd9e9d26eb8"
+    },
+    "results/empty_load_003/preview/xyz_time.png": {
+      "size_bytes": 86291,
+      "sha256": "ea09d4cbe45bb37156565955b2a6b3a6b50eb60f3f76ccd564615fef863716ad"
+    },
+    "results/empty_load_003/report.md": {
+      "size_bytes": 592,
+      "sha256": "b3ece25628faaaf06226e94ffed41529e542944edd9adfff15e46fb21bb52c30"
+    },
+    "results/empty_load_003/robot/aligned_snapshot.csv": {
+      "size_bytes": 27834,
+      "sha256": "5aad444d0a2651de8acfa13732da6e0e9a663d69e6d8891071a8a78c6af2192f"
+    },
+    "results/empty_load_003/robot/metadata.json": {
+      "size_bytes": 22382,
+      "sha256": "ffe0cd647ad57aaf70992cd30dfe6cf2955e90e92c4017dc0260c4387f8e1eb9"
+    },
+    "results/empty_load_003/robot/robot_state.csv": {
+      "size_bytes": 118476,
+      "sha256": "9ad5168c0659d79368050243e3c9c38d03a690498538379e05e47dd0f73201b0"
+    },
+    "results/empty_load_003/robot/robot_wrench.csv": {
+      "size_bytes": 6375,
+      "sha256": "78cd7fce90f7aeb5d60a011206452f1b7f367e6c6e9db66e37fd54d3b1f19e6a"
+    },
+    "results/empty_load_003/robot/trajectory_command.csv": {
+      "size_bytes": 209,
+      "sha256": "473bb94bb7b56c72a538424e0eccf2e7c98df4b04f1ef83531c37f30c00c00b0"
+    },
+    "results/empty_load_003/robot/wrench_query_events.jsonl": {
+      "size_bytes": 64235,
+      "sha256": "b804e982e3b8dfa1d4936e4eca12496a7d245714d7216b8ccb6fadb57a96b8d3"
+    },
+    "results/empty_load_003/round_status.json": {
+      "size_bytes": 3866,
+      "sha256": "e35700b568eb685166b702a2d48f0951ff8768df90d2e5c4aa5d15e9fd708442"
+    },
+    "results/empty_load_004/anchor.json": {
+      "size_bytes": 1256,
+      "sha256": "c941b815473ed44bf10f5e918f9a3fe7850e0d6e01e168c5dc4adb53a113629a"
+    },
+    "results/empty_load_004/empty_load_reference.csv": {
+      "size_bytes": 346507,
+      "sha256": "176d14843059ac1cd4a923f09ff34f25c60d1d7da1657b6d59eb160d24f45273"
+    },
+    "results/empty_load_004/empty_load_retiming.json": {
+      "size_bytes": 1624,
+      "sha256": "694ba54d16070c25b6f7fc880c86d3020c2b9f57a9f9431a3f97f19882aff15c"
+    },
+    "results/empty_load_004/empty_load_safety.json": {
+      "size_bytes": 547,
+      "sha256": "bd1db18824ed5b4211acc184cc0f4fcb81c812c9e00f0b77039a989010005541"
+    },
+    "results/empty_load_004/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_004/preview/preview_metadata.json": {
+      "size_bytes": 5446,
+      "sha256": "93b41a5b5667b06578368b8eaafb719986c4be97eec09b93fe93509ec1451808"
+    },
+    "results/empty_load_004/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_004/preview/trajectory_3d.png": {
+      "size_bytes": 151325,
+      "sha256": "c9f9fccd6bda9e368a1ab33e3eb6802d4ccd4e915cb0df6973cb3b024800f22b"
+    },
+    "results/empty_load_004/preview/trajectory_preview.csv": {
+      "size_bytes": 187817,
+      "sha256": "3b531cf6964f3922e906902cfa9e5c47cdfc6f962f9caab71c361e62da94b8ed"
+    },
+    "results/empty_load_004/preview/xyz_time.png": {
+      "size_bytes": 86411,
+      "sha256": "c295524b798b26704d89d5702f5bec1d48fb4071456a969852b9f99bbe0c5641"
+    },
+    "results/empty_load_004/report.md": {
+      "size_bytes": 495,
+      "sha256": "a290821145a1a817a3bf7b1460adedfcc605d5b4f5f8575999e7424b5b7c8335"
+    },
+    "results/empty_load_004/robot/aligned_snapshot.csv": {
+      "size_bytes": 188,
+      "sha256": "710d1baa319c8163fa9ed8e9597a6c4d63628a14cc0750a7f6e0552c48198e48"
+    },
+    "results/empty_load_004/robot/metadata.json": {
+      "size_bytes": 10144,
+      "sha256": "83341d95c4fec0253c5ec5477c1631092f9e70514209940a7582a5d0dd8a690d"
+    },
+    "results/empty_load_004/robot/robot_state.csv": {
+      "size_bytes": 91,
+      "sha256": "b4261f9aeec79948088ddb2f4ac9d995013ff2675675efea6adf09ca62d99db5"
+    },
+    "results/empty_load_004/robot/robot_wrench.csv": {
+      "size_bytes": 398,
+      "sha256": "f445b805d05e6e0db8e12921a922bebdbbd84f7eedbcd4346bff0e54f309cdcb"
+    },
+    "results/empty_load_004/robot/trajectory_command.csv": {
+      "size_bytes": 209,
+      "sha256": "473bb94bb7b56c72a538424e0eccf2e7c98df4b04f1ef83531c37f30c00c00b0"
+    },
+    "results/empty_load_004/round_status.json": {
+      "size_bytes": 3349,
+      "sha256": "a342e9bfc8c5555e6562e7d55de945bba30b59f96e6eb0715c6f08b5346f1c38"
+    },
+    "results/empty_load_005/anchor.json": {
+      "size_bytes": 1252,
+      "sha256": "cf04be77d00002e05e764e9270aa5f210365ef2286d64cdf3a139ef125d9b930"
+    },
+    "results/empty_load_005/empty_load_reference.csv": {
+      "size_bytes": 346446,
+      "sha256": "c77903d3d1fd038563dbe24f13246ead19043059ec182bb2a4a7e86037238c97"
+    },
+    "results/empty_load_005/empty_load_retiming.json": {
+      "size_bytes": 1622,
+      "sha256": "bba276fae942700e5ab71f5869c3f9cbb74ad16e9d9d26aea35b69734f07c999"
+    },
+    "results/empty_load_005/empty_load_safety.json": {
+      "size_bytes": 547,
+      "sha256": "bd1db18824ed5b4211acc184cc0f4fcb81c812c9e00f0b77039a989010005541"
+    },
+    "results/empty_load_005/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_005/preview/preview_metadata.json": {
+      "size_bytes": 5440,
+      "sha256": "fca35eec42b2c059903aa59ea083112573e2ef4070711a167a7666b263393f13"
+    },
+    "results/empty_load_005/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_005/preview/trajectory_3d.png": {
+      "size_bytes": 151376,
+      "sha256": "14427de122eef53554611d4f10dd2b073037863fc83ab0a7d2f38b32e2da59be"
+    },
+    "results/empty_load_005/preview/trajectory_preview.csv": {
+      "size_bytes": 185768,
+      "sha256": "963511bc4aaa4cd89e99c23537dc10cdc90f0e5afd1e20fda3ce5dff1916f431"
+    },
+    "results/empty_load_005/preview/xyz_time.png": {
+      "size_bytes": 86411,
+      "sha256": "c295524b798b26704d89d5702f5bec1d48fb4071456a969852b9f99bbe0c5641"
+    },
+    "results/empty_load_005/report.md": {
+      "size_bytes": 71,
+      "sha256": "5b09f85c6e1270fe051a63a7f4728fdf829d48096488f1845a2ee832c7da6527"
+    },
+    "results/empty_load_005/robot/aligned_snapshot.csv": {
+      "size_bytes": 27176,
+      "sha256": "2cde036658618a097a45366a5d9b8c5bc77f05c9354d4cab698ce8402e61ed00"
+    },
+    "results/empty_load_005/robot/metadata.json": {
+      "size_bytes": 22268,
+      "sha256": "5d14cd260d6cb5336b729d3133c3b37928d7fa4fedb12606dc1e6df9459846a6"
+    },
+    "results/empty_load_005/robot/robot_state.csv": {
+      "size_bytes": 98851,
+      "sha256": "6d8db6de6ab8f20da0b2e4c045e59242eb6f83af990d7d2315ff9b262f655ecf"
+    },
+    "results/empty_load_005/robot/robot_wrench.csv": {
+      "size_bytes": 9355,
+      "sha256": "c4c18faee0252c97a5f4107ebc4722a6651afd4296efba4628e3d42fd38edfca"
+    },
+    "results/empty_load_005/robot/trajectory_command.csv": {
+      "size_bytes": 412,
+      "sha256": "5a695d32f98275a1dc98775d1d50f9dcdfa4dfa05fc97373e9aef323d11eab06"
+    },
+    "results/empty_load_005/robot/wrench_query_events.jsonl": {
+      "size_bytes": 65148,
+      "sha256": "bbb03a0d35c6ea371078306b7213ed5e25452c768e14aca2abe2aa827830a5e8"
+    },
+    "results/empty_load_005/round_status.json": {
+      "size_bytes": 2109,
+      "sha256": "6fc63645d41a9a5f85d24ed1e81aaadb83be94dc7de638b98913773294f86707"
+    },
+    "results/empty_load_005/running.lock": {
+      "size_bytes": 4,
+      "sha256": "098c34d0a9154864e825ff44ed0b5b70719e84a73bff869369542f813faec4da"
+    },
+    "results/empty_load_006/anchor.json": {
+      "size_bytes": 1254,
+      "sha256": "02f26ecae5b0a3360d0e450e405614e2cfc450c021fbf1b4bbbbb1bdb5e8d81c"
+    },
+    "results/empty_load_006/dispatch.csv": {
+      "size_bytes": 92,
+      "sha256": "1d7d1a5a05f30b2cc9fe8be1162cb2abe871f53bd7c6e79033f15231c7e62af4"
+    },
+    "results/empty_load_006/empty_load_reference.csv": {
+      "size_bytes": 346446,
+      "sha256": "c77903d3d1fd038563dbe24f13246ead19043059ec182bb2a4a7e86037238c97"
+    },
+    "results/empty_load_006/empty_load_retiming.json": {
+      "size_bytes": 1623,
+      "sha256": "54eb87c84375b633ecb1263536f99cb1468506c978afff8c366e311e36b9a1d7"
+    },
+    "results/empty_load_006/empty_load_safety.json": {
+      "size_bytes": 547,
+      "sha256": "bd1db18824ed5b4211acc184cc0f4fcb81c812c9e00f0b77039a989010005541"
+    },
+    "results/empty_load_006/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_006/preview/preview_metadata.json": {
+      "size_bytes": 5442,
+      "sha256": "98f2582f5d0fdadc91656cc41505a080108aab4eade9e4fdb42ae844194e2f7b"
+    },
+    "results/empty_load_006/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_006/preview/trajectory_3d.png": {
+      "size_bytes": 151776,
+      "sha256": "99b490c789776f37c8d4c31d96ed55f11bc845e74397ba11b701df56178ef7d7"
+    },
+    "results/empty_load_006/preview/trajectory_preview.csv": {
+      "size_bytes": 186635,
+      "sha256": "2630ccc9a4e7866510f1b307eaeb1669dcae37fa6d4b79f8651c03ff47236620"
+    },
+    "results/empty_load_006/preview/xyz_time.png": {
+      "size_bytes": 86302,
+      "sha256": "ac5cc4816a7c7a1658d9806e2b8de49e192a764695b7d3bf402c25f5e9c3fac1"
+    },
+    "results/empty_load_006/report.md": {
+      "size_bytes": 682,
+      "sha256": "3cce86baeace28984f82e60b340243dfbecec978fdbf0951845e9a0b6cc5e71e"
+    },
+    "results/empty_load_006/robot/aligned_snapshot.csv": {
+      "size_bytes": 31101,
+      "sha256": "7b5135d6d39d94cb402b4f512e30bcc7eb7485a8d9d7a4fc9edf5f10d77807eb"
+    },
+    "results/empty_load_006/robot/metadata.json": {
+      "size_bytes": 22473,
+      "sha256": "4f59c6a44da74dee4f11604a17b72e5bcf22fe1e946f59f0ebc7a34394941b5b"
+    },
+    "results/empty_load_006/robot/robot_state.csv": {
+      "size_bytes": 136709,
+      "sha256": "d555486e4cbee37807a4ee6640bf23c2ca8c70f1ecddb78dc9b3a797fa5c86a5"
+    },
+    "results/empty_load_006/robot/robot_wrench.csv": {
+      "size_bytes": 9354,
+      "sha256": "222ecbf051b88f489d0203315dfcecb6fff4efd8aa8aef4f5dca5fe41f07a156"
+    },
+    "results/empty_load_006/robot/trajectory_command.csv": {
+      "size_bytes": 412,
+      "sha256": "83bf84b93837ce8c9695b907c94070f0a4ab369432bcef98cd9b9944cc030c63"
+    },
+    "results/empty_load_006/robot/wrench_query_events.jsonl": {
+      "size_bytes": 60722,
+      "sha256": "11e91911e47030b780897bbb971687eccdc1e657ceb1d41d87d6272e7a24d3a8"
+    },
+    "results/empty_load_006/round_status.json": {
+      "size_bytes": 3932,
+      "sha256": "28a090b6ce64dce5ac1536f21981c023be09c257ced39ca84a9a24bdf0564743"
+    },
+    "results/empty_load_007/anchor.json": {
+      "size_bytes": 1256,
+      "sha256": "266824987000c63dcae0837482c0f544b8ade03a55f7f789b9b46e88750daa0f"
+    },
+    "results/empty_load_007/empty_load_reference.csv": {
+      "size_bytes": 346507,
+      "sha256": "176d14843059ac1cd4a923f09ff34f25c60d1d7da1657b6d59eb160d24f45273"
+    },
+    "results/empty_load_007/empty_load_retiming.json": {
+      "size_bytes": 1623,
+      "sha256": "9664cc8f346f30df5b8d8c92112a1b1112cab4bc6ada146a41d998e98f7d75f7"
+    },
+    "results/empty_load_007/empty_load_safety.json": {
+      "size_bytes": 547,
+      "sha256": "bd1db18824ed5b4211acc184cc0f4fcb81c812c9e00f0b77039a989010005541"
+    },
+    "results/empty_load_007/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_007/preview/preview_metadata.json": {
+      "size_bytes": 5447,
+      "sha256": "b501bfab4012232e53e024f547bd462dc5433ab911e63aed9e72ac925f876e96"
+    },
+    "results/empty_load_007/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_007/preview/trajectory_3d.png": {
+      "size_bytes": 151736,
+      "sha256": "e0d59c4ae97713e608a32076894c70be14f69eab4df189d070e9272f6b479940"
+    },
+    "results/empty_load_007/preview/trajectory_preview.csv": {
+      "size_bytes": 187043,
+      "sha256": "732abe1803c5de0aefa7e830e9ee2871e519ca0dbf247aabb2f2a7c863bb884c"
+    },
+    "results/empty_load_007/preview/xyz_time.png": {
+      "size_bytes": 86167,
+      "sha256": "162befa00be91612720393a52f817b9d37b802ac1fba5959dcab96694677a938"
+    },
+    "results/empty_load_007/report.md": {
+      "size_bytes": 837,
+      "sha256": "fb4f1755545684e9670f28789a7ebd8d024a8f642de3989cc384b573c5b5fbb6"
+    },
+    "results/empty_load_007/robot/aligned_snapshot.csv": {
+      "size_bytes": 29813,
+      "sha256": "14f41ea24cef65863dd1e725326f839e4e6a9550862bea3fbf92386a3d1aee04"
+    },
+    "results/empty_load_007/robot/metadata.json": {
+      "size_bytes": 22724,
+      "sha256": "d5efb81379c3c2c1673447a4e7905bfe9d9bc1ffb6739cd8af4034afd632ddb2"
+    },
+    "results/empty_load_007/robot/robot_state.csv": {
+      "size_bytes": 120136,
+      "sha256": "1d8042db7d9e5cbd93bec9ca410333c48e6ff5e403dc90332dabce1703ea46e8"
+    },
+    "results/empty_load_007/robot/robot_wrench.csv": {
+      "size_bytes": 9805,
+      "sha256": "437f5df8216f6440925afc008ef07087408c61c73e779a00c058493f93c9156d"
+    },
+    "results/empty_load_007/robot/trajectory_command.csv": {
+      "size_bytes": 414,
+      "sha256": "18d599832ca14d56548f62ea1a59363b807a596a6ab3eead496dd4f60781c14b"
+    },
+    "results/empty_load_007/robot/wrench_query_events.jsonl": {
+      "size_bytes": 53751,
+      "sha256": "49cf49b1c3c88522ba10ea46715dc5e4648615560d76f13c77ac33790fac988a"
+    },
+    "results/empty_load_007/round_status.json": {
+      "size_bytes": 4107,
+      "sha256": "b6b631d4dac92c241d2d34de28c4ee3c7e4cac977a09197ff5fd4c5409b23bfc"
+    },
+    "results/empty_load_008/anchor.json": {
+      "size_bytes": 1250,
+      "sha256": "d6f26629bc8556891eb04353446f66448e20e31c807527e3ffe60a077ad4b7b7"
+    },
+    "results/empty_load_008/empty_load_reference.csv": {
+      "size_bytes": 346465,
+      "sha256": "9d94704bf07c3eb4bf560bc0e51a5ffed53eb384bb38443814c1610cb0838ce2"
+    },
+    "results/empty_load_008/empty_load_retiming.json": {
+      "size_bytes": 1624,
+      "sha256": "41c7daa22452be81da4be9e47bd3dbfef372ce90842a969657c47b970855a7f5"
+    },
+    "results/empty_load_008/empty_load_safety.json": {
+      "size_bytes": 547,
+      "sha256": "bd1db18824ed5b4211acc184cc0f4fcb81c812c9e00f0b77039a989010005541"
+    },
+    "results/empty_load_008/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_008/preview/preview_metadata.json": {
+      "size_bytes": 5435,
+      "sha256": "33e77b5454f30773350a4a09906a251178d5a8fb8b76b7d5dfe5052aa68e12c3"
+    },
+    "results/empty_load_008/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_008/preview/trajectory_3d.png": {
+      "size_bytes": 151774,
+      "sha256": "a22336d1a6700b0ca60b20c2cc885bc73c6eea0c070aa1f3197c076d80e2ac03"
+    },
+    "results/empty_load_008/preview/trajectory_preview.csv": {
+      "size_bytes": 187433,
+      "sha256": "d1e40125c5299ff2a38b9cd854d07b2f5f6edbf00977be46bd8ca972a0decfb0"
+    },
+    "results/empty_load_008/preview/xyz_time.png": {
+      "size_bytes": 86163,
+      "sha256": "2323ddc0e7ebe111080039f1ffe74207ae95713e912ebd0a259889a1cd0e3a81"
+    },
+    "results/empty_load_008/report.md": {
+      "size_bytes": 591,
+      "sha256": "0e32705d986385d1c5563ff6976c940aaea4a9f3250faebf5ba82fab5ba18462"
+    },
+    "results/empty_load_008/robot/aligned_snapshot.csv": {
+      "size_bytes": 31119,
+      "sha256": "ba5714d2862094418b7f60d11d2b88a26c7c842fba4df5c3615d7ff7c8d2af44"
+    },
+    "results/empty_load_008/robot/metadata.json": {
+      "size_bytes": 22424,
+      "sha256": "4f9e572dd5168dfef84c1ef2ba1a4e89731d721a07a85e62a55c595ea53f45aa"
+    },
+    "results/empty_load_008/robot/robot_state.csv": {
+      "size_bytes": 127370,
+      "sha256": "936b68871c034e96d710148c696375711c5ebfb11c69f95d28933546382963d8"
+    },
+    "results/empty_load_008/robot/robot_wrench.csv": {
+      "size_bytes": 9778,
+      "sha256": "2e8ebf9dbbb8636077864a212207fb8f88cc1168467eb01620a9312f89e290d6"
+    },
+    "results/empty_load_008/robot/trajectory_command.csv": {
+      "size_bytes": 410,
+      "sha256": "8f1779567d028cc6d71803ef59bc88b13dfae5f05a1fe6b136d49a6a3e916215"
+    },
+    "results/empty_load_008/robot/wrench_query_events.jsonl": {
+      "size_bytes": 66997,
+      "sha256": "951c3d68dff3bae2a0c369d869354618c7277e6d9758aaba9c202db245849732"
+    },
+    "results/empty_load_008/round_status.json": {
+      "size_bytes": 3868,
+      "sha256": "7feba79e6a8d7e6dc6bba8ad1b73c40cf384811984c54b2420610120b7548294"
+    },
+    "results/empty_load_009/anchor.json": {
+      "size_bytes": 1254,
+      "sha256": "cf5adb4e8d3a52a29a1c9f8fe6db529049c49227ddc297bd84067453ba67c3cb"
+    },
+    "results/empty_load_009/dispatch.csv": {
+      "size_bytes": 92,
+      "sha256": "6095f0eb4c5d68a9bb393c328d4623c386c3cfffae4915324218ab102c6dbb51"
+    },
+    "results/empty_load_009/empty_load_reference.csv": {
+      "size_bytes": 346507,
+      "sha256": "176d14843059ac1cd4a923f09ff34f25c60d1d7da1657b6d59eb160d24f45273"
+    },
+    "results/empty_load_009/empty_load_retiming.json": {
+      "size_bytes": 1624,
+      "sha256": "70742c7cac5b095b84f820bbbafcb5a45df34de8a635898d1b6695b76e5ad9c8"
+    },
+    "results/empty_load_009/empty_load_safety.json": {
+      "size_bytes": 547,
+      "sha256": "bd1db18824ed5b4211acc184cc0f4fcb81c812c9e00f0b77039a989010005541"
+    },
+    "results/empty_load_009/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_009/preview/preview_metadata.json": {
+      "size_bytes": 5442,
+      "sha256": "2460f0f67572c754c421abb789dc0a7f2032b96dcd765d4ccad7bc11bafad5d7"
+    },
+    "results/empty_load_009/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_009/preview/trajectory_3d.png": {
+      "size_bytes": 151724,
+      "sha256": "9e2bf899686fc6bdfdec75f425438ff4b27ddcf583d7a64583b6479a278f49f3"
+    },
+    "results/empty_load_009/preview/trajectory_preview.csv": {
+      "size_bytes": 182915,
+      "sha256": "e1abb8012e0a1ea63ff8c1d85829be0b54f0d54e448211bd9fc4fca4d4d48006"
+    },
+    "results/empty_load_009/preview/xyz_time.png": {
+      "size_bytes": 86245,
+      "sha256": "1663e6a534573e3abf3b062a1f3fba305baa034b5fe1806aa389ac783a2d010c"
+    },
+    "results/empty_load_009/report.md": {
+      "size_bytes": 623,
+      "sha256": "03adeeaad2eb08671e4a2f4fd6c3f6e3f8f308d77a47efd3cd940b9216338092"
+    },
+    "results/empty_load_009/robot/aligned_snapshot.csv": {
+      "size_bytes": 32144,
+      "sha256": "833f3736dc8477c9353f0fe96465241500ec290f4a0ede61d4ed4a8d9721a010"
+    },
+    "results/empty_load_009/robot/metadata.json": {
+      "size_bytes": 22464,
+      "sha256": "ead10fe56cdb627a1f95d8f523079d4cfb000f6ae35e3cddc04be5bbca8e569f"
+    },
+    "results/empty_load_009/robot/robot_state.csv": {
+      "size_bytes": 154686,
+      "sha256": "908ab6cdb580eb6525502bed5932829534be9020e0c312c33bd74f0514cf3592"
+    },
+    "results/empty_load_009/robot/robot_wrench.csv": {
+      "size_bytes": 20042,
+      "sha256": "f8dd74ecdcc508d2feeb8428cdd701287942fc3483ad47ae83bafc41baa5badb"
+    },
+    "results/empty_load_009/robot/trajectory_command.csv": {
+      "size_bytes": 669,
+      "sha256": "16624c47a4a837e03c2fda33d130fa26425979ab70953b86e86c422a1a4d91b5"
+    },
+    "results/empty_load_009/robot/wrench_query_events.jsonl": {
+      "size_bytes": 125784,
+      "sha256": "78e6c2ee7e01256b837438f3a8938716d26d65aed21c3f24460a6f8d203b5992"
+    },
+    "results/empty_load_009/round_status.json": {
+      "size_bytes": 3865,
+      "sha256": "3ed195357f7c26e09331ce23baf134f78b3a9a0049e12fd47e25acc1fdd90b94"
+    },
+    "results/empty_load_010/anchor.json": {
+      "size_bytes": 1254,
+      "sha256": "c5416fa303cf843f04e0ec755c1352de85a67df3d4b8b2f77dd0537d1fd6422e"
+    },
+    "results/empty_load_010/dispatch.csv": {
+      "size_bytes": 1052,
+      "sha256": "887c786d52268b5cb00f287c9cf87c2f4e66ea7e35a597a09505409a97620c01"
+    },
+    "results/empty_load_010/empty_load_reference.csv": {
+      "size_bytes": 346507,
+      "sha256": "176d14843059ac1cd4a923f09ff34f25c60d1d7da1657b6d59eb160d24f45273"
+    },
+    "results/empty_load_010/empty_load_retiming.json": {
+      "size_bytes": 1625,
+      "sha256": "cda43d0bea696a9cffef0697394836b573b3c0086f18bae38675ad3d1a594f47"
+    },
+    "results/empty_load_010/empty_load_safety.json": {
+      "size_bytes": 547,
+      "sha256": "bd1db18824ed5b4211acc184cc0f4fcb81c812c9e00f0b77039a989010005541"
+    },
+    "results/empty_load_010/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_010/preview/preview_metadata.json": {
+      "size_bytes": 5444,
+      "sha256": "23ac38e70138518153730518a99f99b8e6db20377d0ae7c88753ee3c034c2e51"
+    },
+    "results/empty_load_010/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_010/preview/trajectory_3d.png": {
+      "size_bytes": 152146,
+      "sha256": "f1eed24d72e850d1ee0173e3e4c1156b11e04f6d67360ab8557575c25936275f"
+    },
+    "results/empty_load_010/preview/trajectory_preview.csv": {
+      "size_bytes": 183449,
+      "sha256": "737540dba4f0e7a8d4dc81f01341f8b24ee0a8ab22aad065487aa82917d680d2"
+    },
+    "results/empty_load_010/preview/xyz_time.png": {
+      "size_bytes": 86174,
+      "sha256": "752a59220597554f49550766e5e4fd0aadb02546b8b03db862b734203f844a69"
+    },
+    "results/empty_load_010/report.md": {
+      "size_bytes": 638,
+      "sha256": "3af1dcd5dd6cc6049deee75bfb1b4793a7f1ac144de46d4836afcd0c8cb78b13"
+    },
+    "results/empty_load_010/robot/aligned_snapshot.csv": {
+      "size_bytes": 77119,
+      "sha256": "5a1477ce32a9dd89b00b2977b30a47f78a5374c29fd7f42065c6547a95578e47"
+    },
+    "results/empty_load_010/robot/metadata.json": {
+      "size_bytes": 22498,
+      "sha256": "c939bc9ea15b132fb263c97370e8e40522807cf5f50dc4818d482500b2c70650"
+    },
+    "results/empty_load_010/robot/robot_state.csv": {
+      "size_bytes": 368938,
+      "sha256": "8a73d22e4935108a497f985afab0478d2eda4f24abb2611bbdebd0b4a87579e5"
+    },
+    "results/empty_load_010/robot/robot_wrench.csv": {
+      "size_bytes": 153967,
+      "sha256": "183bdfd50d64570b25ea2a738c43da2198e33814f5b633842b376d7efb2f8bc9"
+    },
+    "results/empty_load_010/robot/trajectory_command.csv": {
+      "size_bytes": 5231,
+      "sha256": "869005bf81611f729bb5b79d51d498fc56b0e0bddc936f552dc9e055b260596c"
+    },
+    "results/empty_load_010/robot/wrench_query_events.jsonl": {
+      "size_bytes": 589825,
+      "sha256": "c77dbc21850c91782780f0697facd6cedc5af254a9c0087252c4d19c08e1036e"
+    },
+    "results/empty_load_010/round_status.json": {
+      "size_bytes": 3883,
+      "sha256": "3001ccfe938278b5c2e6cdf7e82cd6b4ef72cd2fba5aff70948657dfd50900fb"
+    },
+    "results/empty_load_011/anchor.json": {
+      "size_bytes": 1249,
+      "sha256": "de35c9078e2eb844109824bf0b7ee5e7514b1fad60e609714b49df61e206c9e1"
+    },
+    "results/empty_load_011/dispatch.csv": {
+      "size_bytes": 1745,
+      "sha256": "0bf847180f06ed43494ffa2ad18910654e9c4fa2d3596f82b728f6a149863eba"
+    },
+    "results/empty_load_011/empty_load_reference.csv": {
+      "size_bytes": 346507,
+      "sha256": "176d14843059ac1cd4a923f09ff34f25c60d1d7da1657b6d59eb160d24f45273"
+    },
+    "results/empty_load_011/empty_load_retiming.json": {
+      "size_bytes": 1624,
+      "sha256": "6bf8b99a6ab021a418b5209bd1d74598e08479b6014194664b00449c060285c5"
+    },
+    "results/empty_load_011/empty_load_safety.json": {
+      "size_bytes": 547,
+      "sha256": "bd1db18824ed5b4211acc184cc0f4fcb81c812c9e00f0b77039a989010005541"
+    },
+    "results/empty_load_011/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_011/preview/preview_metadata.json": {
+      "size_bytes": 5437,
+      "sha256": "d27fb987cb50d5a1c6cb2f7437ee4be67865d4bc59893fb3e5346fd265144688"
+    },
+    "results/empty_load_011/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_011/preview/trajectory_3d.png": {
+      "size_bytes": 151682,
+      "sha256": "42b6a3b1c5c0be2b9477669f4046ec2f1df2784c292de850910f95c0feba2fd1"
+    },
+    "results/empty_load_011/preview/trajectory_preview.csv": {
+      "size_bytes": 182136,
+      "sha256": "70034d4d13170c335ebdd85d596e80fec691785e659b52060586cabba9a028a7"
+    },
+    "results/empty_load_011/preview/xyz_time.png": {
+      "size_bytes": 86404,
+      "sha256": "822f6a07c2329450d10a888f8a0d6358e0b8213925329d775c07adb1cd06f890"
+    },
+    "results/empty_load_011/report.md": {
+      "size_bytes": 651,
+      "sha256": "4afe57c0fb63e8ccd32eb9e0e42ae0db600e403c8c614ed78a9e8c72d9907cdc"
+    },
+    "results/empty_load_011/robot/aligned_snapshot.csv": {
+      "size_bytes": 106424,
+      "sha256": "4baaaedfc8aceaebe979b481069d5faf43f3765e668fe58574864cad1cbaf781"
+    },
+    "results/empty_load_011/robot/metadata.json": {
+      "size_bytes": 22469,
+      "sha256": "36fb06b91815d939f258605b2c7820b85368e41a6de8325e22697617341a0a3e"
+    },
+    "results/empty_load_011/robot/robot_state.csv": {
+      "size_bytes": 518179,
+      "sha256": "25228f9030b1717cf0282c2299048f414f78dd77a11de3a7d88489e8bf8a6474"
+    },
+    "results/empty_load_011/robot/robot_wrench.csv": {
+      "size_bytes": 247141,
+      "sha256": "f6c7124a8aa64decd4a9196ee6423c6f07027d4c1a0b681f38ce81074ccd109d"
+    },
+    "results/empty_load_011/robot/trajectory_command.csv": {
+      "size_bytes": 8471,
+      "sha256": "d45fa8e3a8ec7458964d4d468acf55a5d2de6dc3af028d7a8c0d82a664637e0f"
+    },
+    "results/empty_load_011/robot/wrench_query_events.jsonl": {
+      "size_bytes": 902947,
+      "sha256": "a571a747fe629cf872dc100f2291b5215049f7bb9445970cbdd95a6af3eeb159"
+    },
+    "results/empty_load_011/round_status.json": {
+      "size_bytes": 3900,
+      "sha256": "dec547691b5ab8a2f67bef0af61903cbdb0ed5387f489cc6cca7d7a1d33d8942"
+    },
+    "results/empty_load_012/anchor.json": {
+      "size_bytes": 1252,
+      "sha256": "90556be12cfc7b1458955f7b2d47d631722ec3911196f5c4edcdc7d2ac0230c1"
+    },
+    "results/empty_load_012/empty_load_reference.csv": {
+      "size_bytes": 346446,
+      "sha256": "c77903d3d1fd038563dbe24f13246ead19043059ec182bb2a4a7e86037238c97"
+    },
+    "results/empty_load_012/empty_load_retiming.json": {
+      "size_bytes": 1621,
+      "sha256": "40853ec6643c9774b05e1a5d2e271955e489160db15f3ae110537bc6bae1b0d9"
+    },
+    "results/empty_load_012/empty_load_safety.json": {
+      "size_bytes": 547,
+      "sha256": "bd1db18824ed5b4211acc184cc0f4fcb81c812c9e00f0b77039a989010005541"
+    },
+    "results/empty_load_012/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_012/preview/preview_metadata.json": {
+      "size_bytes": 5438,
+      "sha256": "b2cbc6e55d9cd417f6c287c619e56d43fb8e81f48ea85e6298a16d9a60da5336"
+    },
+    "results/empty_load_012/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_012/preview/trajectory_3d.png": {
+      "size_bytes": 151724,
+      "sha256": "0c5bf174fd22846999e87475e5fac342cfa986d4c8df120737cad73b2208a928"
+    },
+    "results/empty_load_012/preview/trajectory_preview.csv": {
+      "size_bytes": 183889,
+      "sha256": "e33ddec22c5f18860a4c9e7195a130225be52034f246ad6e7e4bf57283942e8c"
+    },
+    "results/empty_load_012/preview/xyz_time.png": {
+      "size_bytes": 86486,
+      "sha256": "6ca8d1d749a61c52d922b15bf932aae4cea4d31c3decd259682af412d5c4231d"
+    },
+    "results/empty_load_012/report.md": {
+      "size_bytes": 847,
+      "sha256": "b18422a78c1ad411abdc0680963effb04aaf504f3e0348d2951813920b6d7c3c"
+    },
+    "results/empty_load_012/robot/aligned_snapshot.csv": {
+      "size_bytes": 30602,
+      "sha256": "149f968eaa4ad72391fbc4c38e90ee88abc156f9e36f81aabd59405ce11acc98"
+    },
+    "results/empty_load_012/robot/metadata.json": {
+      "size_bytes": 18649,
+      "sha256": "ae157756282a36551f14164dd11dfe913b6b74fdcd1c2bde235ac518b045829f"
+    },
+    "results/empty_load_012/robot/robot_state.csv": {
+      "size_bytes": 129846,
+      "sha256": "47c0b2ce3317fe1f978fe5af352b83d614c421aa95a85a63e8571d64a631741e"
+    },
+    "results/empty_load_012/robot/robot_wrench.csv": {
+      "size_bytes": 1676,
+      "sha256": "0b12d52bf663a2b74fe47d77fa4820fefb310be53eefffbced407820882cb81c"
+    },
+    "results/empty_load_012/robot/trajectory_command.csv": {
+      "size_bytes": 209,
+      "sha256": "473bb94bb7b56c72a538424e0eccf2e7c98df4b04f1ef83531c37f30c00c00b0"
+    },
+    "results/empty_load_012/robot/wrench_query_events.jsonl": {
+      "size_bytes": 8583,
+      "sha256": "43178f30ba9d8a3fb2d68987f65911e3a8c642c2f10fe2d50ed202b2ae1d3429"
+    },
+    "results/empty_load_012/round_status.json": {
+      "size_bytes": 4114,
+      "sha256": "c1a6740f4e6c5e7123a9efb953c17a548ca3fc074f833bc8f7d05b38d17116c6"
+    },
+    "results/empty_load_013/anchor.json": {
+      "size_bytes": 1253,
+      "sha256": "dec13e537ed3c2090b2ce6331164513e03a654d466fb607d6e2db80d01c727ee"
+    },
+    "results/empty_load_013/dispatch.csv": {
+      "size_bytes": 464,
+      "sha256": "2afdcba0df1b2e7700b2cc5448e8acda68578def89fee73ba3dd8b05c4fe4098"
+    },
+    "results/empty_load_013/empty_load_reference.csv": {
+      "size_bytes": 346446,
+      "sha256": "c77903d3d1fd038563dbe24f13246ead19043059ec182bb2a4a7e86037238c97"
+    },
+    "results/empty_load_013/empty_load_retiming.json": {
+      "size_bytes": 1623,
+      "sha256": "aa5477ded128aa2f58ce9662ca5822138814f076c5df17dda1e49e5732223f08"
+    },
+    "results/empty_load_013/empty_load_safety.json": {
+      "size_bytes": 547,
+      "sha256": "bd1db18824ed5b4211acc184cc0f4fcb81c812c9e00f0b77039a989010005541"
+    },
+    "results/empty_load_013/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_013/preview/preview_metadata.json": {
+      "size_bytes": 5441,
+      "sha256": "385f411be7b68c338dae4ebe64ca5a58eb5e6e468b38c5473ac092a45e451ae2"
+    },
+    "results/empty_load_013/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_013/preview/trajectory_3d.png": {
+      "size_bytes": 151425,
+      "sha256": "a77fb71fa083756af860f39f5c79790e55c0e395d28351316a0466c2ace0181c"
+    },
+    "results/empty_load_013/preview/trajectory_preview.csv": {
+      "size_bytes": 184462,
+      "sha256": "e63b2367b360f97102d5ebe38702e2d70b478c7ef2df36c09dac9ddb55c5bd2f"
+    },
+    "results/empty_load_013/preview/xyz_time.png": {
+      "size_bytes": 86448,
+      "sha256": "afba6b352e1336165cd230adab8dc56e4e56f6c31447fa87ccce2cd73801857d"
+    },
+    "results/empty_load_013/report.md": {
+      "size_bytes": 637,
+      "sha256": "4c8a96ad59d8c9f1b4834bf05e050c4110763960e5fe0da8eed11289d1ad2e5e"
+    },
+    "results/empty_load_013/robot/aligned_snapshot.csv": {
+      "size_bytes": 48037,
+      "sha256": "b9237975ba860a91c4e0dfa109d809345567ae2de382639a72f5bc884925986e"
+    },
+    "results/empty_load_013/robot/metadata.json": {
+      "size_bytes": 22492,
+      "sha256": "a89aae07aaa32c91b3209ec39200a34ae5ce8fb6d19e95949f75817cdf2a61b3"
+    },
+    "results/empty_load_013/robot/robot_state.csv": {
+      "size_bytes": 228834,
+      "sha256": "d26396cb8444d78c63590a0a6f23f8499569c78c6d4aed4889f95f27c4393e5c"
+    },
+    "results/empty_load_013/robot/robot_wrench.csv": {
+      "size_bytes": 69772,
+      "sha256": "011a690152d54384520adde47b615bf1e7effefddbefdbd7fe7545e2d610424d"
+    },
+    "results/empty_load_013/robot/trajectory_command.csv": {
+      "size_bytes": 2444,
+      "sha256": "4715506202699bbf24cf60cc3c84a65ef2470962d9e21a2c81c8bb6e381e168d"
+    },
+    "results/empty_load_013/robot/wrench_query_events.jsonl": {
+      "size_bytes": 292452,
+      "sha256": "9126a4d2e9824533aa6402926d57bb155220e44c0ca81cd9eb6a65a79b771619"
+    },
+    "results/empty_load_013/round_status.json": {
+      "size_bytes": 3883,
+      "sha256": "8c2b7534521edfc9b9325b6b4adc4679fd252bbb41b7e50af89a6a340fedc557"
+    },
+    "results/empty_load_014/anchor.json": {
+      "size_bytes": 1253,
+      "sha256": "9485360ee90b0e982559bb83d72e0c33035faedb259cd86e7379f5b72944d8fa"
+    },
+    "results/empty_load_014/dispatch.csv": {
+      "size_bytes": 92,
+      "sha256": "a4d778ebfd994356e058145cd71099d60a5caadca59807ad223c48e2ecfb93cf"
+    },
+    "results/empty_load_014/empty_load_reference.csv": {
+      "size_bytes": 346507,
+      "sha256": "176d14843059ac1cd4a923f09ff34f25c60d1d7da1657b6d59eb160d24f45273"
+    },
+    "results/empty_load_014/empty_load_retiming.json": {
+      "size_bytes": 1624,
+      "sha256": "036fb1b2ba14a2fa8cd9c82b54525844003d8009e54a4590b67291b79dc26b6c"
+    },
+    "results/empty_load_014/empty_load_safety.json": {
+      "size_bytes": 547,
+      "sha256": "bd1db18824ed5b4211acc184cc0f4fcb81c812c9e00f0b77039a989010005541"
+    },
+    "results/empty_load_014/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_014/preview/preview_metadata.json": {
+      "size_bytes": 5441,
+      "sha256": "b1683cf452acef550db3efb4b9a6c73b77b82a7a0f99741faf9c7730c9e34ff1"
+    },
+    "results/empty_load_014/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_014/preview/trajectory_3d.png": {
+      "size_bytes": 151608,
+      "sha256": "53d2051f48b0c24ab6a52ae407aa15059244c8502c91f49ca3a2a5bbfddc9f0b"
+    },
+    "results/empty_load_014/preview/trajectory_preview.csv": {
+      "size_bytes": 185170,
+      "sha256": "1f1c8ca343a101a7ee7749a7e131ed45d0e06fb3a00f83befde642dd937f2219"
+    },
+    "results/empty_load_014/preview/xyz_time.png": {
+      "size_bytes": 86330,
+      "sha256": "e7500fff3bc6584f72c95e494c406b48f8b148b920830a86933d6ea7888a7995"
+    },
+    "results/empty_load_014/report.md": {
+      "size_bytes": 946,
+      "sha256": "421ddefee82c47f906434c404fb465cadf1d185ea1f810f94f5ae92d2af6e123"
+    },
+    "results/empty_load_014/robot/aligned_snapshot.csv": {
+      "size_bytes": 31357,
+      "sha256": "e20f88bd574ff97844634c832bbb8b928ef58fc5421a4a19287ef49d66dbbfe0"
+    },
+    "results/empty_load_014/robot/metadata.json": {
+      "size_bytes": 22702,
+      "sha256": "543487ef64363169a5e24f1eef738cfcbbae4b43975391b61c53217acc542023"
+    },
+    "results/empty_load_014/robot/robot_state.csv": {
+      "size_bytes": 134377,
+      "sha256": "ad3e7400ab90b8429409a576587569b8a0392253326b707ee897a3ef33c77cc2"
+    },
+    "results/empty_load_014/robot/robot_wrench.csv": {
+      "size_bytes": 11037,
+      "sha256": "aa994b56e85de3112807b150e62d78642c347f5b3bc156096128265280a52275"
+    },
+    "results/empty_load_014/robot/trajectory_command.csv": {
+      "size_bytes": 666,
+      "sha256": "fcf9cd574ae55b073707ae4d4df4a43a038fab2bea4be62428af6a0d31175a08"
+    },
+    "results/empty_load_014/robot/wrench_query_events.jsonl": {
+      "size_bytes": 63453,
+      "sha256": "94894df8448a77e9dab74e9a63911f723d462fc4c4ccf294c938f9079d4c262b"
+    },
+    "results/empty_load_014/round_status.json": {
+      "size_bytes": 4208,
+      "sha256": "3889c8016afe000fab6cc2d4bed9ade22c44a50e82a4f8e22c81345d1c16bfc3"
+    },
+    "results/empty_load_015/anchor.json": {
+      "size_bytes": 1249,
+      "sha256": "d6f621622e0032359c119c6b8820177eab0be476d113f8308997501980de8b71"
+    },
+    "results/empty_load_015/dispatch.csv": {
+      "size_bytes": 411,
+      "sha256": "25ddca28a3fe89ae6d2e186ba26c654e226ab74994070c333e18e5bdc443f5c3"
+    },
+    "results/empty_load_015/empty_load_reference.csv": {
+      "size_bytes": 346465,
+      "sha256": "9d94704bf07c3eb4bf560bc0e51a5ffed53eb384bb38443814c1610cb0838ce2"
+    },
+    "results/empty_load_015/empty_load_retiming.json": {
+      "size_bytes": 1623,
+      "sha256": "6820e53f5c0cba8d10abaaa662836dd5e131d8d34de655894ab164286d7dc86e"
+    },
+    "results/empty_load_015/empty_load_safety.json": {
+      "size_bytes": 547,
+      "sha256": "bd1db18824ed5b4211acc184cc0f4fcb81c812c9e00f0b77039a989010005541"
+    },
+    "results/empty_load_015/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_015/preview/preview_metadata.json": {
+      "size_bytes": 5434,
+      "sha256": "d5351367b993d0401f6ca45a8e2e02706b52ecb1997a8ca3c89546ed5dec4a02"
+    },
+    "results/empty_load_015/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_015/preview/trajectory_3d.png": {
+      "size_bytes": 151432,
+      "sha256": "a2e4136edb7c6608dfb5f64bde010860cd615b3dc87aba5d3f81376f072252c9"
+    },
+    "results/empty_load_015/preview/trajectory_preview.csv": {
+      "size_bytes": 185844,
+      "sha256": "3ffbfdcc706c7667de8bab178f37b05607b908fbdfab70e5cc68f9e85e0dca0d"
+    },
+    "results/empty_load_015/preview/xyz_time.png": {
+      "size_bytes": 86510,
+      "sha256": "80e1f649a99582386284aba1bb505d99f216ea4bc503091eff8353373d5a82cc"
+    },
+    "results/empty_load_015/report.md": {
+      "size_bytes": 637,
+      "sha256": "103179fc3758ec9ec4d75385a0fbb70436630a1d5aa5c79069aee05643287759"
+    },
+    "results/empty_load_015/robot/aligned_snapshot.csv": {
+      "size_bytes": 49303,
+      "sha256": "b834d1cd296825bc08fd929a3afb83e6180ba70eb68736e4e0b6bca5856b06b5"
+    },
+    "results/empty_load_015/robot/metadata.json": {
+      "size_bytes": 22476,
+      "sha256": "7d8679fa66172aa7f301aea638944f462703752a122a47f2b1f19a6d5ee6a9f2"
+    },
+    "results/empty_load_015/robot/robot_state.csv": {
+      "size_bytes": 225952,
+      "sha256": "eada228f7946d10d2cca2b896d27f14f3613cfa66db98c1d755cfe1eba93ccf8"
+    },
+    "results/empty_load_015/robot/robot_wrench.csv": {
+      "size_bytes": 68171,
+      "sha256": "a70a948049b64cca629b89e0852a3f55d79c0d11c49fd6b049ddd7e3e33a96d4"
+    },
+    "results/empty_load_015/robot/trajectory_command.csv": {
+      "size_bytes": 2177,
+      "sha256": "d939aaccb88cb83b142c62158a95604e7c7cd45d9fcb621b68ac335385d0527b"
+    },
+    "results/empty_load_015/robot/wrench_query_events.jsonl": {
+      "size_bytes": 272568,
+      "sha256": "6386d06c36bdac629a334d0ba4d41a90b915446411f3e2076a5ff7e7918ff544"
+    },
+    "results/empty_load_015/round_status.json": {
+      "size_bytes": 3883,
+      "sha256": "de29e9add75531bb723b639ce7a4ebd85a471369d1d2b34564a98ebc550e4964"
+    },
+    "results/empty_load_016/anchor.json": {
+      "size_bytes": 1252,
+      "sha256": "25f77f6b6d384789192ed78bf0496a7d64c8529b24b86f7be3fd0651690ace46"
+    },
+    "results/empty_load_016/dispatch.csv": {
+      "size_bytes": 3616,
+      "sha256": "a0ff3d540d36b38c7204b1ef9e1efcf4ae6cc6cb3d59f1a96404d7929bbef50d"
+    },
+    "results/empty_load_016/empty_load_reference.csv": {
+      "size_bytes": 346446,
+      "sha256": "c77903d3d1fd038563dbe24f13246ead19043059ec182bb2a4a7e86037238c97"
+    },
+    "results/empty_load_016/empty_load_retiming.json": {
+      "size_bytes": 1622,
+      "sha256": "3663acddb74b65d112c81f90b1319896665e7edd744f4ed15c7805c367bc26a4"
+    },
+    "results/empty_load_016/empty_load_safety.json": {
+      "size_bytes": 547,
+      "sha256": "33f1840bad27c810e671bec2e5eab7f2f4bc859bc8885b319afc822489454c56"
+    },
+    "results/empty_load_016/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_016/preview/preview_metadata.json": {
+      "size_bytes": 5438,
+      "sha256": "7fbe5066a30d81ebcc102e93b87b384f971a967fb5842d1c1ef9a0ddb32fea23"
+    },
+    "results/empty_load_016/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_016/preview/trajectory_3d.png": {
+      "size_bytes": 151656,
+      "sha256": "55b1ed5d96ca4f10f38c6fa2e117b5ff62ea20369bfb916b30604f3c74df96d1"
+    },
+    "results/empty_load_016/preview/trajectory_preview.csv": {
+      "size_bytes": 185739,
+      "sha256": "27dfe54ea96f2c0402d547ec476d807f42bcc5cabcec3785245f12c42c84325f"
+    },
+    "results/empty_load_016/preview/xyz_time.png": {
+      "size_bytes": 86441,
+      "sha256": "7a04055aa8b6830b46cd945113dcfce516cdaabd42e668a2030fe1ca02c93d44"
+    },
+    "results/empty_load_016/report.md": {
+      "size_bytes": 640,
+      "sha256": "88337708e8a31ddff2d4d643e896590ae1512d8c14413ddf3484a29a38cf7e7f"
+    },
+    "results/empty_load_016/robot/aligned_snapshot.csv": {
+      "size_bytes": 213946,
+      "sha256": "ec9eb185a88b8a88feeb003a0afa227eabe8f98445931af1b701a0299e8feb10"
+    },
+    "results/empty_load_016/robot/metadata.json": {
+      "size_bytes": 22489,
+      "sha256": "b2106ab32d07d704558bad1b1ecd66677a0475a8bd60a637c66a3d2b9bcc38ab"
+    },
+    "results/empty_load_016/robot/robot_state.csv": {
+      "size_bytes": 952093,
+      "sha256": "55001b645204cdc1c8e8a15aad3be943df174025f79316e2f7678bc4e69ec7e7"
+    },
+    "results/empty_load_016/robot/robot_wrench.csv": {
+      "size_bytes": 527532,
+      "sha256": "2fa7b7b16077115255b0374376aeafade67ed6b58d9cfbb126385339928bf549"
+    },
+    "results/empty_load_016/robot/trajectory_command.csv": {
+      "size_bytes": 17183,
+      "sha256": "6a95754292eac9a885b50222cfbf1fe3e890b089bf064089239fb91f21949d5c"
+    },
+    "results/empty_load_016/robot/wrench_query_events.jsonl": {
+      "size_bytes": 1855085,
+      "sha256": "239c416b12654ce2a238d07e352a7c9f713793bcc20b0e8f30109b27beaa54ec"
+    },
+    "results/empty_load_016/round_status.json": {
+      "size_bytes": 3883,
+      "sha256": "b5e4f20b5432cdd373aaeeecb9fb54e9793f56f1c8bcb8116e88837e99439e93"
+    },
+    "results/empty_load_017/anchor.json": {
+      "size_bytes": 1248,
+      "sha256": "f457b35f20c9d7be9d9111fa0db60b605f960322057a9a5d3b2a960d199b5f27"
+    },
+    "results/empty_load_017/dispatch.csv": {
+      "size_bytes": 1210,
+      "sha256": "457733fff10a939fc23ad97cb20c25b31e0e517dd95305eef5f5656f3d9850e0"
+    },
+    "results/empty_load_017/empty_load_reference.csv": {
+      "size_bytes": 346446,
+      "sha256": "c77903d3d1fd038563dbe24f13246ead19043059ec182bb2a4a7e86037238c97"
+    },
+    "results/empty_load_017/empty_load_retiming.json": {
+      "size_bytes": 1622,
+      "sha256": "db1f82b487c1d7419b82061f9dfe7410e8e04096c8b2ca343f2dde4efa19ae5a"
+    },
+    "results/empty_load_017/empty_load_safety.json": {
+      "size_bytes": 547,
+      "sha256": "33f1840bad27c810e671bec2e5eab7f2f4bc859bc8885b319afc822489454c56"
+    },
+    "results/empty_load_017/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_017/preview/preview_metadata.json": {
+      "size_bytes": 5433,
+      "sha256": "6af6780350101876ee229f8239c4f503a7e4772aefc204854ad49c8698ec707f"
+    },
+    "results/empty_load_017/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_017/preview/trajectory_3d.png": {
+      "size_bytes": 151499,
+      "sha256": "a07e47743259eadf6d76f0d96653f7e2a33914128827005f2bfe239efa084446"
+    },
+    "results/empty_load_017/preview/trajectory_preview.csv": {
+      "size_bytes": 183158,
+      "sha256": "093674f6cf2501286a84f7c8f63d06a0838394ed4b336e0a8f013457b67ecaab"
+    },
+    "results/empty_load_017/preview/xyz_time.png": {
+      "size_bytes": 86548,
+      "sha256": "593e8f0f2c9c38ea2fcdc74c2fba7a3909fd50d505a48fba7809a0b8df56d758"
+    },
+    "results/empty_load_017/report.md": {
+      "size_bytes": 636,
+      "sha256": "6a0939732f97c9ddd1962872e65a262d7eef7a6179feef9bdfb3ab40ac2290ad"
+    },
+    "results/empty_load_017/robot/aligned_snapshot.csv": {
+      "size_bytes": 89380,
+      "sha256": "aa82e2b8f96f527b2c05c859afae95f2909ca0fe70a423c3f2caededac1019a2"
+    },
+    "results/empty_load_017/robot/metadata.json": {
+      "size_bytes": 22488,
+      "sha256": "c644dbe34c23af9186ec696f4dc9684678a504ddabe25e0b74d42c75de172ee7"
+    },
+    "results/empty_load_017/robot/robot_state.csv": {
+      "size_bytes": 402314,
+      "sha256": "1454f1ce8ba186efb1a3d9db83e37c2630faf4959ce869bca459227873f5dac8"
+    },
+    "results/empty_load_017/robot/robot_wrench.csv": {
+      "size_bytes": 179365,
+      "sha256": "158ffb98ac6866d56797e49701a90e67fade30163ce496e584bd8bc9ffc7e45f"
+    },
+    "results/empty_load_017/robot/trajectory_command.csv": {
+      "size_bytes": 5926,
+      "sha256": "5e7e9d51ee39b8c4117dc625996257b1ea869816dd71ad4a4cac94cbfd8c2dfa"
+    },
+    "results/empty_load_017/robot/wrench_query_events.jsonl": {
+      "size_bytes": 664014,
+      "sha256": "5e8ed129675be1c5ec1048a819bfba7976c4bcc91543703decdb3c102fd49a8e"
+    },
+    "results/empty_load_017/round_status.json": {
+      "size_bytes": 3876,
+      "sha256": "2d64859a91123c2bad1fa768649125c62e597e3ed5588543e0f9d6291e25a212"
+    },
+    "results/empty_load_018/anchor.json": {
+      "size_bytes": 1256,
+      "sha256": "fefad87ff56da9ed24876ac317a2467e4c3ac6df2f44de6db569df8be9a77373"
+    },
+    "results/empty_load_018/dispatch.csv": {
+      "size_bytes": 628,
+      "sha256": "3a823a410b6bbc950cceac74f6910234ce740a82612823e12a1e6ebf721cebad"
+    },
+    "results/empty_load_018/empty_load_reference.csv": {
+      "size_bytes": 346507,
+      "sha256": "176d14843059ac1cd4a923f09ff34f25c60d1d7da1657b6d59eb160d24f45273"
+    },
+    "results/empty_load_018/empty_load_retiming.json": {
+      "size_bytes": 1625,
+      "sha256": "5778ebd77e22d63a6d730d14af67d28b59ff0fa5476c9c2df34e63021e57e9c0"
+    },
+    "results/empty_load_018/empty_load_safety.json": {
+      "size_bytes": 547,
+      "sha256": "33f1840bad27c810e671bec2e5eab7f2f4bc859bc8885b319afc822489454c56"
+    },
+    "results/empty_load_018/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_018/preview/preview_metadata.json": {
+      "size_bytes": 5446,
+      "sha256": "e2b56ba7c3c30fbaebcfc06636b83b0848b58522fcbabe2f47dc198ed842e290"
+    },
+    "results/empty_load_018/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_018/preview/trajectory_3d.png": {
+      "size_bytes": 151217,
+      "sha256": "e82b0c8e146eb09904b2149ca243f3386095a6f377bdfd6b2d962f15d0ea48c4"
+    },
+    "results/empty_load_018/preview/trajectory_preview.csv": {
+      "size_bytes": 184747,
+      "sha256": "d732d2ab16a06e1f2b818af320ab2eaa051fc813ba4d5e7c40f2030df9b416ba"
+    },
+    "results/empty_load_018/preview/xyz_time.png": {
+      "size_bytes": 86411,
+      "sha256": "7110fb1ea2c52092dbc497985f789e7bb532d397db72c29d8643ebc1376e9177"
+    },
+    "results/empty_load_018/report.md": {
+      "size_bytes": 761,
+      "sha256": "6b6bea46b2ead7c0cc9feca2a1d4c6e20a943fe4a44b92e385f88f6561219b45"
+    },
+    "results/empty_load_018/robot/aligned_snapshot.csv": {
+      "size_bytes": 61212,
+      "sha256": "fab314ec8b60957e9fb723cf721e3a2b7e0289264ca5fab9c869109c8e5e6a10"
+    },
+    "results/empty_load_018/robot/metadata.json": {
+      "size_bytes": 22618,
+      "sha256": "8100df77b1b1f23db7ce18bc3db39883d84d46a667e510a3e7473d3004ac6102"
+    },
+    "results/empty_load_018/robot/robot_state.csv": {
+      "size_bytes": 267621,
+      "sha256": "462c0ed70f6e1f39b7ebeff30288bd6753c5c93700cc7bb8da9757a0eed6526b"
+    },
+    "results/empty_load_018/robot/robot_wrench.csv": {
+      "size_bytes": 97925,
+      "sha256": "60b9d2a256374844863b7b3d118b5854a7827f48348d95973019239181c64c29"
+    },
+    "results/empty_load_018/robot/trajectory_command.csv": {
+      "size_bytes": 3216,
+      "sha256": "1f572a87c1735c1b5377a94b4dbff76f8d209f8e989e416459b6b0dd4c5e47bf"
+    },
+    "results/empty_load_018/robot/wrench_query_events.jsonl": {
+      "size_bytes": 372391,
+      "sha256": "c533568d00b5294ef9b91808db5625afc30d5b5a3033f79c6c1d2fa6a64c9f0e"
+    },
+    "results/empty_load_018/round_status.json": {
+      "size_bytes": 4008,
+      "sha256": "7a1e68224d6eb3f9d9c1037f770924ea2ecbc271ce8160cf978b2d690fa48a9d"
+    },
+    "results/empty_load_019/anchor.json": {
+      "size_bytes": 1255,
+      "sha256": "dc8f8a39d07cc441ec45a9b5b16948b93c747effa98a4acc5ee5c5d0eaff5200"
+    },
+    "results/empty_load_019/dispatch.csv": {
+      "size_bytes": 4685,
+      "sha256": "96075ce804e24a16d05cddebaa4e2428ceb7fa8a7f727c15d61d072cb54a6eb2"
+    },
+    "results/empty_load_019/empty_load_reference.csv": {
+      "size_bytes": 346446,
+      "sha256": "c77903d3d1fd038563dbe24f13246ead19043059ec182bb2a4a7e86037238c97"
+    },
+    "results/empty_load_019/empty_load_retiming.json": {
+      "size_bytes": 1622,
+      "sha256": "fc0264bfc4f4117f13ee4431d93deb04c033489b69f73e77bd5c1713eb8f728a"
+    },
+    "results/empty_load_019/empty_load_safety.json": {
+      "size_bytes": 547,
+      "sha256": "33f1840bad27c810e671bec2e5eab7f2f4bc859bc8885b319afc822489454c56"
+    },
+    "results/empty_load_019/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_019/preview/preview_metadata.json": {
+      "size_bytes": 5443,
+      "sha256": "dbce2c1e6ec2a461c7c7292b850da9c15577b672e973fdee597913a522b4188c"
+    },
+    "results/empty_load_019/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_019/preview/trajectory_3d.png": {
+      "size_bytes": 151416,
+      "sha256": "d18bbc6912daa7a81db4883119f375b46728da603056eb9452b3ec163cd03c16"
+    },
+    "results/empty_load_019/preview/trajectory_preview.csv": {
+      "size_bytes": 184852,
+      "sha256": "8eae6ff4909ca6350d929169ea51088d71ab1d8ad045cf4bd0a0537531b22321"
+    },
+    "results/empty_load_019/preview/xyz_time.png": {
+      "size_bytes": 86402,
+      "sha256": "0cbb313b42537d6da4c96fd8b622a8f80ae9bc64728dfee9cd58bf6cfce1eb24"
+    },
+    "results/empty_load_019/report.md": {
+      "size_bytes": 765,
+      "sha256": "79e9da6a1d6a3bbc4856228e21e43f69ed688e33bee69117fe5a38dbb3cd6cfb"
+    },
+    "results/empty_load_019/robot/aligned_snapshot.csv": {
+      "size_bytes": 259278,
+      "sha256": "b304845daf92b7f9903e895551531a4f176c0aaa1748e8919f1ff4a8c930d792"
+    },
+    "results/empty_load_019/robot/metadata.json": {
+      "size_bytes": 22623,
+      "sha256": "add06d8e1b401ca9bc85cb3c97a3a0c9d099a1f82d02439c6e017f900fd07e03"
+    },
+    "results/empty_load_019/robot/robot_state.csv": {
+      "size_bytes": 1199250,
+      "sha256": "24f7c5c0575df5053a8fea992d9e2b6de1667809dd6507e7641589beed515973"
+    },
+    "results/empty_load_019/robot/robot_wrench.csv": {
+      "size_bytes": 677106,
+      "sha256": "9845e112291f35093f4f47b05c85e0b61aba6d0ec15925bb7c8f89558258fd08"
+    },
+    "results/empty_load_019/robot/trajectory_command.csv": {
+      "size_bytes": 22239,
+      "sha256": "d8677ac7b0b27c7bafdedbac070879df6203c0e9a0e56556fae9ac76a39b3da4"
+    },
+    "results/empty_load_019/robot/wrench_query_events.jsonl": {
+      "size_bytes": 2388929,
+      "sha256": "e46666a87c8746f0bfa2557f07c8d573fa74ce943fe98da4e39978b5032573b3"
+    },
+    "results/empty_load_019/round_status.json": {
+      "size_bytes": 4016,
+      "sha256": "1bcdcc9a6d9bbdbcfc121bf6d695b8def653310c736d28f6a52123c4b0a9a41d"
+    },
+    "results/empty_load_020/anchor.json": {
+      "size_bytes": 1254,
+      "sha256": "bd538fe66e1be8f6b67308a9961403766285b76f03794a4c8c09fba22ca54ebe"
+    },
+    "results/empty_load_020/empty_load_reference.csv": {
+      "size_bytes": 346446,
+      "sha256": "c77903d3d1fd038563dbe24f13246ead19043059ec182bb2a4a7e86037238c97"
+    },
+    "results/empty_load_020/empty_load_retiming.json": {
+      "size_bytes": 1623,
+      "sha256": "ef962c4cc178ad29b00c4042343c9ba2753c862b24f90ff403ad47f46242b9d7"
+    },
+    "results/empty_load_020/empty_load_safety.json": {
+      "size_bytes": 547,
+      "sha256": "33f1840bad27c810e671bec2e5eab7f2f4bc859bc8885b319afc822489454c56"
+    },
+    "results/empty_load_020/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_020/preview/preview_metadata.json": {
+      "size_bytes": 5442,
+      "sha256": "5ccdbcbc64b1f19678d376cacea89c1c7a105a70d2722d1f8df8fedfb70ebf7c"
+    },
+    "results/empty_load_020/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_020/preview/trajectory_3d.png": {
+      "size_bytes": 151561,
+      "sha256": "01c56a6776b1624d2c1f9e08eaa9c75e131d39ff9ee04fb34e46a5354ff32bfe"
+    },
+    "results/empty_load_020/preview/trajectory_preview.csv": {
+      "size_bytes": 184572,
+      "sha256": "acc44383dbc36410681aeb4a860ac1ddda64a16157702e5f25f5a6eafbf4c8ca"
+    },
+    "results/empty_load_020/preview/xyz_time.png": {
+      "size_bytes": 86415,
+      "sha256": "4103a6c25c900a77378449e312d3dacf78e8a37233cf9eb2a481441e819220dd"
+    },
+    "results/empty_load_020/report.md": {
+      "size_bytes": 71,
+      "sha256": "5b09f85c6e1270fe051a63a7f4728fdf829d48096488f1845a2ee832c7da6527"
+    },
+    "results/empty_load_020/robot/aligned_snapshot.csv": {
+      "size_bytes": 28618,
+      "sha256": "e37b1fff1054f2778b6b4ac46e04f453cdbf9a4716c1688c7c26192d57658ed8"
+    },
+    "results/empty_load_020/robot/metadata.json": {
+      "size_bytes": 22466,
+      "sha256": "1d678b9026b10c5432f5ea4762a32ffd4065ac2f220035db17b37c92dbffb822"
+    },
+    "results/empty_load_020/robot/robot_state.csv": {
+      "size_bytes": 133733,
+      "sha256": "c1da63cf6555d0a1eda862602943e7513cf9d2b31388c2ebb48bb6a929b31e05"
+    },
+    "results/empty_load_020/robot/robot_wrench.csv": {
+      "size_bytes": 13595,
+      "sha256": "e6dd69cb33e9d8c6d4d9b3bdc5bbcb65432653deb12c70a0405434c787a78650"
+    },
+    "results/empty_load_020/robot/trajectory_command.csv": {
+      "size_bytes": 412,
+      "sha256": "67192cdbca61afa2a4d8d562d8c54e3b4e2a5e33ee2b34005732adda59c56b4d"
+    },
+    "results/empty_load_020/robot/wrench_query_events.jsonl": {
+      "size_bytes": 132088,
+      "sha256": "3fe893a79ac5814169cd4e70b83d3e9a5f5e8237f7fe2452c82c5332d61f90cd"
+    },
+    "results/empty_load_020/round_status.json": {
+      "size_bytes": 2110,
+      "sha256": "68fb3e70d1d187f593ab3e7ca45ebf721f204b1182d18192d2f6e20d2d56ddbd"
+    },
+    "results/empty_load_020/running.lock": {
+      "size_bytes": 5,
+      "sha256": "9a58db700ff929580f7df06bd58facf529994c20bc7375c17139ae4aaa561825"
+    },
+    "results/empty_load_021/anchor.json": {
+      "size_bytes": 1256,
+      "sha256": "ae2793c2c604cac4bcc22762c6b89b81e9b27c54bc4698b5f67530d1e5bac23a"
+    },
+    "results/empty_load_021/dispatch.csv": {
+      "size_bytes": 2976,
+      "sha256": "af20a3230a2422b7372c28e9c08851747f841986ad18e003cb4114ddda52bd9b"
+    },
+    "results/empty_load_021/empty_load_reference.csv": {
+      "size_bytes": 346446,
+      "sha256": "c77903d3d1fd038563dbe24f13246ead19043059ec182bb2a4a7e86037238c97"
+    },
+    "results/empty_load_021/empty_load_retiming.json": {
+      "size_bytes": 1623,
+      "sha256": "d7c63fde0f356762bab4361c7fd671b408413c7c967ea0d11d56f96b6762ad4c"
+    },
+    "results/empty_load_021/empty_load_safety.json": {
+      "size_bytes": 547,
+      "sha256": "33f1840bad27c810e671bec2e5eab7f2f4bc859bc8885b319afc822489454c56"
+    },
+    "results/empty_load_021/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_021/preview/preview_metadata.json": {
+      "size_bytes": 5444,
+      "sha256": "d6a0e54c2277948582f7d938433c7b4b20d8236fe2d203507b7dfb154bf9bb7f"
+    },
+    "results/empty_load_021/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_021/preview/trajectory_3d.png": {
+      "size_bytes": 151403,
+      "sha256": "1d528481919bc2509804abe871ae209e21aaca8975ec2bf35b4074ddc491ae81"
+    },
+    "results/empty_load_021/preview/trajectory_preview.csv": {
+      "size_bytes": 186933,
+      "sha256": "a30bd9bb09fc67e652e8ee62b3c0e18c4b463deb12cd9ee9cc4b9de18af0d872"
+    },
+    "results/empty_load_021/preview/xyz_time.png": {
+      "size_bytes": 86180,
+      "sha256": "bca3078369c3dd2bbb190900b522324ef391e4ed1e76e8a11031d863b471f21f"
+    },
+    "results/empty_load_021/report.md": {
+      "size_bytes": 764,
+      "sha256": "ed45534e7d6cf3331dea9723a4a9371e588f27da8d29096862de66145b0f29b4"
+    },
+    "results/empty_load_021/robot/aligned_snapshot.csv": {
+      "size_bytes": 178722,
+      "sha256": "7d54e164ea9ff4c44147d2f17675e5e9c335d6eb62da30439eaee63c132770d2"
+    },
+    "results/empty_load_021/robot/metadata.json": {
+      "size_bytes": 22626,
+      "sha256": "9564fe1e147bb36846d4df86517d7ae6c14dc8a142213f701fad45371e4b5bd2"
+    },
+    "results/empty_load_021/robot/robot_state.csv": {
+      "size_bytes": 811386,
+      "sha256": "1f4f7b3d91a1244ac109f3da72db70bd40de159fe59a10f68169485cd447d9d2"
+    },
+    "results/empty_load_021/robot/robot_wrench.csv": {
+      "size_bytes": 436905,
+      "sha256": "c84f3a5516a4db67a237a55120832ada1a40191ee31873e4bdcd6305e92689f5"
+    },
+    "results/empty_load_021/robot/trajectory_command.csv": {
+      "size_bytes": 14271,
+      "sha256": "edc41163424dbbce6a255d91bcf7046d68700772c1dbe368bac429cbbd79f694"
+    },
+    "results/empty_load_021/robot/wrench_query_events.jsonl": {
+      "size_bytes": 1534867,
+      "sha256": "e7ad1cce51cc4629eb306bc138099b17f4d966dc4122e1145ad88f01766480cf"
+    },
+    "results/empty_load_021/round_status.json": {
+      "size_bytes": 4011,
+      "sha256": "2021068c15b41663a61b7cbafa090d4295254ed379382898b2e3aa52c1c830d7"
+    },
+    "results/empty_load_022/anchor.json": {
+      "size_bytes": 1257,
+      "sha256": "a419965c814f5823645ac7d43ec6e1143b282dfa93538f61bd38312812ab7162"
+    },
+    "results/empty_load_022/dispatch.csv": {
+      "size_bytes": 1211,
+      "sha256": "8645404c149a808ed6dac805e57e525bc2a90509adc9f57bf032b0187d8952e7"
+    },
+    "results/empty_load_022/empty_load_reference.csv": {
+      "size_bytes": 346507,
+      "sha256": "176d14843059ac1cd4a923f09ff34f25c60d1d7da1657b6d59eb160d24f45273"
+    },
+    "results/empty_load_022/empty_load_retiming.json": {
+      "size_bytes": 1624,
+      "sha256": "983f9169dcfb9079fa559d75eaa9cf665d573b325d82b61482530727d0380285"
+    },
+    "results/empty_load_022/empty_load_safety.json": {
+      "size_bytes": 547,
+      "sha256": "33f1840bad27c810e671bec2e5eab7f2f4bc859bc8885b319afc822489454c56"
+    },
+    "results/empty_load_022/hold_diagnostic_reference.csv": {
+      "size_bytes": 343348,
+      "sha256": "792d9f06e7eeec024f21b00de44830fbd7e246b38b2a7fe73181465822e6e997"
+    },
+    "results/empty_load_022/hold_diagnostic_robot/aligned_snapshot.csv": {
+      "size_bytes": 384,
+      "sha256": "404bd1c5fc2f02fa6d58251c63114d9b6252aa6bf267c1fd11086943c4aea34e"
+    },
+    "results/empty_load_022/hold_diagnostic_robot/metadata.json": {
+      "size_bytes": 10248,
+      "sha256": "21346c7456770adb488d9ad33197e8ecfd3d9dee436936f5fec8389926540f8d"
+    },
+    "results/empty_load_022/hold_diagnostic_robot/robot_state.csv": {
+      "size_bytes": 5225,
+      "sha256": "c7e0eb99bc18e042db212c73fa27bb6805652a57dca4a2aebad16980e0567256"
+    },
+    "results/empty_load_022/hold_diagnostic_robot/robot_wrench.csv": {
+      "size_bytes": 398,
+      "sha256": "f445b805d05e6e0db8e12921a922bebdbbd84f7eedbcd4346bff0e54f309cdcb"
+    },
+    "results/empty_load_022/hold_diagnostic_robot/trajectory_command.csv": {
+      "size_bytes": 209,
+      "sha256": "473bb94bb7b56c72a538424e0eccf2e7c98df4b04f1ef83531c37f30c00c00b0"
+    },
+    "results/empty_load_022/hold_diagnostic_robot/wrench_query_events.jsonl": {
+      "size_bytes": 2003,
+      "sha256": "87f3dd02965997ece1c3d1472723d7016d3652b64a3fc157bc98a7decaaa1dd5"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_002/aligned_snapshot.csv": {
+      "size_bytes": 56492,
+      "sha256": "319b69da941a92bd99f9a0cb2415917903bf77618a6a8eafbfdadd215ea9a0f7"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_002/metadata.json": {
+      "size_bytes": 22470,
+      "sha256": "d992746293a2210ce46a6d0a04140349f7f0ce0d971bb74bf55e4245cc5c7b57"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_002/robot_state.csv": {
+      "size_bytes": 265914,
+      "sha256": "7dd8a8444d137fe98d15d55a0b5cf7fc03cdffbabe22cbfdaec3f835187fa1dc"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_002/robot_wrench.csv": {
+      "size_bytes": 95912,
+      "sha256": "39361e125fd8f95203a714f70e8e9f2312740ac1caa9e7ec57285f56f6a8d48f"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_002/trajectory_command.csv": {
+      "size_bytes": 1438,
+      "sha256": "fbd336861113585c88a1cd37d668b30576617c691840f552bceb6fa85792b3da"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_002/wrench_query_events.jsonl": {
+      "size_bytes": 369695,
+      "sha256": "611b03201e264fb41cc96ca3c4fc1f135d8ea1f4b506cecb4bcb7d1b532a9c62"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_003/aligned_snapshot.csv": {
+      "size_bytes": 66475,
+      "sha256": "4bd23572c99f72b9542b470e62bfbbbc18ea81ceafb4c468c6653b491598ddfe"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_003/metadata.json": {
+      "size_bytes": 22476,
+      "sha256": "03491546137acbe7367facf71d32aaec5120cc737140d4c52131d9f01896a84e"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_003/robot_state.csv": {
+      "size_bytes": 308782,
+      "sha256": "6dcab1adacfd8b9deebd33601c546be2c91352d122f2a5905c8431a1ce510f35"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_003/robot_wrench.csv": {
+      "size_bytes": 119598,
+      "sha256": "65eebbc3ef07f203a03ec79193f818b188e380c5512ad45d85ef44678eeed973"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_003/trajectory_command.csv": {
+      "size_bytes": 1439,
+      "sha256": "734d62b1631c9a13eafdbe8a83b88429545cfa84a05f2a7479d24b1f4087aa87"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_003/wrench_query_events.jsonl": {
+      "size_bytes": 449378,
+      "sha256": "21d7a96548506dc88de3f7f27ae85f27da48ea2a9e91d6e4262d7d9e69ae4c28"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_004/aligned_snapshot.csv": {
+      "size_bytes": 59444,
+      "sha256": "8812c7ccc8fc2dac6c0649417dbbafb4bd96b28bc405fb9c53d4aa1b61b41962"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_004/metadata.json": {
+      "size_bytes": 22519,
+      "sha256": "954dec64b9204fc16e036c933678e3bed77fab631bc5fb2ec3821a11b1105424"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_004/robot_state.csv": {
+      "size_bytes": 281640,
+      "sha256": "a7fcdc4e740a0afe3222d0504644a66d496207ec6e7f81e743077505c203f6cb"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_004/robot_wrench.csv": {
+      "size_bytes": 98800,
+      "sha256": "c3a317dbc4291bf86f4506b84c49c6c88eb2aa3c904a1ebbf8688865f103c412"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_004/trajectory_command.csv": {
+      "size_bytes": 1437,
+      "sha256": "83b5bfa1f7b779fb64e4d0a7893ac4f948bab56de1fc2b6f924a30f207975782"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_004/wrench_query_events.jsonl": {
+      "size_bytes": 390588,
+      "sha256": "663fcf016d6d6e93f4474c7adf4c92ea8295b52013f975fcebecc125771e934f"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_005/aligned_snapshot.csv": {
+      "size_bytes": 59802,
+      "sha256": "a2f59e2a6f34af50d7539e2a7e76c0b401845bb28810df6aab488ae77e2f1248"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_005/metadata.json": {
+      "size_bytes": 22520,
+      "sha256": "85fc056702f795bc6e9512217a93ac2c1fc23192c414e40ce21c6916c25fb598"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_005/robot_state.csv": {
+      "size_bytes": 273445,
+      "sha256": "3d3bfeb5c39cf1f22a24577e1037f3823e79481be157527d06b54fdc812441fb"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_005/robot_wrench.csv": {
+      "size_bytes": 96619,
+      "sha256": "2e15ff3282ff532ee4157c9171c04feef796da74bfe2157aaa24aa83fcdf9614"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_005/trajectory_command.csv": {
+      "size_bytes": 1438,
+      "sha256": "766e17b06d1f689ebef7320003c216cd472ed8382219f1ceec8dc9c0c820962a"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_005/wrench_query_events.jsonl": {
+      "size_bytes": 389107,
+      "sha256": "de8135afc7136ac1c32c2e776961b6a5c83e50d68fdd5db23dd5dffa662902cf"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_006/aligned_snapshot.csv": {
+      "size_bytes": 58590,
+      "sha256": "f9ed1986420ffa9c9e59495d8b776e599d65779724f04573eda0b654fc685f94"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_006/metadata.json": {
+      "size_bytes": 22517,
+      "sha256": "a55f30cd9cd3c1770853f4601f0f98768bd9c89ee06639726e94eb0c255b6fc9"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_006/robot_state.csv": {
+      "size_bytes": 271533,
+      "sha256": "a6c80e1c9f4cb65ef4f885e23ac9e69365521b9f3c1817dbbefb50e5af8ea55e"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_006/robot_wrench.csv": {
+      "size_bytes": 98278,
+      "sha256": "08f055e716d8818a3fcfe882d03142b32991f03c2c34b1d012e119786d95fe0d"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_006/trajectory_command.csv": {
+      "size_bytes": 1439,
+      "sha256": "ab304ebf975efc78054cae2306365f943991ad62c4a759b6d62d059d6a6668fa"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_006/wrench_query_events.jsonl": {
+      "size_bytes": 387736,
+      "sha256": "155a68003d8a0a7fa2d948716a29f8f99d6298a94659ed4a5fcb16020a9e1533"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_007/aligned_snapshot.csv": {
+      "size_bytes": 62446,
+      "sha256": "5c4c737e3bac470261e314872667112744720f5fdd9a30490ab19e705a2806c0"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_007/metadata.json": {
+      "size_bytes": 22520,
+      "sha256": "aa895b0deb7646961754a4c15a1928d62b531ad5e37dd52895a6bad8a691852a"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_007/robot_state.csv": {
+      "size_bytes": 281033,
+      "sha256": "eed2db5754166e26e5afd50a51108bbaee2e215c123344d58252d0753e249f35"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_007/robot_wrench.csv": {
+      "size_bytes": 103001,
+      "sha256": "002ed29aa7547c67176472e08e5667a724b825e70ce8a6d231649fa32308e264"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_007/trajectory_command.csv": {
+      "size_bytes": 1439,
+      "sha256": "c405b215117e8ac7b606a64397dadcc0e232b9ef5bd4d5b20b7661d854b32f14"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_007/wrench_query_events.jsonl": {
+      "size_bytes": 397531,
+      "sha256": "2a83427b3e64398acd02af54f871462444da6ca23daf4b8e0ba26350a85f4d87"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_008/aligned_snapshot.csv": {
+      "size_bytes": 57950,
+      "sha256": "2b3263e58436394a9f4458a5ee0a99fd68583648a6bca2743fbaeeb04b61232d"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_008/metadata.json": {
+      "size_bytes": 22515,
+      "sha256": "fbbcb137751bf61125ba89d06d278886d02cfbfb40f894243bd356da9a018004"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_008/robot_state.csv": {
+      "size_bytes": 278280,
+      "sha256": "c2dc2cecb9e1ec4472cffb262c0ba10ef57cae187ae0616336fe13d3f2f026b0"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_008/robot_wrench.csv": {
+      "size_bytes": 98293,
+      "sha256": "988d4ea8428166788a53d3a049b93bb3d48e623e9b0b265233fed84b469f89b0"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_008/trajectory_command.csv": {
+      "size_bytes": 1437,
+      "sha256": "9217a32624e49109898fa63422c4fa81954890565d89db088706b9397f6ff154"
+    },
+    "results/empty_load_022/hold_diagnostic_robot_008/wrench_query_events.jsonl": {
+      "size_bytes": 372298,
+      "sha256": "ab54f31d3e1979bd83ed3138b660fe8f135e77a25cd87729c3ccd6fc450f95d2"
+    },
+    "results/empty_load_022/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_022/preview/preview_metadata.json": {
+      "size_bytes": 5447,
+      "sha256": "4a1796a7f4934f477df0a532579f67c72bd5edf39e136d97ba942c6b85774d62"
+    },
+    "results/empty_load_022/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_022/preview/trajectory_3d.png": {
+      "size_bytes": 151328,
+      "sha256": "1d2231d49c1dacb16b04d34c1cf7812f93b8003565fdbd406b02e11af85b538b"
+    },
+    "results/empty_load_022/preview/trajectory_preview.csv": {
+      "size_bytes": 188144,
+      "sha256": "11a09af067031781e64082a66f2632048ba976c4e353c69d4f2c76d82907a0e8"
+    },
+    "results/empty_load_022/preview/xyz_time.png": {
+      "size_bytes": 86212,
+      "sha256": "c17702eb724f3d633a6f0ebb4bf8539556ba2a89ddc3a38664a68146c95dce9d"
+    },
+    "results/empty_load_022/report.md": {
+      "size_bytes": 793,
+      "sha256": "0d374fc4e0a0a882162ae93d3654293d5213780a213f244bcf8003fdc99ad0e7"
+    },
+    "results/empty_load_022/robot/aligned_snapshot.csv": {
+      "size_bytes": 89408,
+      "sha256": "0b1d3abd0cd8abfbdd6d87f6f6e26789b9b4d65686d979b1e146f8a75fdf3b66"
+    },
+    "results/empty_load_022/robot/metadata.json": {
+      "size_bytes": 22615,
+      "sha256": "663f33f82279e79c50bf72b2b54906599e4dd6cf8efdd7e62946f93f22adcb54"
+    },
+    "results/empty_load_022/robot/robot_state.csv": {
+      "size_bytes": 410196,
+      "sha256": "8f9d418b6e49b943cb09b900db82f77b6f650430071d6d0f2f6471f8574ba1ee"
+    },
+    "results/empty_load_022/robot/robot_wrench.csv": {
+      "size_bytes": 184214,
+      "sha256": "a03ef5234e4a9bc85a206fe5753415950e0ea732e0123b26ebf1d93ef1484445"
+    },
+    "results/empty_load_022/robot/trajectory_command.csv": {
+      "size_bytes": 6022,
+      "sha256": "4ef3255ae94d9d75cad5b820217ce3fae24c1af5c8f8b27565f8c8567e9afbc3"
+    },
+    "results/empty_load_022/robot/wrench_query_events.jsonl": {
+      "size_bytes": 680948,
+      "sha256": "158f726aecaab09b1efb0084228da9d3c60b1e8a986f321f8c8e0e1f0bac2897"
+    },
+    "results/empty_load_022/round_status.json": {
+      "size_bytes": 4045,
+      "sha256": "d5f96c0523bf62288880ddea2d89d50cabe518f96c2481c3e63a781e77d7c8c5"
+    },
+    "results/empty_load_023/anchor.json": {
+      "size_bytes": 1256,
+      "sha256": "6310f42026e4d00d783ef8310943a22f064e0b775c9451eca5220bffd7a3fa81"
+    },
+    "results/empty_load_023/dispatch.csv": {
+      "size_bytes": 681,
+      "sha256": "43ed9ff5ef71ea9403f198a41d486a3950ddc62476002b028ee3cba92da73df8"
+    },
+    "results/empty_load_023/empty_load_reference.csv": {
+      "size_bytes": 346507,
+      "sha256": "176d14843059ac1cd4a923f09ff34f25c60d1d7da1657b6d59eb160d24f45273"
+    },
+    "results/empty_load_023/empty_load_retiming.json": {
+      "size_bytes": 1623,
+      "sha256": "2cde0f86da23e5cd5ecbe0edf8f67e9a32159f0068b33874a732f8c4103dd5b9"
+    },
+    "results/empty_load_023/empty_load_safety.json": {
+      "size_bytes": 547,
+      "sha256": "33f1840bad27c810e671bec2e5eab7f2f4bc859bc8885b319afc822489454c56"
+    },
+    "results/empty_load_023/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_023/preview/preview_metadata.json": {
+      "size_bytes": 5445,
+      "sha256": "99ef987d0b364e2d8606f003caae2404511591b4a48be896d29f954fca2a47df"
+    },
+    "results/empty_load_023/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_023/preview/trajectory_3d.png": {
+      "size_bytes": 151489,
+      "sha256": "5effda2b8dfe590868226df14ad68384bac2e51f5b4e8be7f010f908ae8e1240"
+    },
+    "results/empty_load_023/preview/trajectory_preview.csv": {
+      "size_bytes": 187143,
+      "sha256": "6d3af923832b7795147f78791df9db923f9f308abfd436294edf7590fdca74fa"
+    },
+    "results/empty_load_023/preview/xyz_time.png": {
+      "size_bytes": 86314,
+      "sha256": "90b266d30cad3b9e0c1b83945c9d8ca1f144170fae95da2b7fdf9334dba70778"
+    },
+    "results/empty_load_023/report.md": {
+      "size_bytes": 793,
+      "sha256": "67d40cd00377a5a934776713ccf4c2c8bdb7159a8709ade0fc4bc47db76a880e"
+    },
+    "results/empty_load_023/robot/aligned_snapshot.csv": {
+      "size_bytes": 63151,
+      "sha256": "d2bb09e1bd69ff7871e8ad082dd0d2623f07ca4d72a5776b7501956609f4973d"
+    },
+    "results/empty_load_023/robot/metadata.json": {
+      "size_bytes": 22614,
+      "sha256": "00721bf5dc939dee8dbd7258c6a1cfe4089faa0b03aae12a2689e2c14f03bd0b"
+    },
+    "results/empty_load_023/robot/robot_state.csv": {
+      "size_bytes": 286012,
+      "sha256": "ba461d255dd5c25761b94aee666d72262498175e6179f5aa1d6734708ee3be64"
+    },
+    "results/empty_load_023/robot/robot_wrench.csv": {
+      "size_bytes": 104746,
+      "sha256": "e38a1790cb95c87f1fa3a17be10ea00f285bad7bae18742e0e4c99642712b1b0"
+    },
+    "results/empty_load_023/robot/trajectory_command.csv": {
+      "size_bytes": 3481,
+      "sha256": "22ae9fe588cd19873ea2b4f20e42ce0f02dd322deae27e2cc840ca50d3e11d22"
+    },
+    "results/empty_load_023/robot/wrench_query_events.jsonl": {
+      "size_bytes": 406039,
+      "sha256": "3af3728e602a2a51a3c231fa055d7db25e2e3815d33214550d2b0f3928bc1d81"
+    },
+    "results/empty_load_023/round_status.json": {
+      "size_bytes": 4046,
+      "sha256": "9949b622898fdd66aa2a939e3935bd442617284e14be1bd4c4ef2f7b8953685e"
+    },
+    "results/empty_load_024/anchor.json": {
+      "size_bytes": 1249,
+      "sha256": "3911531e0018762af15ee184789b94d68da2b27644e82d7ac8f63935793bed9f"
+    },
+    "results/empty_load_024/dispatch.csv": {
+      "size_bytes": 1797,
+      "sha256": "5275d90368c409188c135df89ea6f93f93cc36e28e174fb58241a7f4aec47e51"
+    },
+    "results/empty_load_024/empty_load_reference.csv": {
+      "size_bytes": 346446,
+      "sha256": "c77903d3d1fd038563dbe24f13246ead19043059ec182bb2a4a7e86037238c97"
+    },
+    "results/empty_load_024/empty_load_retiming.json": {
+      "size_bytes": 1623,
+      "sha256": "cd73a237d6e034094e93983a7ea63ee0791a9470fc121a4d1e3cf09b2a542cb9"
+    },
+    "results/empty_load_024/empty_load_safety.json": {
+      "size_bytes": 547,
+      "sha256": "33f1840bad27c810e671bec2e5eab7f2f4bc859bc8885b319afc822489454c56"
+    },
+    "results/empty_load_024/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_024/preview/preview_metadata.json": {
+      "size_bytes": 5435,
+      "sha256": "71c91183886c121ce615de755d7d7f5c82cf85541615c2779d5eaa01f273683b"
+    },
+    "results/empty_load_024/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_024/preview/trajectory_3d.png": {
+      "size_bytes": 151709,
+      "sha256": "60e5d1684c56625b77f8ead24119cd2a2904303a04c8d0a07afd5e1085768766"
+    },
+    "results/empty_load_024/preview/trajectory_preview.csv": {
+      "size_bytes": 185029,
+      "sha256": "d2fbdc0ad3e6ec2fb8ee04488c29edbfa1b7d5cf971668f19dfdb5313f3d92ac"
+    },
+    "results/empty_load_024/preview/xyz_time.png": {
+      "size_bytes": 86283,
+      "sha256": "553bea55552ba73eea11894e169a41e26a815483d9e233d73cae9c091803b9da"
+    },
+    "results/empty_load_024/report.md": {
+      "size_bytes": 647,
+      "sha256": "d72684fac9e8f15ce48f64275b86afa5340a24b557ff16901fed95c6d686e6d8"
+    },
+    "results/empty_load_024/robot/aligned_snapshot.csv": {
+      "size_bytes": 117468,
+      "sha256": "9e3bc46ce570d06dce0cfafc8b0f276541931532c1fa32b9d28788cfb08b5693"
+    },
+    "results/empty_load_024/robot/metadata.json": {
+      "size_bytes": 22486,
+      "sha256": "6cdc824bae43730d38c982ba019264af63e720ee4de0eb4d80a90d569234adf3"
+    },
+    "results/empty_load_024/robot/robot_state.csv": {
+      "size_bytes": 548666,
+      "sha256": "7453de0f6b43d3a932e0c8c3982815ce70eb365add321ba20c7def4cff984cb5"
+    },
+    "results/empty_load_024/robot/robot_wrench.csv": {
+      "size_bytes": 272095,
+      "sha256": "2684c832c5ba37bc114be4f3a3a5c6100925477ef0acc387edde0b054ccc90bb"
+    },
+    "results/empty_load_024/robot/trajectory_command.csv": {
+      "size_bytes": 8681,
+      "sha256": "14f24cea9b6a082331871d3ee8eeaea33d3b9cc61dcf641491488b6c9f96adbd"
+    },
+    "results/empty_load_024/robot/wrench_query_events.jsonl": {
+      "size_bytes": 967947,
+      "sha256": "645387f26ea57b6da0257bd2dab2bacb37228f3364b3d8c6298533b207e931fa"
+    },
+    "results/empty_load_024/round_status.json": {
+      "size_bytes": 3892,
+      "sha256": "451353f3a7051903693df815c7f44b13ac90ec8f313277a9ffba7ae99479ed5b"
+    },
+    "results/empty_load_025/anchor.json": {
+      "size_bytes": 1253,
+      "sha256": "a9e3a3ab29462ff6ba9c565a92f886a278587e65551139873637f55d30775aac"
+    },
+    "results/empty_load_025/dispatch.csv": {
+      "size_bytes": 5906,
+      "sha256": "1670176a2ba62b6c41a5d6447b0de89c84959880c74341dec31352d0c61a3766"
+    },
+    "results/empty_load_025/empty_load_reference.csv": {
+      "size_bytes": 346446,
+      "sha256": "c77903d3d1fd038563dbe24f13246ead19043059ec182bb2a4a7e86037238c97"
+    },
+    "results/empty_load_025/empty_load_retiming.json": {
+      "size_bytes": 1622,
+      "sha256": "d7ad00a072ddf582a2996e202b5d91c7c35ab9f6e66dbc032f85aedd6519394a"
+    },
+    "results/empty_load_025/empty_load_safety.json": {
+      "size_bytes": 547,
+      "sha256": "33f1840bad27c810e671bec2e5eab7f2f4bc859bc8885b319afc822489454c56"
+    },
+    "results/empty_load_025/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_025/preview/preview_metadata.json": {
+      "size_bytes": 5440,
+      "sha256": "fc89ac7f4c305de02d926369cc6e3f346df8dfab309ff2b74f0cecee1a234ed9"
+    },
+    "results/empty_load_025/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_025/preview/trajectory_3d.png": {
+      "size_bytes": 151132,
+      "sha256": "1c69d2607a5361f8d7e53562d93273548efccbf5df9732f98d401fd8f4f0280c"
+    },
+    "results/empty_load_025/preview/trajectory_preview.csv": {
+      "size_bytes": 184686,
+      "sha256": "8b8f9775ed3c74254eea93f70caf45cdc5bdbfe9bb7593f5279dd97eb45304bb"
+    },
+    "results/empty_load_025/preview/xyz_time.png": {
+      "size_bytes": 86246,
+      "sha256": "6ff2f70ffed3913d5ebc72a292c8a0ac6a5132cd0c543c70f77ec2c0cfd9e9cf"
+    },
+    "results/empty_load_025/report.md": {
+      "size_bytes": 651,
+      "sha256": "6fc7a46f75ce9c35a02ce0ef8581e11b905c17c4fe145f2396aeb33269b1e1a6"
+    },
+    "results/empty_load_025/robot/aligned_snapshot.csv": {
+      "size_bytes": 320137,
+      "sha256": "5199b8473b084c3c81ed2c803cc503bf5fa00684b90c1758949e91be31306873"
+    },
+    "results/empty_load_025/robot/metadata.json": {
+      "size_bytes": 22504,
+      "sha256": "e76442a274e19477c6a79d7b6cf119a67b2f5ee4fe879c2550772e6e99a59290"
+    },
+    "results/empty_load_025/robot/robot_state.csv": {
+      "size_bytes": 1479415,
+      "sha256": "ef61ba185b90497b5b8e17d0edaac2590cd2420494588caa4570a0ef19c5661a"
+    },
+    "results/empty_load_025/robot/robot_wrench.csv": {
+      "size_bytes": 832282,
+      "sha256": "925ffc147377e0c577a244f5ab87b7ef6bf0e19c7df3a9ad38e2efdcc87075cd"
+    },
+    "results/empty_load_025/robot/trajectory_command.csv": {
+      "size_bytes": 27849,
+      "sha256": "a3536ecff02e26e9a73f257a565fde83a044105f57a23ee334aa31300bdc1e52"
+    },
+    "results/empty_load_025/robot/wrench_query_events.jsonl": {
+      "size_bytes": 3006563,
+      "sha256": "d540716ffd50cc95da50c82669304a02cc5d5f1de7d17751c5b373181fb97edd"
+    },
+    "results/empty_load_025/round_status.json": {
+      "size_bytes": 3901,
+      "sha256": "d5cfb69a2f36543a49ab6bf4727ae543fe2395a726f5d5ed12e8a229245f2b6e"
+    },
+    "results/empty_load_026/anchor.json": {
+      "size_bytes": 1250,
+      "sha256": "7e35e1c2c202c990cda70792732d2a8ecc46eed40931327c2486379e14fce374"
+    },
+    "results/empty_load_026/dispatch.csv": {
+      "size_bytes": 4052,
+      "sha256": "2637495ee91740bba0068e0d6e2f85ba60b0f8396a1577568f8513ab0f5ce8f7"
+    },
+    "results/empty_load_026/empty_load_reference.csv": {
+      "size_bytes": 346507,
+      "sha256": "176d14843059ac1cd4a923f09ff34f25c60d1d7da1657b6d59eb160d24f45273"
+    },
+    "results/empty_load_026/empty_load_retiming.json": {
+      "size_bytes": 1624,
+      "sha256": "f85b7d6afcb2791fccccf512692f993bb1a3d640c53827a49cef1f82c86eb297"
+    },
+    "results/empty_load_026/empty_load_safety.json": {
+      "size_bytes": 547,
+      "sha256": "33f1840bad27c810e671bec2e5eab7f2f4bc859bc8885b319afc822489454c56"
+    },
+    "results/empty_load_026/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_026/preview/preview_metadata.json": {
+      "size_bytes": 5437,
+      "sha256": "d8127bc1642c4a28fec52a518ffadf715ed05665fa0c2f590240315a1fe8d9bb"
+    },
+    "results/empty_load_026/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_026/preview/trajectory_3d.png": {
+      "size_bytes": 151471,
+      "sha256": "4900c50fb8ee7d6dde58d3b56175da74de3f016fffc581a08fbaa0a90609d1d7"
+    },
+    "results/empty_load_026/preview/trajectory_preview.csv": {
+      "size_bytes": 182713,
+      "sha256": "cb1cabf8580a86d7ac591cedaa3b75bd95db293fe26544d7b7be338794a80f73"
+    },
+    "results/empty_load_026/preview/xyz_time.png": {
+      "size_bytes": 86452,
+      "sha256": "e965b8d158c5d85769fcbbf092468368b78491f683572ba22b092d5833b86eb9"
+    },
+    "results/empty_load_026/report.md": {
+      "size_bytes": 650,
+      "sha256": "e45ca1b7d9003d2e766a2b852bb2f7554a6ab0402d062481afe75ad1fe22ebfc"
+    },
+    "results/empty_load_026/robot/aligned_snapshot.csv": {
+      "size_bytes": 235632,
+      "sha256": "bbe6df40048139107585bf2dd63527c6abfccf2a01b1ede56379980c0259ab22"
+    },
+    "results/empty_load_026/robot/metadata.json": {
+      "size_bytes": 22490,
+      "sha256": "fee61e45fe245e21f8e42b2d0acb37911dbae18c620ec30afc79a1720095cbe6"
+    },
+    "results/empty_load_026/robot/robot_state.csv": {
+      "size_bytes": 1052276,
+      "sha256": "29a6297fe210e4000c58dfa1935fefcb78b3831989d33b257217e5d55780d94e"
+    },
+    "results/empty_load_026/robot/robot_wrench.csv": {
+      "size_bytes": 595486,
+      "sha256": "26247b754052eb78c36274f35e3b87ecf60d09cffc0790e8393050ac1994d8ca"
+    },
+    "results/empty_load_026/robot/trajectory_command.csv": {
+      "size_bytes": 19166,
+      "sha256": "12d052a5fcdcdb15a593fdec62e2016e7f4c5128a1169ad50aad60a46243a6e5"
+    },
+    "results/empty_load_026/robot/wrench_query_events.jsonl": {
+      "size_bytes": 2078218,
+      "sha256": "622b1e8f5fd8a26c88374903cbc1031f3eb197696d4725eaa9c103f76d74da8c"
+    },
+    "results/empty_load_026/round_status.json": {
+      "size_bytes": 3898,
+      "sha256": "784d236e81b6d5abbf4222d126a704766924ce6963a88a54779241f0789b5342"
+    },
+    "results/empty_load_027/anchor.json": {
+      "size_bytes": 1255,
+      "sha256": "ee776ee2fd4c80dd611fa0c173bcc88731efdb97b4029d7d0f31065acf510e92"
+    },
+    "results/empty_load_027/dispatch.csv": {
+      "size_bytes": 7182,
+      "sha256": "0fb3c12307ed3fb45cc34eb09673450b06ce8d1ef6084ed6b9f09fe1a6a50db6"
+    },
+    "results/empty_load_027/empty_load_reference.csv": {
+      "size_bytes": 346465,
+      "sha256": "9d94704bf07c3eb4bf560bc0e51a5ffed53eb384bb38443814c1610cb0838ce2"
+    },
+    "results/empty_load_027/empty_load_retiming.json": {
+      "size_bytes": 1623,
+      "sha256": "c67985e0dbc648e77b6861783e1fcfa236125ce89e0a356889480b7b38eaa467"
+    },
+    "results/empty_load_027/empty_load_safety.json": {
+      "size_bytes": 547,
+      "sha256": "33f1840bad27c810e671bec2e5eab7f2f4bc859bc8885b319afc822489454c56"
+    },
+    "results/empty_load_027/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_027/preview/preview_metadata.json": {
+      "size_bytes": 5442,
+      "sha256": "53be135b7017e976fca45e6d3c7ac79a14cc459f86ae8b8ed2e167d063a9476e"
+    },
+    "results/empty_load_027/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_027/preview/trajectory_3d.png": {
+      "size_bytes": 151059,
+      "sha256": "4f7df106a4788589387418e6042346d85427d57e0b99006d17c7e739d516920a"
+    },
+    "results/empty_load_027/preview/trajectory_preview.csv": {
+      "size_bytes": 184043,
+      "sha256": "4eb38d0f7a7630b11725b08df27bc043ebff28ddec20c415a594680ac6eb0180"
+    },
+    "results/empty_load_027/preview/xyz_time.png": {
+      "size_bytes": 86310,
+      "sha256": "7b5e20b2c987ca7e1fae416c4e6800c9382c7dc98ff974eb995ee1333f33f388"
+    },
+    "results/empty_load_027/report.md": {
+      "size_bytes": 732,
+      "sha256": "861cb25b927e8e7bb471e86fde9c16f8ce6311603783329e7b251b08211b7b3c"
+    },
+    "results/empty_load_027/robot/aligned_snapshot.csv": {
+      "size_bytes": 394982,
+      "sha256": "fc87875cf6095f7485ba0049f1a8d9efc37a1d6804547ee4fd70779e1f3285a2"
+    },
+    "results/empty_load_027/robot/metadata.json": {
+      "size_bytes": 22523,
+      "sha256": "de569547a987ac3d114ece048d1bafa1017460fa496a5a7ff52a75b7973cc18b"
+    },
+    "results/empty_load_027/robot/robot_state.csv": {
+      "size_bytes": 1762171,
+      "sha256": "a234eafd808a8e09b45ba17ef799c818b34fea56a3bb10bc96401cd0de25302f"
+    },
+    "results/empty_load_027/robot/robot_wrench.csv": {
+      "size_bytes": 1035124,
+      "sha256": "a8f490f34aa8ff5b761b875ce37ff2a7fecbfc35e23aa8e1f261cf5f12fd4772"
+    },
+    "results/empty_load_027/robot/trajectory_command.csv": {
+      "size_bytes": 33950,
+      "sha256": "e97f3a250ebad9d59a4c352e014c121e3ef5e60ca4678d405959f86e5d23bb9a"
+    },
+    "results/empty_load_027/robot/wrench_query_events.jsonl": {
+      "size_bytes": 3583650,
+      "sha256": "1e48a5939a72a4f76a3cace552b674124978e1a796d8486e8562dfa376371e1b"
+    },
+    "results/empty_load_027/round_status.json": {
+      "size_bytes": 3993,
+      "sha256": "4467978d23c7dc8086d48462dcb06394a18535d5293d9dc4a0ab82860de12e72"
+    },
+    "results/empty_load_028/anchor.json": {
+      "size_bytes": 1254,
+      "sha256": "f29f493c5277498605f1b8f0945ef44b6dcfbe35ee9bdd0ea8a090060357bef0"
+    },
+    "results/empty_load_028/empty_load_reference.csv": {
+      "size_bytes": 346507,
+      "sha256": "176d14843059ac1cd4a923f09ff34f25c60d1d7da1657b6d59eb160d24f45273"
+    },
+    "results/empty_load_028/empty_load_retiming.json": {
+      "size_bytes": 1624,
+      "sha256": "333cbd3f391e7b61c263cf292bb576a109e2e93cbb249d106cb119a5852f64c8"
+    },
+    "results/empty_load_028/empty_load_safety.json": {
+      "size_bytes": 547,
+      "sha256": "33f1840bad27c810e671bec2e5eab7f2f4bc859bc8885b319afc822489454c56"
+    },
+    "results/empty_load_028/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_028/preview/preview_metadata.json": {
+      "size_bytes": 5443,
+      "sha256": "3df0c8a200c46483079036a8884ea1b10d62965a9dc3f56d5fadff9a09743894"
+    },
+    "results/empty_load_028/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_028/preview/trajectory_3d.png": {
+      "size_bytes": 150545,
+      "sha256": "5c47f4fcda4a1322849f300b55790477def269e843d6102689027fc62f445162"
+    },
+    "results/empty_load_028/preview/trajectory_preview.csv": {
+      "size_bytes": 184037,
+      "sha256": "97f94153892eb12d4f01dc8214977af55833661c97de8cf1a2f4939fe361cede"
+    },
+    "results/empty_load_028/preview/xyz_time.png": {
+      "size_bytes": 86571,
+      "sha256": "67fe6dc00c0b5642766ec7b930e0f88f94845a4cacd3096ede3fd8cfb1d2d749"
+    },
+    "results/empty_load_028/report.md": {
+      "size_bytes": 72,
+      "sha256": "da46e7d85be91cd1012ac9b663f8823d22fed226d58d4d2e4c2a30d4d98a5963"
+    },
+    "results/empty_load_028/round_status.json": {
+      "size_bytes": 2112,
+      "sha256": "a6ccd988e0bdccec0dade59e1836859f933201da56cd03e1cc363cb5350d5e74"
+    },
+    "results/empty_load_115/anchor.json": {
+      "size_bytes": 1257,
+      "sha256": "3f389356cb4798e4478131a5cc5ea81d7ba106ff59a89b905e790cfc982cb723"
+    },
+    "results/empty_load_115/console.log": {
+      "size_bytes": 4148,
+      "sha256": "1f4d882175c032bbc36a8fee3fd55e6ac6990331f022ff4f60b28fb50b12104e"
+    },
+    "results/empty_load_115/dispatch.csv": {
+      "size_bytes": 628,
+      "sha256": "e6c61aa825fa5bedb50e29c4d1402f367d56afebca3fcb485c542c53aa464e06"
+    },
+    "results/empty_load_115/empty_load_reference.csv": {
+      "size_bytes": 346507,
+      "sha256": "176d14843059ac1cd4a923f09ff34f25c60d1d7da1657b6d59eb160d24f45273"
+    },
+    "results/empty_load_115/empty_load_retiming.json": {
+      "size_bytes": 1625,
+      "sha256": "f57b0e7aef62548ff23c23aa668c459aa22baf6f16440f42a386d4fa8bf515f8"
+    },
+    "results/empty_load_115/empty_load_safety.json": {
+      "size_bytes": 547,
+      "sha256": "33f1840bad27c810e671bec2e5eab7f2f4bc859bc8885b319afc822489454c56"
+    },
+    "results/empty_load_115/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_115/preview/preview_metadata.json": {
+      "size_bytes": 5446,
+      "sha256": "45bb31d19e11ee6d5ddea61e0ebe1538b2ae5b73ed22115037b62d5f67840dfc"
+    },
+    "results/empty_load_115/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_115/preview/trajectory_3d.png": {
+      "size_bytes": 150766,
+      "sha256": "2f6c0c4128a39ef1ed7ef31a4ef644b8097173450c2997228b5400a5b78c11ad"
+    },
+    "results/empty_load_115/preview/trajectory_preview.csv": {
+      "size_bytes": 185554,
+      "sha256": "c34f2d0df543902bc4e3a6d4f4be17ccffecd762f91f5a1b2e01ea84b36cc123"
+    },
+    "results/empty_load_115/preview/xyz_time.png": {
+      "size_bytes": 86520,
+      "sha256": "2f1c41d13b88cafe4aad657f06d177c7a2eb53b8efcb0a0356f8d9ff1e106b8b"
+    },
+    "results/empty_load_115/report.md": {
+      "size_bytes": 647,
+      "sha256": "1f2eda12e89f9814bdca73c6a3058d8f4a81ed7bbde7c0deaee527d9b6229b2f"
+    },
+    "results/empty_load_115/robot/aligned_snapshot.csv": {
+      "size_bytes": 61852,
+      "sha256": "82723b83864aa7bc0a1509687fba241dc626ff47717e842ace3594bb30a53bc6"
+    },
+    "results/empty_load_115/robot/metadata.json": {
+      "size_bytes": 22504,
+      "sha256": "4d672cb494b02e9118faa5cc780c4925b4b68e16c608f468365653ce05d2a586"
+    },
+    "results/empty_load_115/robot/robot_state.csv": {
+      "size_bytes": 278972,
+      "sha256": "cf56c0e287eaa8b56cc457572be78abfcd00166252e9853055b4c75c0889d7ad"
+    },
+    "results/empty_load_115/robot/robot_wrench.csv": {
+      "size_bytes": 98925,
+      "sha256": "1096188617698a9db74921faffc5944e14468a1f4d821ebdf0a94263bac3e740"
+    },
+    "results/empty_load_115/robot/trajectory_command.csv": {
+      "size_bytes": 3213,
+      "sha256": "66cbc5abb9c593cbec5428433a568c7d090a983d03417d695719ce9fc9a7653c"
+    },
+    "results/empty_load_115/robot/wrench_query_events.jsonl": {
+      "size_bytes": 386023,
+      "sha256": "20a74760799cbeda847e0c8b3b20538b0efcd74060f806edd0a929849daf8925"
+    },
+    "results/empty_load_115/round_status.json": {
+      "size_bytes": 3891,
+      "sha256": "6bd3fd25551220b11582163a223e918354ad5b6633d8a1626af25bf2588c3847"
+    },
+    "results/empty_load_116/anchor.json": {
+      "size_bytes": 1256,
+      "sha256": "6708255195df1d3a3c47fd47720966aa153a457e4f9967fee1822f1a677d9ebb"
+    },
+    "results/empty_load_116/console.log": {
+      "size_bytes": 4250,
+      "sha256": "8ae281768f5ec5ba7679a394ecbcce9d8007b9890d0f217c577a126bf617f00a"
+    },
+    "results/empty_load_116/dispatch.csv": {
+      "size_bytes": 6335,
+      "sha256": "eabd37fea65b2118cb54067be0c2f6b9878ff7bef92de87b6a4e67a66c8923da"
+    },
+    "results/empty_load_116/empty_load_reference.csv": {
+      "size_bytes": 346507,
+      "sha256": "176d14843059ac1cd4a923f09ff34f25c60d1d7da1657b6d59eb160d24f45273"
+    },
+    "results/empty_load_116/empty_load_retiming.json": {
+      "size_bytes": 1625,
+      "sha256": "4fe8bae94a8a7903f3080872ab70f6e8445ad6f18889be2fd8c5a5b003b3ed00"
+    },
+    "results/empty_load_116/empty_load_safety.json": {
+      "size_bytes": 546,
+      "sha256": "68842384163fddc86d375b7597165be667632196366b91807033a6d5570f3db4"
+    },
+    "results/empty_load_116/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_116/preview/preview_metadata.json": {
+      "size_bytes": 5444,
+      "sha256": "4c030067750d9dbdcf311c8a39284c643ca9b68574fc658b3e5c251b33d2a82c"
+    },
+    "results/empty_load_116/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_116/preview/trajectory_3d.png": {
+      "size_bytes": 150681,
+      "sha256": "bb192990d7df4447123e7499604376453c9340b3900c9a89620f6e14bfb2070a"
+    },
+    "results/empty_load_116/preview/trajectory_preview.csv": {
+      "size_bytes": 185402,
+      "sha256": "ac2811a4f7749556712993c43ed11d4a686125197007ad3f26d168eb85862631"
+    },
+    "results/empty_load_116/preview/xyz_time.png": {
+      "size_bytes": 86536,
+      "sha256": "fa38a36f04dea9c442b5b803ea818259a5b72229496186c20dba4d4f40ffc53d"
+    },
+    "results/empty_load_116/report.md": {
+      "size_bytes": 735,
+      "sha256": "d8596acf22b94e8dd473513a853eb19980ac4c39643b22dcb0ae09ee19c7382d"
+    },
+    "results/empty_load_116/robot/aligned_snapshot.csv": {
+      "size_bytes": 347623,
+      "sha256": "1580618b6c3bff023891c3ea2f8a7c6901a89b22168163a232e68576efc49040"
+    },
+    "results/empty_load_116/robot/metadata.json": {
+      "size_bytes": 22527,
+      "sha256": "d414f4615c49b86a8e4bf6f4a5e6ab695bc5c05184a269bc6e6eab948a95378b"
+    },
+    "results/empty_load_116/robot/robot_state.csv": {
+      "size_bytes": 1574150,
+      "sha256": "89c5fe678cdd4ea81a48ed9a18715d18f91585c947fb65614a4901a7a81d3423"
+    },
+    "results/empty_load_116/robot/robot_wrench.csv": {
+      "size_bytes": 903892,
+      "sha256": "5928b1bbec21d52afc6fd41cfb3c838bf2850d81a384ded1d2eb0804c75030df"
+    },
+    "results/empty_load_116/robot/trajectory_command.csv": {
+      "size_bytes": 29846,
+      "sha256": "57a2a927c8cab82854ace4bb19b1b3d686de9d61b91e32d5627729e7f12cfc5b"
+    },
+    "results/empty_load_116/robot/wrench_query_events.jsonl": {
+      "size_bytes": 3150764,
+      "sha256": "d008e0aabe4868d83fb9fdbbaddb8b859aa62f8c53a2686ae3c48f102f42ce8a"
+    },
+    "results/empty_load_116/round_status.json": {
+      "size_bytes": 3996,
+      "sha256": "9774c0ac2a1de99b388460ee5fdd5ffabe514f45e633c87471e173b1e65e0989"
+    },
+    "results/empty_load_117/anchor.json": {
+      "size_bytes": 1254,
+      "sha256": "ecb899b36fbde8264e389362b92a405032ac2083a5e3a34b63045965045da518"
+    },
+    "results/empty_load_117/console.log": {
+      "size_bytes": 4226,
+      "sha256": "0320d3d01073998ac40d7b8a2b41a642dddd592a865d72adc071d7c5a84bfb89"
+    },
+    "results/empty_load_117/dispatch.csv": {
+      "size_bytes": 837,
+      "sha256": "253958d125998ac4eadbb86e9b74e136aa0691bf512ed87292929da16096ef77"
+    },
+    "results/empty_load_117/empty_load_reference.csv": {
+      "size_bytes": 346446,
+      "sha256": "c77903d3d1fd038563dbe24f13246ead19043059ec182bb2a4a7e86037238c97"
+    },
+    "results/empty_load_117/empty_load_retiming.json": {
+      "size_bytes": 1624,
+      "sha256": "b46b01da1c34117c5846a1d3cf208b115c13ecd01442b01de70465ccc1718825"
+    },
+    "results/empty_load_117/empty_load_safety.json": {
+      "size_bytes": 544,
+      "sha256": "5391e157453fdeb0a7b56bd56fdb6cc2bf165f604f2350ceeba2d42147cc7f22"
+    },
+    "results/empty_load_117/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_117/preview/preview_metadata.json": {
+      "size_bytes": 5441,
+      "sha256": "5dd6bfb8c4ad6f450b79f0f4634b87509efa96acb26d8358aab24c6fc96089fd"
+    },
+    "results/empty_load_117/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_117/preview/trajectory_3d.png": {
+      "size_bytes": 150815,
+      "sha256": "cc78505cec187a510b9791e5b993c12d6c3664bce338c1750047ac495579056c"
+    },
+    "results/empty_load_117/preview/trajectory_preview.csv": {
+      "size_bytes": 186853,
+      "sha256": "75d5ed88255c9dd685b504be09db4fbbedeeb78a77d1e1e6dd3148e3a1c6e759"
+    },
+    "results/empty_load_117/preview/xyz_time.png": {
+      "size_bytes": 86547,
+      "sha256": "63d7a0d2bb9f9204102de66e16a251d86f827cd9b0c73fdb4d9068d9ed7697bd"
+    },
+    "results/empty_load_117/report.md": {
+      "size_bytes": 685,
+      "sha256": "a91bd204a68bcd1950b665ee69144f352ca3504488fd76113e6e70dbd3d1aad6"
+    },
+    "results/empty_load_117/robot/aligned_snapshot.csv": {
+      "size_bytes": 65601,
+      "sha256": "cafbf519d2fbcb63a78478fba5c95a59843147f5eee1ee14f5dcbeb55be76715"
+    },
+    "results/empty_load_117/robot/metadata.json": {
+      "size_bytes": 22509,
+      "sha256": "47dc4ac062595e4eb0528da893ef80afce813449ca6ea3fcf4b293aa9eed8057"
+    },
+    "results/empty_load_117/robot/robot_state.csv": {
+      "size_bytes": 310365,
+      "sha256": "edd31d63dde1eec03aa71d5abd3464a82b34af4e347ca98f3c82d52936fbed55"
+    },
+    "results/empty_load_117/robot/robot_wrench.csv": {
+      "size_bytes": 121450,
+      "sha256": "7aeb3b5afba0f95ea15e0a1d73e460a2bb1e84ccbbb1844f723b4aba805db087"
+    },
+    "results/empty_load_117/robot/trajectory_command.csv": {
+      "size_bytes": 4209,
+      "sha256": "55aabb94253240ba39327118bfdefc9f10f812d8033e63c5f4ff49fe335e767c"
+    },
+    "results/empty_load_117/robot/wrench_query_events.jsonl": {
+      "size_bytes": 445673,
+      "sha256": "2627e4a338d36c78484a2a991ec91f8dac80d00c215ababaf778f9ba9d92a643"
+    },
+    "results/empty_load_117/round_status.json": {
+      "size_bytes": 3934,
+      "sha256": "d056e0a918469b05064fc45d496928d5d79094f042f1693e0415fcc018cf5298"
+    },
+    "results/empty_load_118/anchor.json": {
+      "size_bytes": 1257,
+      "sha256": "53cc4feb41b51c01468bc1fe8dd3863c240831ece29e94176f816f8ebf6002c0"
+    },
+    "results/empty_load_118/console.log": {
+      "size_bytes": 44,
+      "sha256": "526b49db2112eef6d71044e3bb8d1a0bcbbf8f2e46578c448b70947c1676b380"
+    },
+    "results/empty_load_118/dispatch.csv": {
+      "size_bytes": 21398,
+      "sha256": "9448aaca5dfe1566f1d812b2d0168a758f53b3da7a0b5ce6d3f3c5b9baf72528"
+    },
+    "results/empty_load_118/empty_load_reference.csv": {
+      "size_bytes": 346465,
+      "sha256": "9d94704bf07c3eb4bf560bc0e51a5ffed53eb384bb38443814c1610cb0838ce2"
+    },
+    "results/empty_load_118/empty_load_retiming.json": {
+      "size_bytes": 1623,
+      "sha256": "404b96b63ac455cfda0904e1f979b59ff9cf246ed3537ad756d0e318aedc0778"
+    },
+    "results/empty_load_118/empty_load_safety.json": {
+      "size_bytes": 544,
+      "sha256": "5391e157453fdeb0a7b56bd56fdb6cc2bf165f604f2350ceeba2d42147cc7f22"
+    },
+    "results/empty_load_118/preview/acceleration_time.png": {
+      "size_bytes": 82805,
+      "sha256": "7476a79e25aba11580e7150a211885c97e8fb9bf8172ca502b269e960d5f054c"
+    },
+    "results/empty_load_118/preview/preview_metadata.json": {
+      "size_bytes": 5446,
+      "sha256": "98a589554b019718cdaea144a9c8d0aa208210d0fed5846f7bd93fdadc727053"
+    },
+    "results/empty_load_118/preview/speed_time.png": {
+      "size_bytes": 61552,
+      "sha256": "efed568c9fc4e5ab6374bc8349fed03533ba661821ecec11a94ad65459ce5321"
+    },
+    "results/empty_load_118/preview/trajectory_3d.png": {
+      "size_bytes": 151207,
+      "sha256": "601f47ac8e68e0cfd71d29762eeaf5b8f2a8a6b56429ead9be7021eacef471b7"
+    },
+    "results/empty_load_118/preview/trajectory_preview.csv": {
+      "size_bytes": 185025,
+      "sha256": "ce9d71c208da688594773f6c192a530f42d36e200d34b791046c28b2e41bf646"
+    },
+    "results/empty_load_118/preview/xyz_time.png": {
+      "size_bytes": 86462,
+      "sha256": "2cd50f213bebed718c39ae2e0f0c4945ff48e42a36d5dfa12cf16612d31200d9"
+    },
+    "results/empty_load_118/report.md": {
+      "size_bytes": 583,
+      "sha256": "f4128b3ffb00e30b21dc49a29441d459d9d5549f994ea56589f87db89d41f48e"
+    },
+    "results/empty_load_118/robot/aligned_snapshot.csv": {
+      "size_bytes": 979587,
+      "sha256": "2fa1de896e6982791a078f23a724bb90274ad081144c4198973a54bd88acebe0"
+    },
+    "results/empty_load_118/robot/metadata.json": {
+      "size_bytes": 22591,
+      "sha256": "846f928ddce0fdf103436f2b84250e9e10f46766964254e54c93cf8a6975a084"
+    },
+    "results/empty_load_118/robot/robot_state.csv": {
+      "size_bytes": 4484708,
+      "sha256": "d0856564fbd5bbbc4d0c1f37093e872a0c35e4c24857d3eab6efea0ce8d1954b"
+    },
+    "results/empty_load_118/robot/robot_wrench.csv": {
+      "size_bytes": 2696669,
+      "sha256": "23bb08e9dfa8999d0080b4ca7549faee6d38e9e37b1f4ed1f23d558f2b771576"
+    },
+    "results/empty_load_118/robot/trajectory_command.csv": {
+      "size_bytes": 100838,
+      "sha256": "dc531c17cea9b39ef1c565ea587e74193ff5fbc4518af49c2dfbe09978b04b19"
+    },
+    "results/empty_load_118/robot/wrench_query_events.jsonl": {
+      "size_bytes": 9357227,
+      "sha256": "eeb724e26fcdc198c3646f123e567df754b334a8d4b1f1a2ae9fc9884d7e36a1"
+    },
+    "results/empty_load_118/round_status.json": {
+      "size_bytes": 4187,
+      "sha256": "85192ffed07740556473d666cf5a8e53414a125b569b662756f52422fc6c526a"
+    },
+    "results/observe_001/leg/capture_stderr.log": {
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/observe_001/leg/leg.csv": {
+      "size_bytes": 210404,
+      "sha256": "6b20094462e06d438994264ff699041b07b4b64e20377de423d3f49048bdc0e2"
+    },
+    "results/observe_001/report.md": {
+      "size_bytes": 477,
+      "sha256": "80d6a775209f32baa06f9e14a579dc117900ccf95aba9d54ebfcc39249b414e6"
+    },
+    "results/observe_001/robot/aligned_snapshot.csv": {
+      "size_bytes": 188,
+      "sha256": "710d1baa319c8163fa9ed8e9597a6c4d63628a14cc0750a7f6e0552c48198e48"
+    },
+    "results/observe_001/robot/metadata.json": {
+      "size_bytes": 1464,
+      "sha256": "390b807445d638b9cdf342a3da6cb529b1a4d244f91fc9f8158af352b36df224"
+    },
+    "results/observe_001/robot/robot_state.csv": {
+      "size_bytes": 91,
+      "sha256": "b4261f9aeec79948088ddb2f4ac9d995013ff2675675efea6adf09ca62d99db5"
+    },
+    "results/observe_001/robot/robot_wrench.csv": {
+      "size_bytes": 398,
+      "sha256": "f445b805d05e6e0db8e12921a922bebdbbd84f7eedbcd4346bff0e54f309cdcb"
+    },
+    "results/observe_001/robot/trajectory_command.csv": {
+      "size_bytes": 209,
+      "sha256": "473bb94bb7b56c72a538424e0eccf2e7c98df4b04f1ef83531c37f30c00c00b0"
+    },
+    "results/observe_001/round_status.json": {
+      "size_bytes": 1315,
+      "sha256": "1f5efb99296f62160d4c036e470eb6bdb74da2f91a83f64a36a974a1f44fc533"
+    },
+    "results/observe_002/leg/capture_stderr.log": {
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/observe_002/leg/leg.csv": {
+      "size_bytes": 1042767,
+      "sha256": "4803f8ad4ba5443d0716ed615adfbaa9a91c24090c7d4711160944c9c5d087e7"
+    },
+    "results/observe_002/report.md": {
+      "size_bytes": 739,
+      "sha256": "ff8566f66fe6dfb7ef50a7587c63c468d8f894fe8322d363dce8ae1fb3a8ebac"
+    },
+    "results/observe_002/robot/aligned_snapshot.csv": {
+      "size_bytes": 24775,
+      "sha256": "6401158616b6828fba3b5937f7a0a78c7da4655592fc83ecfa0a78123c6e1dd5"
+    },
+    "results/observe_002/robot/metadata.json": {
+      "size_bytes": 1626,
+      "sha256": "18b553aef55a4ebfa40c2d8e2bb547dcd16cbd4437fc77d8ef71c9e0b85029c4"
+    },
+    "results/observe_002/robot/robot_state.csv": {
+      "size_bytes": 103955,
+      "sha256": "8040cee586b31c4717a05c716d5251c2875e32667b9ef6c2deddd634df51f173"
+    },
+    "results/observe_002/robot/robot_wrench.csv": {
+      "size_bytes": 398,
+      "sha256": "f445b805d05e6e0db8e12921a922bebdbbd84f7eedbcd4346bff0e54f309cdcb"
+    },
+    "results/observe_002/robot/trajectory_command.csv": {
+      "size_bytes": 209,
+      "sha256": "473bb94bb7b56c72a538424e0eccf2e7c98df4b04f1ef83531c37f30c00c00b0"
+    },
+    "results/observe_002/robot/wrench_query_events.jsonl": {
+      "size_bytes": 8240,
+      "sha256": "f073f7824c1dec0b9a8325f7dff9b8e2ac8464ff21919aae1db5a84fdff5c3a7"
+    },
+    "results/observe_002/round_status.json": {
+      "size_bytes": 1729,
+      "sha256": "ad02fcc1f10c3256230a1c4974dc1843c3a5f8fbbe49fcf0a14a882cd2cf7ff7"
+    },
+    "results/observe_003/leg/capture_stderr.log": {
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/observe_003/leg/leg.csv": {
+      "size_bytes": 3628574,
+      "sha256": "4332a2a0d22c3f03dcf0bdb1293510bc027630fc595599ee118725fedef9c708"
+    },
+    "results/observe_003/report.md": {
+      "size_bytes": 918,
+      "sha256": "f7ca9cb295d92bf798d067665960e2829696a96f947d069c7ffbd493125c2e89"
+    },
+    "results/observe_003/robot/aligned_snapshot.csv": {
+      "size_bytes": 145149,
+      "sha256": "6ab00bb45948a1dec2d8c3e54ae60b4e2b5afa75d253629ffe4091584627838e"
+    },
+    "results/observe_003/robot/metadata.json": {
+      "size_bytes": 5262,
+      "sha256": "2ccc5b428fcb45344699f68091ea5f3cc89bbaa1143fcb34edfdc73baa1e449a"
+    },
+    "results/observe_003/robot/robot_state.csv": {
+      "size_bytes": 433998,
+      "sha256": "7dd04a9770a2751c1b090c1415208d1fcdce3892e78c7c79b4512c52f2bda299"
+    },
+    "results/observe_003/robot/robot_wrench.csv": {
+      "size_bytes": 1675,
+      "sha256": "dca53fde27e5763a1cbf1d5fc52c86b5158bea0450fb6f25371874dfc64cbbbd"
+    },
+    "results/observe_003/robot/trajectory_command.csv": {
+      "size_bytes": 209,
+      "sha256": "473bb94bb7b56c72a538424e0eccf2e7c98df4b04f1ef83531c37f30c00c00b0"
+    },
+    "results/observe_003/robot/wrench_query_events.jsonl": {
+      "size_bytes": 11373,
+      "sha256": "8af4acf1947cb465bdf874443c097db4d2027e7e1c93e0530dfa8a29b734685d"
+    },
+    "results/observe_003/round_status.json": {
+      "size_bytes": 41688,
+      "sha256": "ca3d8131ec629448d560e5f18340b80391b81d9092f0b89ed585abdecd5fb76c"
+    },
+    "results/round_001/anchor.json": {
+      "size_bytes": 1247,
+      "sha256": "a8a4fada214974e8ae03805a1396e93ba63034c9b9870ca0e9b6769e9a1d2a12"
+    },
+    "results/round_001/preview/acceleration_time.png": {
+      "size_bytes": 79033,
+      "sha256": "a1914ee1a8e29893c13caee781658cc0cb3cfabd3edc0eaff675765d8b451b39"
+    },
+    "results/round_001/preview/preview_metadata.json": {
+      "size_bytes": 5455,
+      "sha256": "066815f8146e123c1866dd200c6aa238af596cd8b27bfea06ee6a84763a48ad2"
+    },
+    "results/round_001/preview/speed_time.png": {
+      "size_bytes": 60106,
+      "sha256": "2e7db220bd68686f681fd14bb47dc135b75843be7921d1c29afcb9fe700fa6df"
+    },
+    "results/round_001/preview/trajectory_3d.png": {
+      "size_bytes": 151105,
+      "sha256": "5511e6704aaab4b2656eb6424be6aac5f679ff0b3b4d8be46992b0dace4dfba0"
+    },
+    "results/round_001/preview/trajectory_preview.csv": {
+      "size_bytes": 175348,
+      "sha256": "f2db84f6ebfaeed81fa4cf33f04856eadd6bb5bb8fd890ff5dc0076af979427e"
+    },
+    "results/round_001/preview/xyz_time.png": {
+      "size_bytes": 84118,
+      "sha256": "6ee841e2806d084915df2ca7c46e4665a9484b2df788cae185028eeb9b2f8c92"
+    },
+    "results/round_001/report.md": {
+      "size_bytes": 72,
+      "sha256": "da46e7d85be91cd1012ac9b663f8823d22fed226d58d4d2e4c2a30d4d98a5963"
+    },
+    "results/round_001/round_status.json": {
+      "size_bytes": 129,
+      "sha256": "03649e8bd4418e8e0ca3cff19794db8ab0da716ed84d93acce36afddd858a46c"
+    },
+    "results/rt_link_001/anchor.json": {
+      "size_bytes": 1291,
+      "sha256": "7a4d1c5dd6937767c2fdb93ab148ca0e34a2db6cdf241eec40222ac8a65cc963"
+    },
+    "results/rt_link_001/manifest.json": {
+      "size_bytes": 583,
+      "sha256": "6b833a8fba073873b499f912c5df5255fba2d263fa7a3849c34bbb2ad2a4ca64"
+    },
+    "results/rt_link_001/robot/aligned_snapshot.csv": {
+      "size_bytes": 27563,
+      "sha256": "0653b4d5383739211424505a5ef3aff918fdffd63a35f398da664801e6abba62"
+    },
+    "results/rt_link_001/robot/metadata.json": {
+      "size_bytes": 16034,
+      "sha256": "89385c11d506a003ba39232825dab85f692af8aa42803f8282275287be1b4552"
+    },
+    "results/rt_link_001/robot/robot_state.csv": {
+      "size_bytes": 123813,
+      "sha256": "61ca779f72abff2bbf7098b3dddd8c28ab338aa4358f9cd330ef1a054b88256b"
+    },
+    "results/rt_link_001/robot/robot_wrench.csv": {
+      "size_bytes": 8922,
+      "sha256": "817badc52101a655eea55177b406e7caa54e11cb3cbd2a9c03ea5de7754ead3e"
+    },
+    "results/rt_link_001/robot/trajectory_command.csv": {
+      "size_bytes": 631,
+      "sha256": "be3af46f2e0036bd8c038968c70b61a4af1a253c71ec77eb305c88cd87740389"
+    },
+    "results/rt_link_001/robot/wrench_query_events.jsonl": {
+      "size_bytes": 69811,
+      "sha256": "dc07c1eb0ccc9090437be8361b591a446f534d0c647e393f5f9a902d785b61ff"
+    },
+    "results/rt_link_001/status.json": {
+      "size_bytes": 920,
+      "sha256": "c2972f57b2b3562aed9ce2aad83f4555785ef9cd04d3e386f2c6e58ba18a3872"
+    },
+    "results/rt_link_001/trajectory.csv": {
+      "size_bytes": 51005,
+      "sha256": "51304aca73292745b7b1959d6039db7b32d11a5509f7cf2ee0170b9fe14f6ad9"
+    },
+    "results/rt_link_002/anchor.json": {
+      "size_bytes": 1291,
+      "sha256": "6fe0ef0e0cca9dfcdf09f2874efc350ef6ed22129b4dfc47d7d889ab15b6ea41"
+    },
+    "results/rt_link_002/manifest.json": {
+      "size_bytes": 581,
+      "sha256": "d1e137ee98fe43d33f3c86596e265014ab1df6c7e66d977287cd1984d3a47061"
+    },
+    "results/rt_link_002/robot/aligned_snapshot.csv": {
+      "size_bytes": 49240,
+      "sha256": "c7188c7e024d29d586f5138368a58740b756087d16dfc155d173da533d5a25c9"
+    },
+    "results/rt_link_002/robot/metadata.json": {
+      "size_bytes": 16056,
+      "sha256": "6a8e27010bb12cf3e92f759f00bd914f68b7c39adddc95f528d5acfae6a970bf"
+    },
+    "results/rt_link_002/robot/robot_state.csv": {
+      "size_bytes": 229441,
+      "sha256": "08080c0f8cf6bf897b7b4490046e375405a5453e1f29f5071e847531d156977e"
+    },
+    "results/rt_link_002/robot/robot_wrench.csv": {
+      "size_bytes": 67494,
+      "sha256": "ecc506268e2ce2120f27091086a7da7108fa4a7e00dcc9f2e5476a6aaadc66ef"
+    },
+    "results/rt_link_002/robot/trajectory_command.csv": {
+      "size_bytes": 3112,
+      "sha256": "225c07e4c28a2b9a30d49603f26220b4253c9accb9f04664c72ebd3839a44b1a"
+    },
+    "results/rt_link_002/robot/wrench_query_events.jsonl": {
+      "size_bytes": 273140,
+      "sha256": "013e213bc8c950015f5766c6b7f1f690e7b22da6173aba6efb520709e23480c9"
+    },
+    "results/rt_link_002/status.json": {
+      "size_bytes": 940,
+      "sha256": "fa8b5f21fbad114ca19c7549b637d1b7c4eec530debf40558dc6bbbd04e36eb4"
+    },
+    "results/rt_link_002/trajectory.csv": {
+      "size_bytes": 9757,
+      "sha256": "70ba85a4f008d0c31763e9e7a49952bd8ee7f9105b553d3686cfa76757cb5e7b"
+    },
+    "results/rt_link_003/anchor.json": {
+      "size_bytes": 1292,
+      "sha256": "b241859f23586401f450da9235defdc229cf8bb8ec4e7642c32fa646b029a94a"
+    },
+    "results/rt_link_003/manifest.json": {
+      "size_bytes": 581,
+      "sha256": "fd5a62c62234290cb32945c52282715ea270409ea1b9390ad7c17c4d2a0e183f"
+    },
+    "results/rt_link_003/robot/aligned_snapshot.csv": {
+      "size_bytes": 47426,
+      "sha256": "46750ebb3308c9bb56cf6de3e585b4a5b2948a3afbd89b9f5ec7c1f5b1f34262"
+    },
+    "results/rt_link_003/robot/metadata.json": {
+      "size_bytes": 16053,
+      "sha256": "f218dd38bf30757ac463f393845e74b2b1f6c6ca5491a8885d814537963a3cc1"
+    },
+    "results/rt_link_003/robot/robot_state.csv": {
+      "size_bytes": 227336,
+      "sha256": "6abbb5ad850fb51e1ce2f38e434b1f8020989ec9fc05abfd45446bac7dbf913d"
+    },
+    "results/rt_link_003/robot/robot_wrench.csv": {
+      "size_bytes": 65183,
+      "sha256": "e53eeedf3446afc5a378b52de68670ad42c477d1da223df0c112a2968187b21d"
+    },
+    "results/rt_link_003/robot/trajectory_command.csv": {
+      "size_bytes": 3126,
+      "sha256": "86c7b1f3abb487edaaffb2570ca56e88e03f1063c25bddc6b4cc0a3f6d9670d3"
+    },
+    "results/rt_link_003/robot/wrench_query_events.jsonl": {
+      "size_bytes": 273326,
+      "sha256": "86958ecc1ccde22d78c4e362518b230f65e5929c1572924fd5cec897b10fbf3c"
+    },
+    "results/rt_link_003/status.json": {
+      "size_bytes": 940,
+      "sha256": "68174436a6b0e92fe80fff45b161c8a01f46bca12d8fbf48beb5cd9fe351b77c"
+    },
+    "results/rt_link_003/trajectory.csv": {
+      "size_bytes": 9805,
+      "sha256": "56a9e183e22a2d43d35383602ed720b8ce2557cceb159a7c961b56bc8947cebb"
+    },
+    "results/rt_link_004/anchor.json": {
+      "size_bytes": 1291,
+      "sha256": "c93e8a5f760f6193d26525bde33981e32662e252376a236323766d60cd190f6f"
+    },
+    "results/rt_link_004/manifest.json": {
+      "size_bytes": 583,
+      "sha256": "9e33a330db399f9bdbb58a15d076ec27fd24f3eae3c98934c2ab67c0c0655194"
+    },
+    "results/rt_link_004/status.json": {
+      "size_bytes": 1610,
+      "sha256": "b4066cc9063e680e3b923687cd8db83ab1a0c266dd87a955da083e68b36cd73e"
+    },
+    "results/rt_link_004/trajectory.csv": {
+      "size_bytes": 12982,
+      "sha256": "f1b17147bc2828b97bf552bc404f96f379861a09dbe0aa6ec1144ccb3a2e990a"
+    }
+  },
+  "archive_sha256": "4a0fdf23aa664054ef2655ac9b9bf1633c174d4e480a77b8adddd994b06a797d",
+  "file_count": 740,
+  "uncompressed_size_bytes": 112168428,
+  "archive_size_bytes": 31780185,
+  "supersedes_subset_archive": {
+    "archive": "data/lab_evidence_20261114.zip",
+    "archive_sha256": "eaa9f3f4c9a031c2955e983712bf1847e98c985998a76ca581a89216dc2cce29",
+    "manifest_sha256": "60338c7b9079617fa5ba4c033905f8f1549b3cd75c696c93045cf7399bcfbc52",
+    "all_six_files_verified_identical": true,
+    "recover_from_commit": "c74eb7ab"
+  }
+}

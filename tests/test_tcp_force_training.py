@@ -28,7 +28,7 @@ def experiment(tmp_path, monkeypatch):
     config_path = tmp_path / "config.json"
     atomic_json(config_path, c)
     monkeypatch.setattr(lab, "preview_trajectory", lambda **kwargs: None)
-    anchor = load_start_anchor(Path(__file__).resolve().parents[1]/"results/empty_load_118/anchor.json")
+    anchor = load_start_anchor(Path(__file__).resolve().parents[1]/"tests/fixtures/legacy_empty_load_anchor.json")
     anchor = replace(anchor, trajectory_id=TRAJECTORY_ID,
         tcp_pose_base=(.5, 0., .5)+anchor.tcp_pose_base[3:], tcp_position_base_m=(.5, 0., .5))
     def capture(**kwargs):

@@ -63,9 +63,14 @@
     }
   ],
   "scope": "Visual excerpts only. These are manufacturer reference pages, not observed hardware state or executable instructions.",
-  "history_sha256": "ca8126ba3cbec1f66dd725bdfcb2d0c26d45e9e6fee69fb5f312bc115d9034ca",
   "reading_copy_sha256": "a5c6f785483a69de5c12a6f55ea5c0aeef8d2e83f5c3c216b860fa6e4c3f5251",
   "reading_copy_size_bytes": 4920693,
   "original_and_reading_copy_equal_before_xref_bytes": 4903521,
-  "reading_copy_note": "The reading copy differs in the xref/trailer region; cause unknown. It is not claimed byte-identical to the original ZIP entry. Content before xref is byte-identical."
+  "reading_copy_note": "The reading copy differs in the xref/trailer region; cause unknown. It is not claimed byte-identical to the original ZIP entry. Content before xref is byte-identical.",
+  "historical_workflow": {
+    "git_commit": "c74eb7ab",
+    "path": "docs/KNEE_EXTENSION_LIMIT_WORKFLOW_HISTORY_2026-11-29.md",
+    "sha256": "ca8126ba3cbec1f66dd725bdfcb2d0c26d45e9e6fee69fb5f312bc115d9034ca",
+    "retained_in_git_history": true
+  }
 }

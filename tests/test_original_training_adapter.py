@@ -31,7 +31,7 @@ def episode(tmp_path):
         max_start_angle_error_deg=2., max_tracking_error_deg=2.)
     config_path = tmp_path / "experiment.json"
     atomic_json(config_path, c)
-    anchor = load_start_anchor(Path(__file__).resolve().parents[1] / "results/empty_load_118/anchor.json")
+    anchor = load_start_anchor(Path(__file__).resolve().parents[1] / "tests/fixtures/legacy_empty_load_anchor.json")
     base = pd.read_csv(DEFAULT_REFERENCE_PATH)
     anchor = replace(anchor, tcp_pose_base=(.5, 0., .5) + anchor.tcp_pose_base[3:],
         tcp_position_base_m=(.5, 0., .5), trajectory_id=str(base.trajectory_id.iloc[0]))
