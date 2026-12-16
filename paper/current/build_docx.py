@@ -1,285 +1,285 @@
-"""Build the editable manuscript; never imports or connects to lab hardware."""
+"""Build both manuscripts and the field plan from their editable sources."""
 from __future__ import annotations
-
+import argparse
 import os
 from pathlib import Path
 import re
 import sys
 
 from docx import Document
+from docx.enum.style import WD_STYLE_TYPE
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT
-from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.text import WD_ALIGN_PARAGRAPH as Align
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.shared import Cm, Pt, RGBColor
 from lxml import etree
-from PIL import Image
-
 
 ROOT = Path(__file__).resolve().parent
-REPO = ROOT.parents[1]
-sys.path.insert(0, str(REPO / '.cache/paper_authoring_deps'))
+sys.path.insert(0, str(ROOT.parents[1] / ".cache/paper_authoring_deps"))
 from latex2mathml.converter import convert
 
-
-# Read display equations from the manuscript so the Word math cannot drift.
-MANUSCRIPT = (ROOT / 'manuscript.md').read_text(encoding='utf-8')
-EQUATIONS = {}
-for equation in re.finditer(r"\$\$(.*?)\\tag\{(\d+)\}\$\$", MANUSCRIPT):
-    tex = equation.group(1).strip().rstrip('.')
-    rows = tuple(row.strip() for row in tex.split(r"\\") if row.strip())
-    EQUATIONS[int(equation.group(2))] = rows
-
-INLINE_MATH = {
-    'G_j(u)={p_j(u),R_j(u)}':r'G_j(u)=\{p_j(u),R_j(u)\}',
-    'x=(j,θ₁,θ₂)':r'x=(j,\theta_1,\theta_2)',
-    'θ=(θ₁,θ₂)':r'\theta=(\theta_1,\theta_2)',
-    'θ=(0,0)':r'\theta=(0,0)',
-    'θ₁':r'\theta_1','θ₂':r'\theta_2',
-    'x=(j,θ)':r'x=(j,\theta)',
-    'L_t':r'L_t','L_ξ':r'L_{\xi}',
-    'G(u)={p(u),R(u)}':r'G(u)=\{p(u),R(u)\}',
-    'u∈[0,1]':r'u\in[0,1]',
-    'p(u)∈R³':r'p(u)\in\mathbb{R}^3',
-    'R(u)∈SO(3)':r'R(u)\in\mathrm{SO}(3)',
-    'u(t;θ)':r'u(t;\theta)',
-    'θ*c':r'\theta_c^{\ast}',
-    'α_i=‖Log(R_iᵀR_(i+1))‖':r'\alpha_i=\|\mathrm{Log}(R_i^{\mathsf{T}}R_{i+1})\|',
-    'v_i=Log(R_0ᵀR_i)':r'v_i=\mathrm{Log}(R_0^{\mathsf{T}}R_i)',
-    'R(u)=R_0Exp(v(u))':r'R(u)=R_0\mathrm{Exp}(v(u))',
-    'δ_p':r'\delta_p', 'δ_R':r'\delta_R', 'R_0':r'R_0', 'D_2':r'D_2',
-    'B_j':r'B_j', 'τ=t/T':r'\tau=t/T',
-    'ṗ=p′(u)u̇':r'\dot{p}=p^{\prime}(u)\dot{u}',
-    'p̈=p″(u)u̇²+p′(u)ü':r'\ddot{p}=p^{\prime\prime}(u)\dot{u}^2+p^{\prime}(u)\ddot{u}',
-    'f(t)=‖F_raw(t)−b_F‖':r'f(t)=\|F_{\mathrm{raw}}(t)-b_F\|',
-    'm(t)=‖M_raw(t)−b_M‖':r'm(t)=\|M_{\mathrm{raw}}(t)-b_M\|',
-    'b_F':r'b_F','b_M':r'b_M','I_b':r'\mathcal{I}_b',
-    'F_lim':r'F_{\mathrm{lim}}','M_lim':r'M_{\mathrm{lim}}',
-    'P_F':r'P_F','P_M':r'P_M',
-    'p_F=Φ((1−μ_F)/σ_F)':r'p_F=\Phi((1-\mu_F)/\sigma_F)',
-    'p_M=Φ((1−μ_M)/σ_M)':r'p_M=\Phi((1-\mu_M)/\sigma_M)',
-    'Θ_eligible':r'\Theta_{\mathrm{eligible}}',
-    'EI=(L_best−μ_L)Φ(z)+σ_Lφ(z)':r'\mathrm{EI}=(L_{\mathrm{best}}-\mu_L)\Phi(z)+\sigma_L\phi(z)',
-    'z=(L_best−μ_L)/σ_L':r'z=(L_{\mathrm{best}}-\mu_L)/\sigma_L',
-    '100%×(L_common−L_adapt)/L_common':r'100\%\times(L_{\mathrm{common}}-L_{\mathrm{adapt}})/L_{\mathrm{common}}',
+FILES = {
+    "zh": ("manuscript.md", "中文论文_六维路径重建与负荷评价.docx"),
+    "en": ("manuscript_en.md", "English_Manuscript_Pose_Paths_and_Endpoint_Loads.docx"),
+    "plan": ("experiment_plan.md", "后续实验规划_至20270115.docx"),
 }
-INLINE_PATTERN=re.compile('('+'|'.join(re.escape(s) for s in sorted(INLINE_MATH,key=len,reverse=True))+')')
-MATH_TRANSFORM=None
+XSL = Path(os.environ.get("ProgramFiles",r"C:\Program Files")) / "Microsoft Office/root/Office16/MML2OMML.XSL"
+WIDTH = 16.5
 
 
-def font_style(style, east='宋体', size=11, bold=False):
-    style.font.name = 'Times New Roman'
-    style.font.size = Pt(size)
-    style.font.bold = bold
-    style.font.color.rgb = RGBColor(0, 0, 0)
-    rpr = style.element.get_or_add_rPr()
-    fonts = rpr.find(qn('w:rFonts'))
-    if fonts is None:
-        fonts = OxmlElement('w:rFonts')
-        rpr.insert(0, fonts)
-    for attr, value in [('ascii', 'Times New Roman'), ('hAnsi', 'Times New Roman'), ('eastAsia', east)]:
-        fonts.set(qn('w:'+attr), value)
-    for attr in ['asciiTheme', 'hAnsiTheme', 'eastAsiaTheme', 'cstheme']:
-        fonts.attrib.pop(qn('w:'+attr), None)
+def tag(name, **attrs):
+    el=OxmlElement("w:"+name)
+    for key,val in attrs.items():
+        el.set(qn("w:"+key),str(val))
+    return el
 
 
-def keep_table_header(row):
-    trpr = row._tr.get_or_add_trPr()
-    el = OxmlElement('w:tblHeader')
-    trpr.append(el)
+def font(st, size, east="宋体", bold=False, color="101820", west="Times New Roman"):
+    st.font.name=west
+    st.font.size=Pt(size)
+    st.font.bold=bold
+    st.font.italic=False
+    st.font.color.rgb=RGBColor.from_string(color)
+    pr=st.element.get_or_add_rPr()
+    names=pr.find(qn("w:rFonts"))
+    names.attrib.clear()
+    for k,v in (("ascii",west),("hAnsi",west),("eastAsia",east),("cs",west)):
+        names.set(qn("w:"+k),v)
 
 
-def text_runs(paragraph, text):
-    # Markdown links are plain prose in the manuscript; retain their label.
-    text = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', text)
-    for index, chunk in enumerate(re.split(r'\*\*(.*?)\*\*', text)):
-        for part in INLINE_PATTERN.split(chunk):
-            if part in INLINE_MATH:
-                mathml=convert(INLINE_MATH[part])
-                paragraph._p.append(MATH_TRANSFORM(etree.fromstring(mathml.encode('utf-8'))).getroot())
-            else:
-                run = paragraph.add_run(part)
-                if index % 2:
-                    run.bold = True
+def field(p, code, value):
+    p.add_run()._r.append(tag("fldChar",fldCharType="begin"))
+    instr=tag("instrText")
+    instr.set(qn("xml:space"),"preserve")
+    instr.text=" "+code+" "
+    p.add_run()._r.append(instr)
+    p.add_run()._r.append(tag("fldChar",fldCharType="separate"))
+    p.add_run(value)
+    p.add_run()._r.append(tag("fldChar",fldCharType="end"))
 
 
-def build():
-    global MATH_TRANSFORM
-    figdir = ROOT / 'figures'
-    figdir.mkdir(exist_ok=True)
-    source = REPO / 'results/manual_lab/20261129_drag_path_polished_v1'
-    for name, target, top in [('shape_comparison.png', 'path_geometry.png', 66),
-                              ('editing_deviation.png', 'path_deviation.png', 30)]:
-        with Image.open(source / name) as im:
-            im.crop((0, top, im.width, im.height)).save(figdir / target)
-
-    doc = Document()
-    sec = doc.sections[0]
-    sec.page_width, sec.page_height = Cm(21), Cm(29.7)
-    sec.top_margin, sec.bottom_margin = Cm(2.1), Cm(2.0)
-    sec.left_margin, sec.right_margin = Cm(2.25), Cm(2.25)
-    sec.header_distance, sec.footer_distance = Cm(.9), Cm(.9)
-    for name in ['Normal', 'Body Text']:
-        font_style(doc.styles[name])
-        pf = doc.styles[name].paragraph_format
-        pf.line_spacing = 1.16
-        pf.space_after = Pt(4)
-        pf.widow_control = True
-    font_style(doc.styles['Title'], east='黑体', size=18)
-    doc.styles['Title'].paragraph_format.space_after = Pt(9)
-    for name, size in [('Heading 1', 13), ('Heading 2', 11.5)]:
-        st = doc.styles[name]
-        font_style(st, east='黑体', size=size, bold=True)
-        st.paragraph_format.space_before = Pt(11 if name == 'Heading 1' else 8)
-        st.paragraph_format.space_after = Pt(5)
-        st.paragraph_format.keep_with_next = True
-    for name in ['Caption', 'Table Text']:
-        if name not in doc.styles:
-            doc.styles.add_style(name, 1)
-        font_style(doc.styles[name], size=9.5)
-        doc.styles[name].paragraph_format.line_spacing = 1.1
-        doc.styles[name].paragraph_format.space_after = Pt(4)
-
-    # Remove theme paragraph decorations, including title borders.
-    for style in doc.styles:
-        for border in style.element.findall('.//' + qn('w:pBdr')):
+def style_doc(doc,lang):
+    sec=doc.sections[0]
+    sec.page_width,sec.page_height=Cm(21),Cm(29.7)
+    sec.left_margin=sec.right_margin=Cm(2.25)
+    sec.top_margin,sec.bottom_margin=Cm(2.05),Cm(2.05)
+    sec.header_distance,sec.footer_distance=Cm(.92),Cm(.89)
+    for st in doc.styles:
+        for border in st.element.xpath(".//w:pBdr"):
             border.getparent().remove(border)
-    footer = sec.footer.paragraphs[0]
-    footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    field = OxmlElement('w:fldSimple')
-    field.set(qn('w:instr'), 'PAGE')
-    footer._p.append(field)
-    doc.core_properties.title = MANUSCRIPT.splitlines()[0][2:]
-    doc.core_properties.subject = '下肢辅助运动与条件适配论文初稿'
-    doc.core_properties.author = ''
-    doc.core_properties.comments = ''
+    for key in ("Table Text","Reference","Equation Line","Code Block","Deck"):
+        if key not in doc.styles:
+            doc.styles.add_style(key,WD_STYLE_TYPE.PARAGRAPH)
+    body=12 if lang=="en" else 11.5
+    for key,sz,ea,b,co in [
+        ("Normal",body,"宋体",False,"101820"),("Title",18,"黑体",True,"101820"),
+        ("Heading 1",15,"黑体",True,"101820"),("Heading 2",12.5,"黑体",True,"101820"),
+        ("Caption",10,"宋体",False,"223946"),("Table Text",10,"宋体",False,"101820"),
+        ("Reference",10.5,"宋体",False,"101820"),("Equation Line",11,"宋体",False,"101820"),
+        ("Header",9,"微软雅黑",False,"516474"),("Footer",9,"微软雅黑",False,"516474"),
+        ("Deck",11.5,"微软雅黑",False,"314E60"),("Code Block",9.5,"宋体",False,"163A51")]:
+        st=doc.styles[key]
+        font(st,sz,ea,b,co,"Consolas" if key=="Code Block" else "Times New Roman")
+        pf=st.paragraph_format
+        pf.line_spacing=1.1 if lang=="en" else 1.14
+        pf.space_after=Pt(5)
+        pf.space_before=Pt(0)
+        pf.widow_control=True
+        if key.startswith("Heading"):
+            pf.space_before=Pt(10 if key=="Heading 1" else 7)
+            pf.space_after=Pt(5)
+            pf.keep_with_next=True
+        if key in ("Caption","Table Text","Reference","Equation Line","Code Block"):
+            pf.line_spacing=1.03
+            pf.keep_together=True
+        if key in ("Table Text","Header","Footer"):
+            pf.space_after=Pt(0)
+    st=doc.styles["Reference"].paragraph_format
+    st.left_indent=Cm(.77)
+    st.first_line_indent=Cm(-.77)
+    head=sec.header.paragraphs[0]
+    head.alignment=Align.RIGHT
+    head.add_run({"zh":"下肢辅助运动研究稿　2026 年 12 月",
+                  "en":"Assisted leg motion     Research manuscript     December 2026",
+                  "plan":"实验工作手册　2026 年 12 月至 2027 年 1 月"}[lang])
+    foot=sec.footer.paragraphs[0]
+    foot.alignment=Align.CENTER
+    field(foot,"PAGE","1")
 
-    xsl = Path(os.environ.get('ProgramFiles', r'C:\Program Files')) / 'Microsoft Office/root/Office16/MML2OMML.XSL'
-    if not xsl.exists():
-        raise FileNotFoundError('Office MathML to OMML stylesheet not found: '+str(xsl))
-    transform = etree.XSLT(etree.parse(str(xsl)))
-    MATH_TRANSFORM=transform
-    lines = (ROOT / 'manuscript.md').read_text(encoding='utf-8').splitlines()
-    i = 0
-    figure_pending = False
-    while i < len(lines):
-        line = lines[i].strip()
-        i += 1
-        if not line:
+
+def equation(p,tex,transform):
+    tex=tex.strip().replace(r"\tfrac",r"\frac")
+    omml=transform(etree.fromstring(convert(tex).encode())).getroot()
+    p._p.append(omml)
+
+
+def prose(p,line,transform):
+    for i,chunk in enumerate(re.split(r"\*\*(.*?)\*\*",line)):
+        for k,txt in enumerate(chunk.split("$")):
+            if k%2:
+                equation(p,txt,transform)
+            elif txt:
+                r=p.add_run(txt)
+                if i%2:
+                    r.bold=True
+
+
+def reference(doc,line):
+    body,doi=line.split(" doi:")
+    p=doc.add_paragraph(style="Reference")
+    p.add_run(body+" ")
+    url="https://doi.org/"+doi
+    link=tag("hyperlink")
+    link.set(qn("r:id"),p.part.relate_to(url,RT.HYPERLINK,is_external=True))
+    r=tag("r")
+    prop=tag("rPr")
+    prop.append(tag("color",val="174A65"))
+    r.append(prop)
+    t=tag("t")
+    t.text="doi:"+doi
+    r.append(t)
+    link.append(r)
+    p._p.append(link)
+
+
+def add_table(doc,rows,lang):
+    data=[[x.strip() for x in line.strip("|").split("|")] for line in rows if not re.fullmatch(r"[|: \-]+",line)]
+    n=len(data[0])
+    assert all(len(r)==n for r in data)
+    index=len(doc.tables)
+    widths=([[2.5,7.2,6.8],[2.65,7.5,6.35],[3.75,6.85,5.9],[2.9,7.3,6.3],
+             [3.2,10.6,2.7],[3.1,9.6,3.8],[3.6,7.3,5.6]] if lang=="plan" else
+            [[3.85,7.55,5.1],[9.5,3.5,3.5],[2.52,3.06,2.73,2.48,3.1,2.61],
+             [3.6,3.4,3.3,3.1,3.1],[3.,4.,4.,5.5]])[index]
+    assert len(widths)==n and abs(sum(widths)-WIDTH)<1e-6
+    table=doc.add_table(rows=0,cols=n)
+    table.autofit=False
+    for col,w in zip(table.columns,widths):
+        col.width=Cm(w)
+    borders=tag("tblBorders")
+    for k in ("top","bottom","left","right","insideH","insideV"):
+        borders.append(tag(k,val="single",sz=4,color="D9D9D9"))
+    table._tbl.tblPr.append(borders)
+    pad=tag("tblCellMar")
+    for k in ("top","bottom","left","right"):
+        pad.append(tag(k,w=72 if k in ("left","right") else 60,type="dxa"))
+    table._tbl.tblPr.append(pad)
+    for i,rowdata in enumerate(data):
+        row=table.add_row()
+        rowprop=row._tr.get_or_add_trPr()
+        rowprop.append(tag("cantSplit"))
+        if i==0:
+            rowprop.append(tag("tblHeader"))
+        for j,(c,txt,w) in enumerate(zip(row.cells,rowdata,widths)):
+            c.width=Cm(w)
+            c.vertical_alignment=WD_CELL_VERTICAL_ALIGNMENT.CENTER
+            if not i or i%2==0:
+                c._tc.get_or_add_tcPr().append(tag("shd",fill="E0EAF0" if not i else "F4F7F9"))
+            p=c.paragraphs[0]
+            p.style=doc.styles["Table Text"]
+            numeric=(lang!="plan" and index>0 and j>0 and not(index==2 and j==5)) or (lang=="plan" and index==4 and j==2)
+            p.alignment=Align.RIGHT if numeric else Align.LEFT
+            p.paragraph_format.space_after=Pt(0)
+            p.paragraph_format.keep_with_next=(i==0 or (lang!="plan" and i<len(data)-1))
+            run=p.add_run(txt)
+            run.bold=i==0
+    return table
+
+
+def build(lang,out):
+    src,target=FILES[lang]
+    lines=(ROOT/src).read_text(encoding="utf-8").splitlines()
+    doc=Document()
+    style_doc(doc,lang)
+    doc.core_properties.title=lines[0][2:]
+    doc.core_properties.author=""
+    doc.core_properties.comments=""
+    doc.core_properties.language="en-US" if lang=="en" else "zh-CN"
+    transform=etree.XSLT(etree.parse(str(XSL))) if lang!="plan" else None
+    code=False
+    i=0
+    while i<len(lines):
+        line=lines[i].strip()
+        i+=1
+        if line.startswith("```"):
+            code=not code
+        elif not line:
             continue
-        if line.startswith('# '):
-            p = doc.add_paragraph(line[2:].replace('单臂下肢','\n单臂下肢'), 'Title')
-            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        elif line == '作者及单位待补':
-            p = doc.add_paragraph(line)
-            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            p.paragraph_format.space_after = Pt(12)
-        elif line.startswith('## '):
-            p=doc.add_paragraph(line[3:], 'Heading 1')
-            if line[3:] == '参考文献':
-                p.paragraph_format.page_break_before=True
-        elif line.startswith('### '):
-            doc.add_paragraph(line[4:], 'Heading 2')
-        elif line.startswith('$$'):
-            number = int(re.search(r'\\tag\{(\d+)\}', line).group(1))
-            items = EQUATIONS[number] if isinstance(EQUATIONS[number],tuple) else (EQUATIONS[number],)
-            for row_num, tex in enumerate(items):
-                p = doc.add_paragraph()
-                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-                p.paragraph_format.line_spacing = 1.0
-                p.paragraph_format.space_before = Pt(5 if row_num == 0 else 0)
-                p.paragraph_format.space_after = Pt(7 if row_num == len(items)-1 else 2)
-                p.paragraph_format.keep_together = True
-                p.paragraph_format.keep_with_next = row_num < len(items)-1
-                mathml = convert(tex)
-                omml = transform(etree.fromstring(mathml.encode('utf-8'))).getroot()
-                p._p.append(omml)
-                if row_num == len(items)-1:
-                    p.add_run('   ('+str(number)+')').font.size = Pt(10)
-        elif line.startswith('!['):
-            match = re.match(r'!\[(.*?)\]\((.*?)\)', line)
-            p = doc.add_paragraph()
-            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            p.paragraph_format.keep_with_next = True
-            p.add_run().add_picture(str(ROOT / match.group(2)), width=Cm(16.2))
-            caption = doc.add_paragraph(match.group(1), 'Caption')
-            caption.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            caption.paragraph_format.keep_with_next = True
-            figure_pending = True
-        elif re.match(r'^(表|算法)\d+ ',line):
-            p=doc.add_paragraph(line,'Caption')
-            p.alignment=WD_ALIGN_PARAGRAPH.CENTER
+        elif code:
+            p=doc.add_paragraph(line,"Code Block")
+            p.paragraph_format.keep_with_next=not lines[i].startswith("```")
+            p.paragraph_format.space_after=Pt(2)
+            p._p.get_or_add_pPr().append(tag("shd",fill="F0F5F7"))
+        elif line.startswith("# "):
+            title=line[2:]
+            if lang=="en":
+                title=title.replace(" in Robot-Assisted","\nin Robot-Assisted")
+            p=doc.add_paragraph(title,style="Title")
+            p.alignment=Align.CENTER
             p.paragraph_format.keep_with_next=True
-        elif line.startswith('|'):
-            rows = [line]
-            while i < len(lines) and lines[i].strip().startswith('|'):
-                rows.append(lines[i].strip())
-                i += 1
-            data = [[c.strip() for c in r.strip('|').split('|')] for r in rows if not re.match(r'^\|[\s:|\-]+\|$', r)]
-            table = doc.add_table(rows=0, cols=len(data[0]))
-            table.autofit = False
-            widths = {2:[10.4,6.1],3:[3.6,8.2,4.7],5:[4.4,2.7,3.5,3.5,2.4]}.get(len(data[0]))
-            for col, width in zip(table.columns, widths):
-                col.width = Cm(width)
-            borders = OxmlElement('w:tblBorders')
-            for edge in ['top','left','bottom','right','insideH','insideV']:
-                border = OxmlElement('w:'+edge)
-                for key,value in [('val','single'),('sz','4'),('color','D9D9D9')]:
-                    border.set(qn('w:'+key),value)
-                borders.append(border)
-            table._tbl.tblPr.append(borders)
-            for row_index, row_data in enumerate(data):
-                row = table.add_row()
-                trpr = row._tr.get_or_add_trPr()
-                trpr.append(OxmlElement('w:cantSplit'))
-                if row_index == 0:
-                    keep_table_header(row)
-                for j, text in enumerate(row_data):
-                    cell = row.cells[j]
-                    cell.width = Cm(widths[j])
-                    cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
-                    tcpr = cell._tc.get_or_add_tcPr()
-                    margins = OxmlElement('w:tcMar')
-                    for edge in ['top','bottom','left','right']:
-                        margin = OxmlElement('w:'+edge)
-                        margin.set(qn('w:w'),'80')
-                        margin.set(qn('w:type'),'dxa')
-                        margins.append(margin)
-                    tcpr.append(margins)
-                    if row_index == 0:
-                        shade = OxmlElement('w:shd')
-                        shade.set(qn('w:fill'),'E9EEF2')
-                        tcpr.append(shade)
-                    p = cell.paragraphs[0]
-                    p.style = doc.styles['Table Text']
-                    p.paragraph_format.space_after = Pt(0)
-                    p.paragraph_format.keep_with_next = row_index < len(data)-1
-                    p.alignment = WD_ALIGN_PARAGRAPH.LEFT if j == 0 or len(data[0])==3 else WD_ALIGN_PARAGRAPH.CENTER
-                    run=p.add_run(text)
-                    run.bold = row_index == 0
-            doc.add_paragraph().paragraph_format.space_after = Pt(1)
+        elif i==3:
+            p=doc.add_paragraph(line,"Deck")
+            p.alignment=Align.CENTER
+            p.paragraph_format.keep_with_next=True
+        elif line.startswith("## "):
+            p=doc.add_paragraph(line[3:],"Heading 1")
+            if (lang=="plan" and not line.startswith("## 1 ")) or line=="## References":
+                p.paragraph_format.page_break_before=True
+                p.paragraph_format.space_before=Pt(0)
+        elif line.startswith("### "):
+            doc.add_paragraph(line[4:],"Heading 2")
+        elif line.startswith("$$"):
+            text,number=re.fullmatch(r"\$\$(.+?)\\tag\{(\d+)\}\$\$",line).groups()
+            texrows=text.split(r"\\")
+            for k,part in enumerate(texrows):
+                p=doc.add_paragraph(style="Equation Line")
+                p.alignment=Align.CENTER
+                p.paragraph_format.keep_with_next=(k+1<len(texrows))
+                equation(p,part,transform)
+                if k+1==len(texrows):
+                    p.add_run("    ("+number+")")
+        elif line.startswith("!["):
+            label,path=re.fullmatch(r"!\[(.*)\]\((.*)\)",line).groups()
+            p=doc.add_paragraph()
+            p.alignment=Align.CENTER
+            p.paragraph_format.keep_with_next=True
+            p.paragraph_format.space_after=Pt(0)
+            shape=p.add_run().add_picture(str(ROOT/path),width=Cm(15.8))
+            shape._inline.docPr.set("descr",label)
+            p=doc.add_paragraph(label,"Caption")
+            p.alignment=Align.CENTER
+            p.paragraph_format.keep_with_next=False
+        elif re.match(r"^(表\d+ |Table \d+\. )",line):
+            p=doc.add_paragraph(line,"Caption")
+            p.alignment=Align.CENTER
+            p.paragraph_format.keep_with_next=True
+        elif line.startswith("|"):
+            rows=[line]
+            while i<len(lines) and lines[i].startswith("|"):
+                rows.append(lines[i])
+                i+=1
+            add_table(doc,rows,lang)
+        elif re.match(r"^\[\d+\]",line):
+            reference(doc,line)
         else:
-            p = doc.add_paragraph()
-            text_runs(p, line)
-            if line.startswith('[') and re.match(r'\[\d+\]',line):
-                p.paragraph_format.first_line_indent = Cm(-.7)
-                p.paragraph_format.left_indent = Cm(.7)
-                p.paragraph_format.line_spacing = 1.1
-                for r in p.runs:
-                    r.font.size = Pt(9.5)
-            elif line.startswith(('关键词：','Keywords:')):
-                p.paragraph_format.first_line_indent = Cm(0)
-            elif figure_pending:
-                p.style = doc.styles['Caption']
-                figure_pending = False
-            else:
-                p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-                p.paragraph_format.first_line_indent = Cm(.74)
-    target = ROOT / '论文初稿_算法修订版.docx'
-    doc.save(target)
-    print(target)
-    print('paragraphs',len(doc.paragraphs),'tables',len(doc.tables),'equations',len(EQUATIONS))
+            p=doc.add_paragraph()
+            prose(p,line,transform)
+            if lang=="zh" and not line.startswith("**"):
+                p.paragraph_format.first_line_indent=Cm(.79)
+            if p._p.getprevious() is not None and p._p.getprevious().tag==qn("w:tbl"):
+                p.paragraph_format.space_before=Pt(6)
+            p.alignment=Align.LEFT if lang=="en" else Align.JUSTIFY
+    out.mkdir(parents=True,exist_ok=True)
+    doc.save(out/target)
+    print(target,len(doc.tables),"tables",len(doc.inline_shapes),"figures")
 
 
-if __name__ == '__main__':
-    build()
+if __name__=="__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out",type=Path,default=ROOT)
+    parser.add_argument("--language",choices=list(FILES))
+    options=parser.parse_args()
+    for lang in ([options.language] if options.language else FILES):
+        build(lang,options.out)

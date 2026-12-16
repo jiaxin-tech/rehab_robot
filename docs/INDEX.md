@@ -1,12 +1,13 @@
 # 文档索引
 
-更新：2026-11-30。现行操作、研究计划与历史证据分开，已被替代的长文合并，不再列为并行“当前流程”。仓库主入口见[README](../README.md)。
+更新于2026年12月16日。仓库主入口见[README](../README.md)。
 
 ## 当前工作
 
 | 内容 | 入口 |
 |---|---|
-| 论文工作稿 | [Word](../paper/current/论文初稿_算法修订版.docx)、[正文与待补](../paper/current/README.md) |
+| 论文工作稿 | [中文稿](../paper/current/中文论文_六维路径重建与负荷评价.docx)、[英文稿](../paper/current/English_Manuscript_Pose_Paths_and_Endpoint_Loads.docx)、[来源和复算](../paper/current/README.md) |
+| 现场日历与方案 | [实验规划](../paper/current/experiment_plan.md)、[试次登记空表](../paper/current/trial_log_template.csv) |
 | 研究目标、进展与排期 | [当前工作流](CURRENT_WORKFLOW.md) |
 | 形状与节奏联合优化 | [开发设计](JOINT_TRAJECTORY_OPTIMIZATION_DESIGN.md) |
 | 实验室每次操作与回传 | [现场总手册](NEXT_LAB_OPERATIONS.md) |

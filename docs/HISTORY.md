@@ -29,6 +29,8 @@
 
 当前论文集中在 `paper/current/`。旧第一稿 `paper/draft_20261130/` 及算法第二稿原路径 `paper/draft_20261130_v2/` 可在清理前提交查看；第一稿过窄的“仅节奏”研究范围已由形状与节奏联合设计替代。
 
+2026年12月16日更新了中英文论文与现场计划。此前单份算法稿、两张旧裁图和验证记录保留在提交 `40aabc55` 的 `paper/current/`。原始数据和实测图仍保存在各会话目录中。
+
 固定的 `PAPER_EVIDENCE_SNAPSHOT.json` 及旧生成脚本不再作为现行证据；旧累计JUnit XML只表示当时离线软件检查，不是物理结果。测试历史计数另存[历史测试汇总](validation/historical_test_runs.csv)，当前测试应直接按 `pytest-core.ini` 重跑，不能把历史累计数相加当新增能力。
 
 日期开发记录 `docs/validation/DRAG_PATH_CAPTURE_2026-11-28.md`、`ROBOT_SETUP_READBACK_2026-11-28.md` 与 `docs/lab/` 的观察、故障和结果核验原文保留。它们的“当时状态”不自动成为当前状态。

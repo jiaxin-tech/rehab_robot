@@ -6,7 +6,8 @@
 
 | 要做的事 | 入口 |
 |---|---|
-| 看最新论文 | [Word初稿](paper/current/论文初稿_算法修订版.docx)、[版本及待补内容](paper/current/README.md) |
+| 看最新论文 | [中文稿](paper/current/中文论文_六维路径重建与负荷评价.docx)、[English manuscript](paper/current/English_Manuscript_Pose_Paths_and_Endpoint_Loads.docx)、[结果与复现](paper/current/README.md) |
+| 安排下一次实验 | [实验规划 Word](paper/current/后续实验规划_至20270115.docx)、[网页与可复制命令](paper/current/experiment_plan.md)、[试次登记表](paper/current/trial_log_template.csv) |
 | 看当前研究与开发顺序 | [当前工作流](docs/CURRENT_WORKFLOW.md)、[联合轨迹设计](docs/JOINT_TRAJECTORY_OPTIMIZATION_DESIGN.md) |
 | 去实验室操作 | [现场总手册](docs/NEXT_LAB_OPERATIONS.md) |
 | 查代码 | [代码地图](docs/CODE_MAP.md) |
@@ -18,7 +19,7 @@
 - 最新拖动记录已有24143条有效状态、2502个空间位姿，轻修后4008点；保留位置与朝向，尚未分配执行时间或自动回放。见[处理结果](results/manual_lab/20261129_drag_path_polished_v1/README.md)。
 - 90秒固定朝向空载运动已完整执行，位置RMS约1.5385mm；受力有两处约0.24秒缺口，不能作为完整负荷比较样本。它来自旧示教位置形状的派生重建，与新6D路径不同。
 - 连接后10秒静止观测已有501条有效受力，未运动；假腿ADS在另一轮219帧后超时，尚缺最新成功复测。
-- 形状库、二维节奏时钟、可变朝向带腿执行、联合训练及新指标均是待开发内容。现有学习器只支持旧`independent_tcp`任务；不能把论文设计当现成运动功能。
+- 两条示教的最高点相差88.00 mm，尚未构成同任务对照。两条路径在同一编辑预算下分别选择平滑强度1和10。二维时钟和三阶段时间及进度指标已有离线复算。可变朝向带腿执行、合格形状库和联合训练待验证或开发，现有学习器只支持旧`independent_tcp`任务。
 
 当前机械臂刚性接近膝小腿。固定朝向空载曲线不能直接用于带腿回放；驱动限位、工具定义和安装按[现场总手册](docs/NEXT_LAB_OPERATIONS.md)核对。
 
