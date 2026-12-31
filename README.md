@@ -7,7 +7,7 @@
 | 要做的事 | 入口 |
 |---|---|
 | 看最新论文 | [中文稿](paper/current/中文论文_六维路径重建与负荷评价.docx)、[English manuscript](paper/current/English_Manuscript_Pose_Paths_and_Endpoint_Loads.docx)、[结果与复现](paper/current/README.md) |
-| 安排下一次实验 | [1 月现场任务、只读命令和同学分工](paper/current/next_visit.md)、[试次登记表](paper/current/trial_log_template.csv) |
+| 安排下一次实验 | [合作同学做实验，项目发起人负责算法与离线分析](paper/current/next_visit.md)、[试次登记表](paper/current/trial_log_template.csv) |
 | 查看完整实验设计 | [实验规划 Word](paper/current/后续实验规划_至20270115.docx)、[原方案与对照设计](paper/current/experiment_plan.md) |
 | 看当前研究与开发顺序 | [当前工作流](docs/CURRENT_WORKFLOW.md)、[联合轨迹设计](docs/JOINT_TRAJECTORY_OPTIMIZATION_DESIGN.md) |
 | 去实验室操作 | [现场总手册](docs/NEXT_LAB_OPERATIONS.md) |

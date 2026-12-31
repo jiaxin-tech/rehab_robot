@@ -6,7 +6,7 @@
 |---|---|---|
 | 中文论文 | [单臂辅助下肢运动的六维路径重建与负荷评价](中文论文_六维路径重建与负荷评价.docx) | [中文正文](manuscript.md) |
 | English manuscript | [Reconstructing Pose Paths and Assessing Endpoint Loads in Robot-Assisted Leg Motion](English_Manuscript_Pose_Paths_and_Endpoint_Loads.docx) | [English text](manuscript_en.md) |
-| 实验规划 | [至 2027 年 1 月 15 日](后续实验规划_至20270115.docx) | [含两段可复制命令](experiment_plan.md)、[试次登记 CSV](trial_log_template.csv) |
+| 实验规划 | [原实验设计 Word](后续实验规划_至20270115.docx) | [1 月分工与交接](next_visit.md)、[原实验方案](experiment_plan.md)、[试次登记 CSV](trial_log_template.csv) |
 
 ## 本轮审查后优先改什么
 
