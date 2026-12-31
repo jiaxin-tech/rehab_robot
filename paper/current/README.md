@@ -8,6 +8,8 @@
 | English manuscript | [Reconstructing Pose Paths and Assessing Endpoint Loads in Robot-Assisted Leg Motion](English_Manuscript_Pose_Paths_and_Endpoint_Loads.docx) | [English text](manuscript_en.md) |
 | 实验规划 | [原实验设计 Word](后续实验规划_至20270115.docx) | [1 月分工与交接](next_visit.md)、[原实验方案](experiment_plan.md)、[试次登记 CSV](trial_log_template.csv) |
 
+**12 月 31 日补充**　操作者确认两次示教均刚性连接假腿，计划完成相同动作与幅度。按各自起点计算，抬升差为 87.33 mm。见[手拖误差的影响与采集任务表](demo_sensitivity.md)、[实测与模拟分项结果](demo_sensitivity.json)及[离线复现](demo_sensitivity.py)。该补充未改动原始记录或论文快照。
+
 ## 本轮审查后优先改什么
 
 1. **先核实几何可比性。** 两次拖动的起点相差 22.60 mm 和 10.44°，最高点相差 88.00 mm。按相同任务重录或验收 A、B。不要直接把 D1、D2 当作两种个体或同任务组。

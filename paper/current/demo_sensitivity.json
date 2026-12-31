@@ -1,0 +1,144 @@
+{
+  "scope": "Offline only. No estimated ground truth, validated trajectory or measured noise model.",
+  "source_sha256": {
+    "results/manual_lab/drag_path_20261128T135658Z_0cb046a3/recording_manifest.json": "a6e27ad106e0a7c34d441fc00828c00429b2c90b78f1aaabbdcac32e28acb33d",
+    "results/manual_lab/drag_path_20261128T135658Z_0cb046a3/recording_status.json": "64b27846665cf19d379ba5f23fe4e0d7ea6719f7210d39dee2ba264576c03156",
+    "results/manual_lab/drag_path_20261128T135658Z_0cb046a3/config_snapshot.json": "c301358a9fd801a4d00174783902e61f2c04ec360d73f4513ab34f26c1e453c4",
+    "results/manual_lab/drag_path_20261128T135658Z_0cb046a3/recorded_tcp.csv": "f0248174ea85c11e3031893df3eae1763b6dca435f1864756ed8966fcc0963be",
+    "results/manual_lab/drag_path_20261128T140341Z_48e389b6/recording_manifest.json": "307c30abb8d0a6a17ebdf8216c87a3a58574b8873dfd109f2db513bfc75d279a",
+    "results/manual_lab/drag_path_20261128T140341Z_48e389b6/recording_status.json": "fc8ab7bed6b64bb705e69c7b61e63c6695974cb97cb862a0cd165ff1c8baa1cb",
+    "results/manual_lab/drag_path_20261128T140341Z_48e389b6/config_snapshot.json": "c301358a9fd801a4d00174783902e61f2c04ec360d73f4513ab34f26c1e453c4",
+    "results/manual_lab/drag_path_20261128T140341Z_48e389b6/recorded_tcp.csv": "92358e4a71cdde0a222af4d93ba276049fa3d39a030bd146daf97e77cd14b0bb"
+  },
+  "measured_and_synthetic": {
+    "D1": {
+      "spatial_nodes": 2629,
+      "smoothing_strength": 1,
+      "lift_mm": 491.1136399720347,
+      "y_travel_mm": 885.769568015965,
+      "fall_until_max_y_mm": 18.945150463335835,
+      "end_gap_mm": 22.619798270273193,
+      "end_gap_deg": 10.441494412413897,
+      "summit_bands": [
+        {
+          "band_mm": 1,
+          "first_node": 1079,
+          "last_node": 1101,
+          "y_span_mm": 26.302368400510545,
+          "max_rotation_from_peak_deg": 3.2167083599702897
+        },
+        {
+          "band_mm": 2,
+          "first_node": 1067,
+          "last_node": 1162,
+          "y_span_mm": 99.67094883037294,
+          "max_rotation_from_peak_deg": 9.159214522192151
+        },
+        {
+          "band_mm": 5,
+          "first_node": 1034,
+          "last_node": 1186,
+          "y_span_mm": 160.4474123081859,
+          "max_rotation_from_peak_deg": 12.082971537345188
+        }
+      ],
+      "synthetic_z_only": {
+        "short_4": {
+          "input_rms_mm": 0.3534861431574599,
+          "output_rms_mm": 0.10796313535259103,
+          "retained_rms_pct": 30.542395350558056,
+          "input_at_top_mm": 0.5,
+          "output_at_top_mm": 0.5
+        },
+        "short_8": {
+          "input_rms_mm": 0.35355339059327384,
+          "output_rms_mm": 0.27367529665475804,
+          "retained_rms_pct": 77.40706324312777,
+          "input_at_top_mm": 0.5,
+          "output_at_top_mm": 0.5
+        },
+        "short_16": {
+          "input_rms_mm": 0.3536681596014545,
+          "output_rms_mm": 0.34617975910493987,
+          "retained_rms_pct": 97.88264781739097,
+          "input_at_top_mm": 0.5,
+          "output_at_top_mm": 0.5
+        },
+        "broad": {
+          "input_rms_mm": 12.471453368107438,
+          "output_rms_mm": 12.471453370272528,
+          "retained_rms_pct": 100.00000001736036,
+          "input_at_top_mm": 20.0,
+          "output_at_top_mm": 20.0
+        }
+      }
+    },
+    "D2": {
+      "spatial_nodes": 2502,
+      "smoothing_strength": 10,
+      "lift_mm": 578.4445264628691,
+      "y_travel_mm": 945.2021077202081,
+      "fall_until_max_y_mm": 120.82268020037236,
+      "end_gap_mm": 21.228547270732196,
+      "end_gap_deg": 9.760181163643454,
+      "summit_bands": [
+        {
+          "band_mm": 1,
+          "first_node": 813,
+          "last_node": 820,
+          "y_span_mm": 6.883757217191544,
+          "max_rotation_from_peak_deg": 0.9505820684943523
+        },
+        {
+          "band_mm": 2,
+          "first_node": 806,
+          "last_node": 822,
+          "y_span_mm": 16.57215690718101,
+          "max_rotation_from_peak_deg": 2.6632305159270637
+        },
+        {
+          "band_mm": 5,
+          "first_node": 802,
+          "last_node": 865,
+          "y_span_mm": 69.1371385192121,
+          "max_rotation_from_peak_deg": 6.141704228171056
+        }
+      ],
+      "synthetic_z_only": {
+        "short_4": {
+          "input_rms_mm": 0.3535533905932738,
+          "output_rms_mm": 0.0406051102709144,
+          "retained_rms_pct": 11.48485952935644,
+          "input_at_top_mm": 0.5,
+          "output_at_top_mm": 0.5
+        },
+        "short_8": {
+          "input_rms_mm": 0.3536240376897115,
+          "output_rms_mm": 0.10286399287485565,
+          "retained_rms_pct": 29.08851828820358,
+          "input_at_top_mm": 0.5,
+          "output_at_top_mm": 0.5
+        },
+        "short_16": {
+          "input_rms_mm": 0.35350342703091664,
+          "output_rms_mm": 0.289663457082695,
+          "retained_rms_pct": 81.94077763703311,
+          "input_at_top_mm": 0.5,
+          "output_at_top_mm": 0.5
+        },
+        "broad": {
+          "input_rms_mm": 12.398263370157286,
+          "output_rms_mm": 12.398263362170512,
+          "retained_rms_pct": 99.99999993558151,
+          "input_at_top_mm": 20.0,
+          "output_at_top_mm": 20.0
+        }
+      }
+    }
+  },
+  "D2_minus_D1_mm": {
+    "lift_mm": 87.33088649083442,
+    "y_travel_mm": 59.43253970424314,
+    "fall_until_max_y_mm": 101.87752973703653
+  }
+}
